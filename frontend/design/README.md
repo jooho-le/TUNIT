@@ -10,6 +10,8 @@
 
 **2026-11-30 랜딩 배치 수정:** 음악 카드와 재생 안내의 겹침을 해결하고, 실제 앱의 Hero·기능 소개·마지막 CTA가 화면 높이를 채우도록 조정했습니다. 변경된 CSS를 보드에도 반영했습니다. 실제 브라우저에서 9개 화면 크기의 배치·보호된 링크 이동을 확인했으며, 모바일은 내용에 따라 세로로 늘어납니다. [작업 기록](../../docs/work-log/2026-11-30-landing-viewport-layout.md).
 
+**2026-11-30 장식 교체:** 초록 버튼처럼 보이던 별표 이모지를 제거한 뒤 사용자가 선택한 **C 연결 궤도**를 공통 SVG로 적용했습니다. 현재 HTML 보드도 같은 마크/스타일을 포함합니다. `proposals/decorative-mark-options.svg`와 PNG는 선택 이력을 위한 비교판이며 A/B는 서비스에서 사용하지 않습니다. [작업 기록](../../docs/work-log/2026-11-30-remove-asterisk-decoration.md).
+
 ## 보기
 
 1. Finder에서 `frontend/design/showcase.html`을 더블클릭하거나 Chrome으로 드래그합니다.

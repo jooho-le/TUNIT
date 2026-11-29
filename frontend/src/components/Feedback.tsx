@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ApiError } from "../api";
 import { Icon } from "./ui";
+import { ConnectionOrbit } from "./ConnectionOrbit";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 export function Heading({
@@ -28,7 +29,7 @@ export function Heading({
 export function Loading() {
   return (
     <div className="resource-loading" role="status">
-      <span>✳</span>
+      <ConnectionOrbit />
       <p>취향의 주파수를 맞추는 중입니다.</p>
     </div>
   );
@@ -90,9 +91,7 @@ export function Empty({
 }) {
   return (
     <section className={`flow-empty ${className}`}>
-      <span className="empty-flower" aria-hidden="true">
-        ✳
-      </span>
+      <ConnectionOrbit />
       <h2>{title}</h2>
       {children}
     </section>

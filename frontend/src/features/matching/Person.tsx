@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import { useResource } from "../../hooks/useResource";
 import { Art, Icon, Tag } from "../../components/ui";
+import { ConnectionOrbit } from "../../components/ConnectionOrbit";
 import { Heading, ErrorNotice, Loading } from "../../components/Feedback";
 import { SongRow } from "../../components/SongRow";
 import type { Match } from "../../types";
@@ -128,7 +129,7 @@ export function Person({ compare = false }: { compare?: boolean }) {
         <div className="profile-art">
           <Art art="ocean" />
           <span>{match.user.nickname.slice(0, 1)}</span>
-          <i aria-hidden="true">✳️</i>
+          <ConnectionOrbit />
         </div>
         <div className="profile-info">
           <p className="eyebrow">ON YOUR FREQUENCY</p>

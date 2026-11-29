@@ -43,12 +43,7 @@
 .freshman-shell .home-taste-visual { justify-content: flex-start; padding-left: 94px; }
 .freshman-shell .home-taste-summary h2 { line-height: 1.2; margin-top: var(--space-1); }
 .freshman-shell .home-taste-summary .tag-row { line-height: normal; }
-/* The source leaves these text-decoration boxes empty. Keep their occupied space. */
-.freshman-shell :is(.taste-flower, .empty-flower, .connection-symbol, .landing-taste-flower, .splash-taste-flower) { visibility: hidden; }
 .freshman-shell .profile-info h1 { max-width: 360px; overflow-wrap: anywhere; word-break: break-all; }
-.freshman-shell .profile-art > i { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
-.splash-profile-pair > i, .splash-cut-spark { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.splash-cut-spark { font-size: clamp(58px, 6vw, 85px); }
 .splash-wordmark > span { position: relative; left: -.04em; }
 .freshman-shell .taste-page { grid-template-columns: minmax(0, 1.158fr) minmax(0, 1fr); }
 .freshman-shell .taste-id { align-self: start; }

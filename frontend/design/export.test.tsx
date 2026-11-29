@@ -181,7 +181,7 @@ function splitSelectors(selector: string) {
 }
 
 function exportCss() {
-  const css = ["global", "flows", "editorial", "landing", "readability", "tokens", "figma"].map((name) =>
+  const css = ["global", "flows", "editorial", "landing", "readability", "tokens", "figma", "orbit"].map((name) =>
     readFileSync(`${dir}../src/styles/${name}.css`, "utf8")).join("\n");
   const tree = postcss.parse(css);
   tree.walkAtRules("import", (rule) => { rule.remove(); });

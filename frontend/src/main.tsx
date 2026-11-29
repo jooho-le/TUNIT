@@ -8,6 +8,7 @@ import "./styles/landing.css";
 import "./styles/readability.css";
 import "./styles/tokens.css";
 import "./styles/figma.css";
+import "./styles/orbit.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

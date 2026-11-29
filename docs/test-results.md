@@ -1,5 +1,15 @@
 # 검증 기록
 
+## 승인한 C 연결 궤도 적용 — 2026-11-30
+
+- `npm test`: **76 PASS**, 12파일. `npm run build`: **PASS**.
+- `node frontend/design/generate.mjs`: **3 PASS**, 49상태 갱신.
+- Playwright 장식 검수: **18조합 PASS**(대표9상태 × 1440/390px), SVG 경계·크기·세 색상·접근성 속성 확인. 정적 HTML 마크업을 실제 CSS로 렌더링했다.
+- Playwright 실제 랜딩: **9개 화면 크기 PASS**, 기능 소개36조합의 배치·카드 경계·하단 메뉴 가림 및 음악 CTA의 로그인 복귀 주소 검사. 런타임 오류는 두 검수 모두 0.
+- 앱 소스/보드의 기존 별표 문자 없음, 공통 컴포넌트9개 선언 위치, 인라인 SVG 내보내기 확인. `git diff --check`: **PASS**.
+
+캡처/좌표/스크립트는 `.preview/orbit-2026-11-30/`와 `.preview/landing-viewport-2026-11-30/orbit/`에 있다. 개발/프리뷰/백엔드 서버는 실행하지 않았으며 실제 Spring/DB 통합 검사가 아니다. [작업 기록](work-log/2026-11-30-remove-asterisk-decoration.md).
+
 ## 랜딩 카드 겹침·화면 높이 수정 — 2026-11-30
 
 - `npm test`: **76 PASS**, 12파일. `npm run build`: **PASS**.

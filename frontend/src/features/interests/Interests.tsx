@@ -9,6 +9,7 @@ import {
   Empty,
 } from "../../components/Feedback";
 import { Art, Icon } from "../../components/ui";
+import { ConnectionOrbit } from "../../components/ConnectionOrbit";
 
 const statuses = {
   PENDING: "대기 중",
@@ -283,7 +284,7 @@ export function Connections() {
       <div className="connection-list">
         {resource.data!.map((c) => (
           <article className="connection-card" key={c.id}>
-            <span className="connection-symbol">✳</span>
+            <ConnectionOrbit />
             <div>
               <span className="status-pill accepted">ACCEPTED</span>
               <h2>{c.partner.nickname}</h2>
