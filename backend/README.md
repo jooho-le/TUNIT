@@ -38,6 +38,8 @@ backend/scripts/test-postgres.sh
 
 ## 관리자 외부 음악 수집
 
+최신 추가 사항은 [장애 진단·수동/TheAudioDB metadata 경로](catalog/resilience.md)를 따른다. 공통 writer·승인된 기존 UUID 재사용을 제공하고, 수동 경로는 외부 API 없이 동작한다. 생성물 번호 사본을 제외하도록 검사/적재 스크립트는 clean 후 빌드한다. **최신 임시 PostgreSQL116 PASS**와 실제50곡 시드/부족 수량은 [검증 기록](../docs/test-results.md)에 있다. 아래100개 결과는 최초 구현 당시 기록이다.
+
 [카탈로그 안내](catalog/README.md)의 CLI를 사용한다. 기본 dry-run은 Flyway/DB 쓰기를 하지 않으며 `--apply`만 저장한다. MusicBrainz 정확한 MBID로 내부 UUID·선호 FK를 재사용하고, 기존 V1 UNIQUE와 트랜잭션 잠금을 이용한다. 공급자는 기본 OFF이며 표지/GENRE는 별도 검수 근거·기존 태그·호스트 허용을 요구한다. 웹 관리 API·스케줄러·일반 사용자 등록은 추가하지 않았다.
 
 2026-11-30 실제 임시 PostgreSQL 검사 **100 PASS**(기존72+외부 음악28), V1/V2·14개 테이블·bootJar 확인. 실제 MusicBrainz CLI 검색은 제한된 재시도 후 `PROVIDER_UNAVAILABLE`로 실패했다. 실데이터 50~100곡·실제 이미지 권리/품질 통계는 미완료다. [출처 검수](catalog/source-review.md)와 [EXT 검사 결과](../docs/external-music-implementation-review.md)를 구분해서 확인한다.

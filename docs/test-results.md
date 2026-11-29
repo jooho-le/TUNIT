@@ -1,5 +1,24 @@
 # 검증 기록
 
+## 외부 음악 장애 대응·수동 시드 — 2026-11-30
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| `backend/scripts/test-postgres.sh` | **116 PASS / FAIL0 / ERROR0 / SKIP0**, bootJar PASS | 기존100+진단6+검수/적재10, clean 후 실제 임시 PostgreSQL·V1/V2·14개 테이블·완료 후 클러스터 정리 |
+| non-web CLI 수동 dry-run/apply/재적용 | **PASS**, 50곡·7아티스트 | 외부 API 호출0, 재적용 신규 엔티티/관계0, UUID·선호 FK·명시 reuse·역할/GENRE·롤백·동시성 검사 |
+| 수동 데이터 품질 | DB 제목 검색**50/50**, 표지/GENRE 각각**50/50 누락** | 미승인 자료 유지. 최소50곡 목표 충족. 실제 개발 DB/일반 국내곡 커버리지 통계 아님 |
+| 실제 curl MusicBrainz | 검색**503**, Artist MBID 직접**200** | 각1회·curl exit0. 직접 응답의 실제 ID/The Beatles 이름 확인 |
+| 실제 Java 진단 CLI | 검색**200**, Artist 직접**200**, 종료0 | 각1회·안전한 상태 출력. curl과 다른 시각/클라이언트이며 원인/영구 복구는 미확정 |
+| 실제 TheAudioDB 소량 조회 | **200**, 13요청/13개 결과 | 아티스트2개·곡11개(BTS1·Coldplay10). 앨범 요청은 무료 제한으로1곡만 반환. 국내곡 표본1개·전체 크레딧/일반 커버리지 미확정, metadata 기본OFF 유지 |
+| `npm test` / `npm run build` | **98 PASS** / **PASS** | 이번 프론트 코드 변경 없음, 기존 빈 음악/표지 오류/YouTube Music 동작 회귀 |
+| OpenAPI 생성 타입·shell 문법·공백 검사 | **PASS** | public30 API·프론트·V1/V2 원본 diff 없음 |
+
+이번 검사에서는 브라우저/디자인 보드를 재실행하지 않았고 **브라우저↔Spring↔PostgreSQL 전체 E2E는 미실행**이다. 실제 개발 DB 적재·공급자 전체 품질 측정·이미지 승인·상업 출시 조건도 미완료다. 개발/프리뷰/Spring 서버·Notion·실제 DB를 변경하지 않았다.
+
+실패 이력: 테스트 컴파일의 Callable 타입 추론을 명시해 수정했다. 다음 실행은 `backend/build/resources/`에 생성된 동일 V1/V2 번호 사본 때문에116개 중89개가 실패했다. 원본 SQL은 정상이며 생성물 사본을 보존한 뒤 clean을 추가한 최종 실행에서116개가 통과했다. 사본 생성 프로그램은 미확정이다.
+
+[설계/결과 대조](external-music-resilience-review.md) · [운영 안내](../backend/catalog/resilience.md) · [작업 기록](work-log/2026-11-30-external-music-resilience.md). 로컬 증거는 `.preview/music-resilience-2026-11-30/`, `backend/build/test-results/test/`, `backend/build/reports/manual-seed-quality.json`에 있다.
+
 ## 외부 음악 카탈로그·표지·YouTube Music — 2026-11-30
 
 | 실제 실행 | 결과 | 검증 범위 |
