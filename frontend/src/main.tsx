@@ -6,6 +6,8 @@ import "./styles/flows.css";
 import "./styles/editorial.css";
 import "./styles/landing.css";
 import "./styles/readability.css";
+import "./styles/tokens.css";
+import "./styles/figma.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

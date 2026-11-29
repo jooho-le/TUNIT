@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, apiMode } from "../../api";
 import { useSession } from "../../app/Session";
 import { Heading, ErrorNotice } from "../../components/Feedback";
-import { Icon } from "../../components/ui";
+import { ActionButton, Icon } from "../../components/ui";
 
 import { safeReturn } from "./returnTo";
 
@@ -21,7 +21,7 @@ export default function Auth() {
     [params] = useSearchParams();
   const next = safeReturn(params.get("next"));
   return (
-    <section className="focused-view auth-page">
+    <section className={`focused-view auth-page ${mode === "signup" ? "is-signup" : ""}`}>
       <Heading
         id="S02"
         label="YOUR MUSIC STARTS HERE"
@@ -144,25 +144,21 @@ export default function Auth() {
               onChange={(e) => setConsent(e.target.checked)}
               required
             />
-            <span>
-              {apiMode === "mock"
-                ? "로컬 체험 안내를 확인했습니다. 계정과 취향은 현재 브라우저에 저장됩니다."
-                : "서비스 이용 안내와 개인정보 처리 안내를 확인했습니다."}
-            </span>
+            <span>모든 내용을 확인했습니다.</span>
           </label>
         )}
-        <button
-          className="button"
+        <ActionButton
+          centered
+          arrow={false}
           type="submit"
           disabled={busy || (mode === "signup" && !consent)}
         >
           {busy
             ? "확인하는 중…"
             : mode === "signup"
-              ? "내 취향으로 시작하기"
+              ? "회원가입하기"
               : "로그인하기"}
-          <Icon name="arrow" />
-        </button>
+        </ActionButton>
       </form>
       <details className="auth-notice">
         <summary>이용 안내</summary>

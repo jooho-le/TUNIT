@@ -272,7 +272,7 @@
   position: relative;
   z-index: 2;
   padding-bottom: 32px;
-  animation: splash-copy-in 420ms var(--landing-ease) both;
+  animation: splash-copy-in 630ms var(--landing-ease) both;
 }
 .splash-cut-copy > span, .splash-brand-line {
   font-size: 11px;
@@ -296,7 +296,7 @@
   left: 53%;
   width: min(83%, 510px);
   transform: translate(-50%, -50%) rotate(-6deg);
-  animation: splash-window-in 530ms var(--landing-ease) both;
+  animation: splash-window-in 795ms var(--landing-ease) both;
 }
 .splash-window-front { z-index: 1; }
 .splash-window-back {
@@ -393,7 +393,7 @@
   z-index: 2;
   right: 4%;
   top: 12%;
-  animation: splash-copy-in 420ms var(--landing-ease) both;
+  animation: splash-copy-in 630ms var(--landing-ease) both;
 }
 .splash-sticker { padding: 16px; transform: rotate(10deg); background: var(--canvas); color: var(--yellow); font-size: 19px; line-height: 0.95; letter-spacing: -0.04em; }
 .splash-art-people .splash-sticker { top: auto; bottom: 12%; background: var(--yellow); color: var(--canvas); font-size: 26px; }
@@ -428,7 +428,7 @@
 }
 .splash-wordmark > span {
   display: inline-block;
-  animation: editorial-letter-in 450ms var(--landing-ease) both;
+  animation: editorial-letter-in 675ms var(--landing-ease) both;
 }
 .splash-wordmark > span:last-child {
   color: var(--purple);

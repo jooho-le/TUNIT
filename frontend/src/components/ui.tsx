@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
 import { tracks } from "../features/catalog";
 type IconName =
   | "arrow"
@@ -157,6 +157,19 @@ export const Button = ({
     <Icon name="arrow" size={19} />
   </button>
 );
+export function ActionButton({
+  children,
+  centered = false,
+  arrow = true,
+  className = "",
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { centered?: boolean; arrow?: boolean }) {
+  return (
+    <button className={`button action-button ${centered ? "is-centered" : ""} ${className}`} {...props}>
+      <span className="action-button-label">{children}</span>{arrow && <Icon name="arrow" />}
+    </button>
+  );
+}
 export const SectionHead = ({
   label,
   title,

@@ -82,12 +82,14 @@ export function ErrorNotice({
 export function Empty({
   title,
   children,
+  className = "",
 }: {
   title: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="flow-empty">
+    <section className={`flow-empty ${className}`}>
       <span className="empty-flower" aria-hidden="true">
         ✳
       </span>

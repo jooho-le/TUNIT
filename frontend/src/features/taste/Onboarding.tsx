@@ -9,7 +9,7 @@ import { api, apiMode } from "../../api";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../../components/Feedback";
-import { Art, Icon } from "../../components/ui";
+import { ActionButton, Art, Icon } from "../../components/ui";
 import { SongRow } from "../../components/SongRow";
 import { genres, moods } from "../../features/catalog";
 import { completeTaste, type Taste } from "../../types";
@@ -91,7 +91,6 @@ export default function Onboarding() {
     return (
       <section className="focused-view intro" data-screen="S03">
         <p className="eyebrow">LET’S TUNE INTO YOU</p>
-        <div className="intro-symbol">✳</div>
         <h1>
           당신의 취향에
           <br />귀 기울이는 시간.
@@ -112,10 +111,7 @@ export default function Onboarding() {
             03 <b>장르 & 무드</b>
           </span>
         </div>
-        <button className="button" onClick={() => go("artists")}>
-          좋아하는 것부터 시작하기
-          <Icon name="arrow" />
-        </button>
+        <ActionButton onClick={() => go("artists")}>취향 찾아보기</ActionButton>
         <span className="micro muted">
           단계마다 저장되어 나중에 이어갈 수 있어요.
         </span>
@@ -124,14 +120,11 @@ export default function Onboarding() {
   if (step === "analyzing")
     return (
       <section
-        className="focused-view analyzing"
+        className={`focused-view analyzing ${analysis === "loading" ? "is-loading" : "is-fallback"}`}
         aria-live="polite"
         data-screen="S07"
       >
-        <div className="analyze-orbit">
-          <span>✳</span>
-        </div>
-        <p className="eyebrow">TUNING YOUR FREQUENCY</p>
+        <p className="eyebrow figma-screen-reader">TUNING YOUR FREQUENCY</p>
         <h1>
           {analysis === "loading" ? (
             <>
@@ -143,7 +136,7 @@ export default function Onboarding() {
             <>
               연결은 잠시 멈춰도,
               <br />
-              취향은 이어지니까.
+              취향은 이어지는중.
             </>
           )}
         </h1>
@@ -152,11 +145,7 @@ export default function Onboarding() {
             ? "저장한 음악과 태그에서 취향을 정리하고 있어요."
             : "현재 네트워크를 확인할 수 없습니다. 저장한 정보로 기본 취향을 볼 수 있어요."}
         </p>
-        {analysis === "loading" ? (
-          <div className="loading-line">
-            <span />
-          </div>
-        ) : (
+        {analysis !== "loading" && (
           <div className="action-row">
             <button
               className="button"
@@ -178,10 +167,10 @@ export default function Onboarding() {
             </button>
           </div>
         )}
-        <p className="sample-note">
-          AI 분석이 비활성·실패 상태여도 공통 음악과 태그 기반 기본 분석을
-          제공합니다.
+        <p className={`sample-note ${analysis === "fallback" ? "figma-screen-reader" : ""}`}>
+          공통 음악과 태그 기반 기본 분석을 제공합니다.
         </p>
+        {analysis === "loading" && <div className="loading-line"><span /></div>}
       </section>
     );
   if (catalog.loading) return <Loading />;

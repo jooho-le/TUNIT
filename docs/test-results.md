@@ -1,5 +1,23 @@
 # 검증 기록
 
+## 로컬 Figma 디자인 반영 — 2026-11-30
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| `npm test` | **76 PASS**, 12파일 | 가입/세션·취향·초대/관심/연결·HTTP 어댑터·키보드 접근 등 기존 기능 |
+| `npm run build` | **PASS** | TypeScript·Vite, 사본 사전 검사 포함 |
+| `node frontend/design/generate.mjs` | **3 PASS**, 49상태 | 현재 마크업·CSS·PNG/SVG 자산 포함, S07-B 실제 1095px |
+| Playwright 기능 검증 | **8묶음 PASS**, 런타임 오류 0 | 원본 자산 23개+헤드셋, 가입/동의, 취향 저장, 모바일 메뉴, 로그인 복귀, 오프라인 대체, HTTP 모의 계약 |
+| Playwright PNG 비교 | **49상태 완료** | 원본과 같은 뷰포트, 수정 영향 6상태는 재캡처 |
+| 원본/에셋 무결성 | **PASS** | 원본1,041파일 SHA-256 일치, 사용 SVG23개 바이트 일치 |
+| `git diff --check` | **PASS** | 공백 오류 없음 |
+
+최종 픽셀 차이는 평균 1.312%, 최대 2.625%다(threshold 0.1, 안티앨리어싱 제외). 빈 배경이 포함된 비율이며 시각적 완전 일치를 보증하지 않는다. 원본 폰트·모바일 시안 미포함에 따른 렌더링/줄바꿈 차이가 남는다. 별도 image 3은 적용 위치 미확정으로 제품에 연결하지 않았다. 분석 안내의 AI 표현은 사용자 승인에 따라 실제 기능에 맞췄다.
+
+실제 브라우저 클릭 검사는 디자인 전용 계정과 mock 저장소를 사용했다. HTTP 검사는 임시 HTTP 빌드와 Playwright 모의 응답으로 CSRF 갱신·별도 로그인·HttpOnly 쿠키 처리를 확인했다. 실제 Spring/PostgreSQL 통합 검사는 아니며 개발/프리뷰/Spring 서버나 디버깅 포트를 열지 않았다. 백엔드 72 PASS는 이전 기록으로 이번 실행 결과가 아니다.
+
+세부 [디자인 대조](design/figma-implementation-review.md) · [작업 기록](work-log/2026-11-30-figma-local-design-implementation.md). 로컬 비교 HTML·PNG·JSON·로그는 `.preview/figma-implementation-2026-11-30/`에 있다.
+
 ## 프론트 행동 안내·탐색 UX 개선 — 2026-11-29
 
 `frontend`에서 홈·랜딩·공통 메뉴·검색·연결 탭·취향 입력 안내를 개선했다. 기본 세 가지 색상과 스플래시는 유지했다.

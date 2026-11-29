@@ -44,7 +44,7 @@ export default function EditorialReel({
     <div className={`editorial-reel ${authenticated && !landing ? "is-workspace-nav" : ""}`}>
       <div className="editorial-reel-edition">
         <span>{landing ? "THE TUNIT INDEX" : "YOUR LISTENING ROOM"}</span>
-        <span>[ 2026 / VOL. 01 ]</span>
+        <span>[ / . 01 ]</span>
       </div>
       {landing ? (
         <nav className="editorial-reel-items" aria-label="랜딩 챕터">

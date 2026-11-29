@@ -53,7 +53,7 @@ function PeopleWindow() {
         <strong>같은 음악 속의<br /><em>새로운 우리.</em></strong>
         <div className="splash-profile-pair">
           <div><span><Icon name="headphones" size={32} /></span><b>MY TASTE</b><small>INDIE / JAZZ</small></div>
-          <i>✳</i>
+          <i>✳️</i>
           <div><span><Icon name="music" size={32} /></span><b>YOUR TASTE</b><small>JAZZ / SOUL</small></div>
         </div>
         <div className="splash-common-track"><Icon name="music" size={18} /><span>SAME SOUND. NEW CONNECTION.</span></div>
@@ -75,7 +75,7 @@ function MusicShot() {
   return (
     <>
       <div className="splash-cut-copy"><span>02 / MUSIC DISCOVERY</span><p>Find<br /><em>your next.</em></p><small>익숙한 재생 목록 밖으로.</small></div>
-      <div className="splash-cut-art splash-art-music"><div className="splash-window-back"><TasteWindow /></div><div className="splash-window-front"><MusicWindow /></div><span className="splash-cut-spark">✳</span></div>
+      <div className="splash-cut-art splash-art-music"><div className="splash-window-back"><TasteWindow /></div><div className="splash-window-front"><MusicWindow /></div><span className="splash-cut-spark">✳️</span></div>
     </>
   );
 }
@@ -94,8 +94,8 @@ function BrandShot() {
     <div className="splash-brand-finale">
       <div className="splash-brand-echoes"><TasteWindow /><MusicWindow /><PeopleWindow /></div>
       <span className="splash-brand-line">YOUR TASTE. YOUR MUSIC. YOUR PEOPLE.</span>
-      <p className="splash-wordmark">{"Tunit.".split("").map((letter, index) => <span key={letter} style={{ animationDelay: `${index * 40}ms` }}>{letter}</span>)}</p>
-      <span className="splash-brand-caption">취향이 닿는 순간, 튠잇.</span>
+      <p className="splash-wordmark">{"Tunit.".split("").map((letter, index) => <span key={letter} style={{ animationDelay: `${index * 60}ms` }}>{letter}</span>)}</p>
+      <span className="splash-brand-caption">취향이 닿는 순간, Tunit.</span>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export default function SplashScenes({ active }: { active: SplashShot }) {
           {visuals[id]}
         </div>
       ))}
-      <span className="splash-preview-label">INTERFACE PREVIEW / 화면 미리보기</span>
+      <span className="splash-preview-label">INTERFACE PREVIEW /<span className="figma-screen-reader"> 화면 미리보기</span></span>
     </div>
   );
 }

@@ -189,7 +189,7 @@ function StorySection({ story }: { story: Story }) {
         </div>
         <figure className="landing-story-stage" data-reveal="zoom">
           <Preview />
-          <figcaption>INTERFACE STUDY / 화면 미리보기</figcaption>
+          <figcaption>INTERFACE STUDY /<span className="figma-screen-reader"> 화면 미리보기</span></figcaption>
         </figure>
       </div>
     </section>

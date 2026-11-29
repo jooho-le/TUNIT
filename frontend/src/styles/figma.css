@@ -1,0 +1,105 @@
+/* Only differences found in the locally exported Figma frames. */
+.figma-screen-reader {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.freshman-shell .editorial-edition { line-height: 1.65; }
+.action-button { position: relative; }
+.action-button.is-centered { justify-content: center; }
+.action-button > .action-button-label { flex: 1; text-align: center; }
+.freshman-shell .auth-page { max-width: var(--auth-width); }
+.freshman-shell .auth-page .page-greeting { width: fit-content; }
+.freshman-shell .auth-page .page-greeting h1 {
+  font-family: var(--font-korean); font-size: clamp(34px, 4vw, var(--auth-title-size));
+  line-height: 1.3; letter-spacing: -.045em;
+}
+.freshman-shell .auth-page .segmented { height: 58px; }
+.freshman-shell .auth-form { padding-top: 16.5px; }
+.freshman-shell .auth-form > label:not(.consent) { gap: 11.69px; }
+.freshman-shell .auth-form .action-button {
+  align-self: center; width: min(100%, var(--auth-submit-width));
+  min-height: 58px; padding: var(--space-4) var(--space-5);
+  margin-top: -8.65px; transform: translateX(-2.5px);
+}
+.freshman-shell .auth-page.is-signup .action-button { transform: translateX(11.5px); margin-top: -22.5px; }
+.freshman-shell .auth-form .action-button:disabled { opacity: 1; }
+.freshman-shell .auth-form .consent { margin-top: 24px; }
+.freshman-shell .auth-notice { margin-top: 46px; }
+.freshman-shell .auth-notice summary { list-style: none; display: flex; align-items: center; gap: 18px; }
+.freshman-shell .auth-notice summary::-webkit-details-marker { display: none; }
+.freshman-shell .auth-notice summary::before { content: "•"; font-size: 12px; }
+.freshman-shell .auth-page > .text-link { margin-top: 24px; }
+.freshman-shell.is-onboarding-intro .application-canvas { background: var(--color-intro); }
+.freshman-shell .intro { max-width: var(--intro-width); padding-top: 30px; padding-bottom: 50px; }
+.freshman-shell .intro > h1 {
+  font-family: var(--font-korean); font-size: var(--intro-title-size); font-weight: 500;
+  line-height: 1.0125; letter-spacing: -.045em; white-space: nowrap;
+  margin: 90px 0 72px;
+}
+.freshman-shell .intro > p:not(.eyebrow):not(.sample-note) { font-size: 24px; line-height: 30.6px; }
+.freshman-shell .intro-steps { margin-top: 12px; font-size: 20px; line-height: 1.6; padding: 16px 0; gap: 40px; }
+.freshman-shell .intro-steps b { font-size: inherit; }
+.freshman-shell .intro > .action-button { min-width: 283px; justify-content: space-between; margin-top: 44px; }
+.freshman-shell .home-taste-visual { justify-content: flex-start; padding-left: 94px; }
+.freshman-shell .home-taste-summary h2 { line-height: 1.2; margin-top: var(--space-1); }
+.freshman-shell .home-taste-summary .tag-row { line-height: normal; }
+/* The source leaves these text-decoration boxes empty. Keep their occupied space. */
+.freshman-shell :is(.taste-flower, .empty-flower, .connection-symbol, .landing-taste-flower, .splash-taste-flower) { visibility: hidden; }
+.freshman-shell .profile-info h1 { max-width: 360px; overflow-wrap: anywhere; word-break: break-all; }
+.freshman-shell .profile-art > i { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+.splash-profile-pair > i, .splash-cut-spark { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.splash-cut-spark { font-size: clamp(58px, 6vw, 85px); }
+.splash-wordmark > span { position: relative; left: -.04em; }
+.freshman-shell .taste-page { grid-template-columns: minmax(0, 1.158fr) minmax(0, 1fr); }
+.freshman-shell .taste-id { align-self: start; }
+.freshman-shell .taste-details { align-self: start; min-height: 706.4px; }
+.freshman-shell .taste-details > .sample-note { min-height: 76px; margin: 17.095px 0 0; }
+.freshman-shell .taste-view-result .taste-details { min-height: 656.4px; }
+.freshman-shell .taste-view-result .taste-details > .sample-note { visibility: hidden; height: 26px; min-height: 26px; overflow: hidden; }
+.freshman-shell .analyzing { justify-content: flex-start; padding-top: 166.9px; }
+.freshman-shell .analyzing.is-fallback { min-height: max(899px, calc(100svh - 370px)); }
+.freshman-shell .analyzing > h1 { font-family: var(--font-korean); font-size: 96px; font-weight: 500; line-height: 100px; letter-spacing: 0; margin: 0 0 0 -32px; white-space: nowrap; }
+.freshman-shell .analyzing.is-fallback > h1 { margin-left: -7px; }
+.freshman-shell .analyzing > p:not(.eyebrow):not(.sample-note) { margin-top: 40px; font-size: 17px; line-height: 30.6px; }
+.freshman-shell .analyzing.is-loading > p:not(.eyebrow):not(.sample-note) { color: var(--yellow); }
+.freshman-shell .analyzing.is-loading > .sample-note { font-size: 17px; line-height: 30.6px; margin-top: 52px; color: var(--yellow); }
+.freshman-shell .analyzing.is-loading .loading-line { margin-top: 49px; }
+.freshman-shell .analyzing.is-fallback > p:not(.eyebrow):not(.sample-note) { margin-top: 122px; margin-left: 9px; }
+.freshman-shell .analyzing.is-fallback .action-row { margin-top: 88.4px; }
+.freshman-shell .candidate-empty { background: var(--color-rose); padding-bottom: 48px; }
+.freshman-shell .candidate-empty .button.secondary { background: var(--color-empty-action); }
+.freshman-shell .candidate-empty + .page-footer { margin-top: 24px; }
+.landing-story-taste .landing-story-stage { background: var(--color-rose-overlay); border-radius: 30px; }
+.landing-story-taste .landing-taste-preview { background: var(--color-preview-overlay); border-radius: 20px; }
+.landing-story-taste .landing-story-detail { font-size: 36px; line-height: 27.2px; white-space: nowrap; }
+.freshman-shell .landing-story-taste .landing-story-action { width: 273px; min-height: 83px; justify-content: center; font-size: 24px; line-height: 23.8px; border-radius: var(--radius-card); }
+.landing-story-taste .landing-story-action > svg { display: none; }
+.landing-story-twin { background: #000; }
+.landing-story-twin .landing-story-stage { background: var(--color-rose); }
+@media (max-width: 980px) {
+  .freshman-shell .intro > h1 { font-size: clamp(38px, 6.7vw, var(--intro-title-size)); white-space: normal; }
+  .freshman-shell .taste-page { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .freshman-shell.is-onboarding-intro .application-canvas { padding-top: calc(var(--header-height) + var(--banner-height, 0px) + 28px); }
+  .freshman-shell .intro { padding-top: 8px; margin-bottom: 44px; }
+  .freshman-shell .intro > h1 { font-size: clamp(34px, 7.4vw, 56px); line-height: 1.2; margin: 36px 0 28px; }
+  .freshman-shell .intro > p:not(.eyebrow):not(.sample-note) { font-size: 17px; line-height: 1.8; }
+  .freshman-shell .intro-steps { gap: 14px 22px; flex-wrap: wrap; font-size: 16px; padding: 14px 0; }
+  .freshman-shell .intro > .action-button { min-width: 0; width: 100%; margin-top: 28px; }
+  .freshman-shell .auth-page .page-greeting { max-width: 100%; }
+  .freshman-shell .auth-page .page-greeting h1 { font-size: 34px; }
+  .freshman-shell .auth-form .action-button, .freshman-shell .auth-page.is-signup .action-button { transform: none; }
+  .freshman-shell .home-taste-visual { padding-left: 0; }
+  .landing-story-taste .landing-story-detail { font-size: 18px; line-height: 1.7; white-space: normal; }
+  .freshman-shell .landing-story-taste .landing-story-action { max-width: 100%; min-height: 56px; font-size: 18px; }
+  .freshman-shell .analyzing, .freshman-shell .analyzing.is-fallback { padding-top: 40px; min-height: 0; }
+  .freshman-shell .analyzing > h1 { font-size: clamp(34px, 7.4vw, 56px); line-height: 1.25; margin-left: 0; white-space: normal; }
+  .freshman-shell .analyzing.is-fallback > h1 { margin-left: 0; }
+  .freshman-shell .analyzing.is-fallback > p:not(.eyebrow):not(.sample-note), .freshman-shell .analyzing > p:not(.eyebrow):not(.sample-note) { margin-top: 28px; margin-left: 0; }
+  .freshman-shell .analyzing.is-fallback .action-row { margin-top: 28px; }
+  .freshman-shell .analyzing.is-loading > .sample-note { margin-top: 28px; }
+  .freshman-shell .profile-info h1 { max-width: 100%; font-size: clamp(44px, 10vw, 72px); line-height: 1.2; }
+  .freshman-shell .taste-details, .freshman-shell .taste-view-result .taste-details { min-height: 0; }
+  .freshman-shell .taste-details > .sample-note { min-height: 0; }
+}

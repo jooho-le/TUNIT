@@ -128,7 +128,7 @@ export function Person({ compare = false }: { compare?: boolean }) {
         <div className="profile-art">
           <Art art="ocean" />
           <span>{match.user.nickname.slice(0, 1)}</span>
-          <i>✳</i>
+          <i aria-hidden="true">✳️</i>
         </div>
         <div className="profile-info">
           <p className="eyebrow">ON YOUR FREQUENCY</p>

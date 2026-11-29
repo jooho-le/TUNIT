@@ -83,8 +83,6 @@ export default function EditorialHeader({
         </Link>
         <span className="editorial-edition">
           같은 취향에서, 새로운 연결로.
-          <br />
-          <span>[ TUNIT — VOL. 01 / 2026 ]</span>
         </span>
         <div className="editorial-header-actions">
           {!landing && profile?.complete && (

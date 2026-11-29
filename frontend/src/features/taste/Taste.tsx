@@ -82,7 +82,7 @@ export default function Taste({ view }: { view: "result" | "my" | "solo" }) {
         }
       />
       {error && <ErrorNotice error={error} />}
-      <div className="taste-page">
+      <div className={`taste-page taste-view-${view}`}>
         <section className="taste-id" data-reveal>
           <span className="micro">
             TUNIT TASTE ID / {profile.user.nickname}
