@@ -16,8 +16,9 @@
 | P1 팔로우·공유         | 로컬 UI 구현, 실제 팔로우 API 미연동                            |
 | P2 채팅·공동 목록·피드 | 경로·연결 확인·준비 안내만 제공                                 |
 | Spring·PostgreSQL | 14개 테이블·V1/V2·30개 API·실제 임시 DB 테스트; HTTP 브라우저 통합은 미검증 |
+| 외부 음악 | 관리자 전용 MusicBrainz dry-run/apply·권리/MBID 검수·표지·YouTube Music 대체 링크 구현; 실제 공급자 검색 실패·실데이터 적재 보류 |
 | JCloud                 | 프록시 예시만 준비, 미배포                                      |
-| 검증                   | 11/30 프론트 76개·보드 3개·빌드·Playwright 8묶음 통과, 49상태 PNG 대조; 실제 Spring/DB 브라우저 연동 미검증 |
+| 최신 검증 | 11/30 백엔드 100개·프론트 98개·보드 3개·빌드·외부 음악 Playwright 3묶음 통과; 실제 MusicBrainz 검색 실패, Spring/DB 브라우저 E2E 미실행 |
 
 ## 개발과 명세
 
@@ -29,6 +30,8 @@
 | [아키텍처](architecture.md)         | 폴더 책임·어댑터·저장소·유사도·백엔드 경계   |
 | [백엔드 설계 비교](backend-design-review.md) | 초기 3문서 대조 이력; 현재 결과는 26문서 대조 참고 |
 | [추가 API 검토](backend-api-gap-review.md) | 누락했던 3문서 대조·승인한 정책·경로별 구현/보류 |
+| [외부 음악 설계 대조](external-music-implementation-review.md) | 공급자/권리 경계·EXT-01~16의 실제 검증과 미완료 |
+| [관리자 음악 적재](../backend/catalog/README.md) | manifest·기본 dry-run·명시 apply·검수/중복/속도 제한 |
 | [API 계약](api-spec.md)             | 요청 경로·응답·세션/CSRF·미확정 API          |
 | [상태 규칙](state-transitions.md)   | 관심 요청과 초대의 허용 행동·실패·승인 정책  |
 | [DB 설계 초안](erd.md)              | 관계·제약의 제안, 실제 스키마와의 차이       |

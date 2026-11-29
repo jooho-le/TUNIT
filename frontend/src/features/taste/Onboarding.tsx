@@ -11,6 +11,7 @@ import { useResource } from "../../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../../components/Feedback";
 import { ActionButton, Art, Icon } from "../../components/ui";
 import { SongRow } from "../../components/SongRow";
+import { youtubeMusicSearch } from "../musicLinks";
 import { genres, moods } from "../../features/catalog";
 import { completeTaste, type Taste } from "../../types";
 import { safeReturn } from "../auth/returnTo";
@@ -236,7 +237,7 @@ export default function Onboarding() {
         description={step === "artists" ? "아래 카드를 눌러 5명을 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : step === "tracks" ? "좋아하는 곡 10개를 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : "장르와 분위기를 각각 1~3개 골라주세요. 공개 여부는 직접 선택할 수 있어요."}
       />
       {error && <ErrorNotice error={error} />}{" "}
-      {step !== "mood" && apiMode === "mock" && (
+      {step !== "mood" && (
         <label className="search-field">
           <Icon name="search" />
           <input
@@ -300,7 +301,14 @@ export default function Onboarding() {
             ))}
         </div>
       )}
-      {step !== "mood" && (
+      {step === "tracks" && query.trim() && !catalog.data.tracks.some(t => `${t.title} ${t.artist}`.toLowerCase().includes(query.toLowerCase())) && (
+        <div className="catalog-search-empty" role="status">
+          <p>TUNIT에 아직 없는 곡이에요.</p>
+          <a className="text-link" href={youtubeMusicSearch("", query)} target="_blank" rel="noopener noreferrer">YouTube Music에서 검색 <Icon name="external" size={17} /></a>
+          <p className="sample-note">검색 링크는 곡을 등록하거나 취향에 저장하지 않습니다.</p>
+        </div>
+      )}
+      {step !== "mood" && apiMode === "mock" && (
         <details className="custom-entry">
           <summary>찾는 음악이 없나요? 직접 추가하기</summary>
           <form

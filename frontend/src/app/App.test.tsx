@@ -225,7 +225,7 @@ describe("front-end route and interaction flows", () => {
     const user = userEvent.setup();
     open("/music");
     const link = await screen.findByRole("link", {
-      name: /외부 음악 서비스에서 듣기/,
+      name: "YouTube Music에서 찾기",
     });
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
@@ -236,7 +236,7 @@ describe("front-end route and interaction flows", () => {
       link.getAttribute("href"),
     );
     expect(
-      screen.getByRole("link", { name: "seasons 외부 음악 검색" }),
+      screen.getByRole("link", { name: "seasons YouTube Music에서 찾기" }),
     ).toBeVisible();
   });
 

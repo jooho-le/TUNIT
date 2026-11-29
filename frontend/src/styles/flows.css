@@ -267,6 +267,16 @@
   display: flex;
   align-items: center;
 }
+.song-row-wrap:has(> .song-listen-link) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+.song-listen-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; color: var(--purple); font-size: 13px; padding: 8px 0; }
+.song-listen-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.track-info > .music-link-caption { color: var(--purple); font-size: 12px; }
+.cover.has-artwork > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.catalog-search-empty { padding: 24px 0; }
+@media (max-width: 760px) {
+  .song-row-wrap:has(> .song-listen-link) { grid-template-columns: minmax(0, 1fr); }
+  .song-listen-link { justify-self: end; margin-bottom: 8px; }
+}
 .song-row-wrap .track-row {
   min-width: 0;
 }

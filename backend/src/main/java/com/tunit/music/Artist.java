@@ -21,5 +21,6 @@ public class Artist extends UuidEntity {
     public String getName() { return name; }
     public String getSource() { return source; }
     public String getExternalId() { return externalId; }
+    public void rename(String name) { this.name = Objects.requireNonNull(name); }
 
 }

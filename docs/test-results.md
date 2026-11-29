@@ -1,5 +1,22 @@
 # 검증 기록
 
+## 외부 음악 카탈로그·표지·YouTube Music — 2026-11-30
+
+| 실제 실행 | 결과 | 검증 범위 |
+| --- | --- | --- |
+| `backend/scripts/test-postgres.sh` | **100 PASS / FAIL0 / ERROR0 / SKIP0**, bootJar PASS | 기존72+적재16+공급자12. 실제 임시 PostgreSQL·Flyway V1/V2·14개 테이블, 완료 후 해당 클러스터 종료/삭제 |
+| `npm test` | **98 PASS**, 13파일 | 기존 기능·HTTP artwork 매핑·이미지 오류 대체·직접 링크/검색·선택 분리·빈 검색 |
+| `npm run build` | **PASS** | TypeScript strict·Vite, 사본 사전 검사 포함 |
+| `node contracts/generate-types.mjs --check` | **PASS** | 기존 OpenAPI/생성 타입 유지 |
+| `node frontend/design/generate.mjs` | **3 PASS**, 49상태 | 현재 곡 행/외부 링크/CSS를 단일 HTML에 반영 |
+| HTTP 모의 Playwright | **3묶음 PASS**, 런타임 오류0 | 표지/오류·선택과 외부 탭 분리, 10곡 CSRF 저장/새로고침, 빈 검색/1440·390·320px 배치 |
+| `backend/scripts/import-music.sh --help` | **PASS** | 관리자 스크립트 빌드·도움말, DB/서버 연결 없음 |
+| 실제 MusicBrainz CLI 검색 | **FAIL**, 종료2 `PROVIDER_UNAVAILABLE` | 최대3회 제한 재시도 후 유효 JSON 미확보, 적재 없음·추가 반복 중단 |
+
+브라우저는 서버를 시작하지 않고 실제 HTTP 모드 빌드와 API/이미지/외부 탭의 모의 응답을 사용했다. **실제 PostgreSQL 검사는 별도이며 EXT-16 전체 브라우저↔Spring↔DB E2E는 미실행**이다. 실제 공급자 표지·YouTube Music 재생, 검수된50~100곡 적재·국내곡 검색 성공률/표지 부족률도 미확인이다. 기본 공급자 OFF를 유지했다.
+
+첫 백엔드 실행은 V1에 이미 있는 외부 ID UNIQUE를 놓친 추가 검사1개가 실패해 중복 V3/잘못된 가정을 제거했고 최종100개를 재실행했다. 프론트 빌드의 테스트 옵션 타입 오류도 수정 후 빌드가 통과했다. 세부 [EXT-01~16 대조](external-music-implementation-review.md) · [작업 기록](work-log/2026-11-30-external-music-catalog.md). 로컬 로그·최종 브라우저 JSON/PNG는 `.preview/external-music-2026-11-30/`, JUnit XML은 `backend/build/test-results/test/`에 있다.
+
 ## 승인한 C 연결 궤도 적용 — 2026-11-30
 
 - `npm test`: **76 PASS**, 12파일. `npm run build`: **PASS**.

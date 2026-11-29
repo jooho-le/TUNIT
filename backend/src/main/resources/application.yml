@@ -26,6 +26,12 @@ server:
         secure: ${SESSION_COOKIE_SECURE:true}
 app:
   public-url: ${APP_PUBLIC_URL:http://localhost:5173}
+  musicbrainz:
+    enabled: ${MUSICBRAINZ_ENABLED:false}
+    user-agent: ${MUSICBRAINZ_USER_AGENT:}
+  theaudiodb:
+    enabled: ${THEAUDIODB_ENABLED:false}
+    v1-key: ${THEAUDIODB_V1_KEY:123}
   catalog:
     external-hosts: ${CATALOG_EXTERNAL_HOSTS:}
     artwork-hosts: ${CATALOG_ARTWORK_HOSTS:}

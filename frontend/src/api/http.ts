@@ -6,7 +6,7 @@ import type * as Wire from "./generated";
 type Page<T> = { items: T[]; page: number; size: number; totalElements: number };
 type CatalogData = { artists: Wire.ArtistSummary[]; tracks: Wire.TrackSummary[]; tags: Wire.TagSummary[] };
 const artist = (a: Wire.ArtistSummary): Artist => ({ id: a.id, name: a.name, genre: a.genres.map(g => g.name).join(" · ") || "장르 미등록", art: "lilac" });
-const track = (t: Wire.TrackSummary): Track => ({ id: t.id, title: t.title, artist: t.artists.map(a => a.name).join(" · ") || "아티스트 미등록", art: "lilac", length: "—", commonArtistGenres: t.commonArtistGenres.map(g => g.name), externalUrl: t.externalUrl });
+const track = (t: Wire.TrackSummary): Track => ({ id: t.id, title: t.title, artist: t.artists.map(a => a.name).join(" · ") || "아티스트 미등록", art: "lilac", length: "—", commonArtistGenres: t.commonArtistGenres.map(g => g.name), externalUrl: t.externalUrl, artworkUrl: t.artworkUrl });
 const match = (m: Wire.MatchDetailResponse): Match => ({ user: { id: m.userId, nickname: m.nickname }, score: m.similarityScore === null ? null : Math.round(m.similarityScore * 100),
   commonArtists: m.commonArtists.map(artist), commonTracks: m.commonTracks.map(track), newTracks: m.onlyOtherTracks.map(track),
   differentArtists: [], genres: m.commonGenres.map(g => g.name), moods: [], reason: m.reason ?? "비교할 정보가 부족합니다." });
