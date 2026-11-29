@@ -48,7 +48,7 @@ export default function Home() {
         </section>
         <section className="home-taste-summary" aria-labelledby="home-taste-title">
           <div className="home-taste-top"><span className="home-kicker">MY TASTE ID</span><span className="home-visibility">{taste.public ? "공개 중" : "비공개"}</span></div>
-          <div className="home-taste-visual"><Vinyl small /><span aria-hidden="true">✳</span></div>
+          <div className="home-taste-visual"><Vinyl small /></div>
           <h2 id="home-taste-title">나를 이루는 음악</h2>
           <p>아티스트 {taste.artists.length}명 · 좋아하는 곡 {taste.tracks.length}개</p>
           <div className="tag-row">{[...taste.genres, ...taste.moods.slice(0, 1)].map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>

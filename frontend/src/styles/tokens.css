@@ -1,0 +1,42 @@
+/* Observed Figma values: Design_Figma/tokens/observed.json and screen layers. */
+:root {
+  font-family: var(--font-body);
+  line-height: normal;
+  --color-canvas: #171717;
+  --color-yellow: #fff21a;
+  --color-purple: #a66bff;
+  --color-text: #f5f4ee;
+  --color-muted: #d0cec7;
+  --color-surface: #252525;
+  --color-intro: #241f2d; /* S03 / 27:2022 */
+  --color-paint: #470085; /* S01-B / 27:691–714 */
+  --color-rose: #803c67; /* S26 / 27:4901, S01-C2 / 27:1033 */
+  --color-rose-overlay: rgb(241 101 189 / 48%); /* S01-C1 / 27:849 */
+  --color-preview-overlay: rgb(236 223 255 / 35%); /* S01-C1 / 27:850 */
+  --color-empty-action: #895ad1; /* S26 / 27:4911 */
+  --font-body: "DM Sans", "Noto Sans KR", sans-serif;
+  --font-korean: "Noto Sans KR", sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Sans KR", "Iowan Old Style", Baskerville, serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --header-height: 76px;
+  --auth-width: 680px;
+  --auth-submit-width: 263px;
+  --auth-title-size: 55px;
+  --intro-width: 750px;
+  --intro-title-size: 96px;
+  --yellow: var(--color-yellow);
+  --purple: var(--color-purple);
+  --canvas: var(--color-canvas);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --surface: var(--color-surface);
+  --display-font: var(--font-display);
+  --editorial-header-height: var(--header-height);
+}

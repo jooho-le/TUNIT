@@ -13,3 +13,7 @@ dist/
 backend/.gradle/
 backend/build/
 frontend/coverage/
+
+# Figma design reference
+/design/
+/frontend/design/Design_Figma/

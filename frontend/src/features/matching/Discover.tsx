@@ -19,7 +19,7 @@ export function CandidateEmpty() {
         title={<>아직 닿지 않은 주파수.</>}
         description="아직 이곳에서 만날 수 있는 취향이 없어요. 당신의 음악부터 더 알아가 볼까요?"
       />
-      <Empty title="연결이 없어도, 탐색은 계속.">
+      <Empty className="candidate-empty" title="연결이 없어도, 탐색은 계속.">
         <p>
           혼자 내 음악을 더 알아가거나,
           <br />

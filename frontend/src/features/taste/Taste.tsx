@@ -6,6 +6,7 @@ import { useResource } from "../../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../../components/Feedback";
 import { Icon, Tag, Wordmark } from "../../components/ui";
 import { SongRow } from "../../components/SongRow";
+import { ConnectionOrbit } from "../../components/ConnectionOrbit";
 import { safeReturn } from "../auth/returnTo";
 
 export default function Taste({ view }: { view: "result" | "my" | "solo" }) {
@@ -82,12 +83,12 @@ export default function Taste({ view }: { view: "result" | "my" | "solo" }) {
         }
       />
       {error && <ErrorNotice error={error} />}
-      <div className="taste-page">
+      <div className={`taste-page taste-view-${view}`}>
         <section className="taste-id" data-reveal>
           <span className="micro">
             TUNIT TASTE ID / {profile.user.nickname}
           </span>
-          <div className="taste-flower">✳</div>
+          <ConnectionOrbit />
           <p className="micro">YOUR MUSIC PERSONALITY</p>
           <h2>
             {profile.summary ?? (profile.taste.moods.includes("그루비한")

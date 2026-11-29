@@ -180,7 +180,7 @@
     "title": "분석 연결 실패 · 기본 취향",
     "route": "/onboarding/analyzing",
     "group": 1,
-    "height": 1200,
+    "height": 1095,
     "offline": true,
     "expected": "연결은 잠시 멈춰도,"
   },

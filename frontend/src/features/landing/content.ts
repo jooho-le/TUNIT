@@ -1,4 +1,4 @@
-export const INTRO_DURATION = 3000;
+export const INTRO_DURATION = 4500;
 export const SPLASH_SHOTS = [
   { id: "taste", at: 0 },
   { id: "music", at: 0.22 },

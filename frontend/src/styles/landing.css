@@ -2,6 +2,9 @@
 .landing-page {
   --landing-gutter: var(--page-gutter, 4vw);
   --landing-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --landing-header-offset: calc(var(--editorial-header-height) + var(--banner-height, 0px));
+  --landing-scene-height: calc(100svh - var(--landing-header-offset) - var(--reel-height));
+  --landing-content-width: 1325px;
   overflow-x: clip;
 }
 .landing-page :is(h1, h2, h3, strong, b) {
@@ -272,7 +275,7 @@
   position: relative;
   z-index: 2;
   padding-bottom: 32px;
-  animation: splash-copy-in 420ms var(--landing-ease) both;
+  animation: splash-copy-in 630ms var(--landing-ease) both;
 }
 .splash-cut-copy > span, .splash-brand-line {
   font-size: 11px;
@@ -296,7 +299,7 @@
   left: 53%;
   width: min(83%, 510px);
   transform: translate(-50%, -50%) rotate(-6deg);
-  animation: splash-window-in 530ms var(--landing-ease) both;
+  animation: splash-window-in 795ms var(--landing-ease) both;
 }
 .splash-window-front { z-index: 1; }
 .splash-window-back {
@@ -393,7 +396,7 @@
   z-index: 2;
   right: 4%;
   top: 12%;
-  animation: splash-copy-in 420ms var(--landing-ease) both;
+  animation: splash-copy-in 630ms var(--landing-ease) both;
 }
 .splash-sticker { padding: 16px; transform: rotate(10deg); background: var(--canvas); color: var(--yellow); font-size: 19px; line-height: 0.95; letter-spacing: -0.04em; }
 .splash-art-people .splash-sticker { top: auto; bottom: 12%; background: var(--yellow); color: var(--canvas); font-size: 26px; }
@@ -428,7 +431,7 @@
 }
 .splash-wordmark > span {
   display: inline-block;
-  animation: editorial-letter-in 450ms var(--landing-ease) both;
+  animation: editorial-letter-in 675ms var(--landing-ease) both;
 }
 .splash-wordmark > span:last-child {
   color: var(--purple);
@@ -481,10 +484,9 @@
   to { transform: scaleX(1); }
 }
 #landing-stories,
-.landing-story {
-  scroll-margin-top: calc(
-    var(--editorial-header-height, 76px) + var(--banner-height, 0px) + 20px
-  );
+.landing-story,
+.landing-final {
+  scroll-margin-top: var(--landing-header-offset);
 }
 .landing-story-introduction {
   padding: 110px var(--landing-gutter);
@@ -511,9 +513,15 @@
   font-weight: 400;
 }
 .landing-story {
+  min-height: var(--landing-scene-height);
   padding: 0 var(--landing-gutter) 85px;
+  display: flex;
+  flex-direction: column;
 }
 .landing-story-rail {
+  width: 100%;
+  max-width: var(--landing-content-width);
+  margin-inline: auto;
   border-top: 1px solid var(--border);
   padding-top: 23px;
   display: flex;
@@ -528,12 +536,17 @@
 }
 .landing-story-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  width: 100%;
+  max-width: var(--landing-content-width);
+  margin-inline: auto;
+  flex: 1 0 auto;
   gap: 8vw;
   min-height: 680px;
   padding: 60px 0 30px;
 }
 .landing-story-copy {
+  min-width: 0;
   padding: 85px 0 60px;
 }
 .landing-kicker {
@@ -795,13 +808,13 @@
 }
 .landing-discovery-preview {
   width: 100%;
-  height: 350px;
+  max-width: 620px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   position: relative;
   align-content: start;
-  padding-top: 30px;
+  padding-top: 0;
 }
 .landing-album {
   min-width: 0;
@@ -855,10 +868,7 @@
   font-size: 9px;
 }
 .landing-now-playing {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -1285,9 +1295,7 @@
     font-size: 4px;
   }
   .landing-discovery-preview {
-    height: 315px;
     gap: 10px;
-    padding-top: 20px;
   }
   .landing-album-art > span {
     font-size: 65px;

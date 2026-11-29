@@ -108,7 +108,7 @@ function Layout() {
     );
   }
   return (
-    <div className={`app freshman-shell ${editorial ? "is-editorial" : ""} ${showNav ? "has-workspace-nav" : ""}`}>
+    <div className={`app freshman-shell ${editorial ? "is-editorial" : ""} ${showNav ? "has-workspace-nav" : ""} ${location.pathname === "/onboarding/intro" ? "is-onboarding-intro" : ""}`}>
       <a
         className="skip-link"
         href="#main-content"
@@ -134,7 +134,7 @@ function Layout() {
       >
         {!session.ready && !editorial ? <Loading /> : <Outlet />}
         <footer className="page-footer">
-          <span>© TUNIT 2026</span>
+          <span>© TUNIT</span>
           <Link to="/landing">SAME TASTE. NEW CONNECTION. ↗</Link>
           <span>[ GOOD MUSIC. BETTER PEOPLE. ]</span>
         </footer>

@@ -29,14 +29,14 @@ afterEach(() => {
   document.body.style.overflow = "";
 });
 
-describe("three-second app splash", () => {
+describe("4.5-second app splash", () => {
   it("shows the full-screen splash before the header, reel, and route content", () => {
     motionEnabled();
     document.body.style.overflow = "clip";
     const view = render(<App />);
     expect(splash()).toBeVisible();
     expect(splash()).toHaveClass("app-splash");
-    expect(splash()).toHaveStyle({ "--intro-duration": "3000ms" });
+    expect(splash()).toHaveStyle({ "--intro-duration": "4500ms" });
     expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("TUNIT 스플래시");
     expect(screen.queryByRole("button", { name: "메뉴 열기" })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "랜딩 챕터" })).not.toBeInTheDocument();
@@ -46,18 +46,18 @@ describe("three-second app splash", () => {
     expect(document.body.style.overflow).toBe("clip");
   });
 
-  it("finishes at three seconds exactly once, including React StrictMode effect replay", () => {
+  it("finishes at 4.5 seconds exactly once, including React StrictMode effect replay", () => {
     motionEnabled();
     vi.useFakeTimers();
     const complete = vi.fn();
     render(<StrictMode><MemoryRouter><IntroSequence onComplete={complete} /></MemoryRouter></StrictMode>);
-    act(() => vi.advanceTimersByTime(2999));
+    act(() => vi.advanceTimersByTime(4499));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
   });
 
-  it("plays taste, music, people, and brand cuts in order within the same three seconds", () => {
+  it("plays taste, music, people, and brand cuts in order over 4.5 seconds", () => {
     motionEnabled();
     vi.useFakeTimers();
     const complete = vi.fn();
@@ -70,19 +70,19 @@ describe("three-second app splash", () => {
       expect(visible[0]).toBeVisible();
     };
     expectShot("taste");
-    act(() => vi.advanceTimersByTime(659));
+    act(() => vi.advanceTimersByTime(989));
     expectShot("taste");
     act(() => vi.advanceTimersByTime(1));
     expectShot("music");
-    act(() => vi.advanceTimersByTime(659));
+    act(() => vi.advanceTimersByTime(989));
     expectShot("music");
     act(() => vi.advanceTimersByTime(1));
     expectShot("people");
-    act(() => vi.advanceTimersByTime(719));
+    act(() => vi.advanceTimersByTime(1079));
     expectShot("people");
     act(() => vi.advanceTimersByTime(1));
     expectShot("brand");
-    act(() => vi.advanceTimersByTime(959));
+    act(() => vi.advanceTimersByTime(1439));
     expect(complete).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(complete).toHaveBeenCalledTimes(1);
@@ -141,7 +141,7 @@ describe("three-second app splash", () => {
     expect(splash()).not.toBeInTheDocument();
   });
 
-  it("respects reduced motion on entry without waiting three seconds", () => {
+  it("respects reduced motion on entry without waiting 4.5 seconds", () => {
     render(<App />);
     expect(splash()).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("TUNIT — 취향이 맞는 사람을 발견하다");

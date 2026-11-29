@@ -33,7 +33,7 @@ describe("front-end route and interaction flows", () => {
     await signIn("a@example.com", false);
     view = open("/discover");
     expect(
-      await screen.findByRole("button", { name: /좋아하는 것부터 시작하기/ }),
+      await screen.findByRole("button", { name: /취향 찾아보기/ }),
     ).toBeVisible();
     expect(window.location.hash).toBe("#/onboarding/intro?next=%2Fdiscover");
   });
@@ -47,10 +47,10 @@ describe("front-end route and interaction flows", () => {
     await user.type(screen.getByLabelText("비밀번호"), "demo-password-123");
     await user.click(screen.getByRole("checkbox"));
     await user.click(
-      screen.getByRole("button", { name: /내 취향으로 시작하기/ }),
+      screen.getByRole("button", { name: /회원가입하기/ }),
     );
     await user.click(
-      await screen.findByRole("button", { name: /좋아하는 것부터 시작하기/ }),
+      await screen.findByRole("button", { name: /취향 찾아보기/ }),
     );
     const next = await screen.findByRole("button", { name: /다음으로/ });
     expect(next).toBeDisabled();
@@ -117,7 +117,7 @@ describe("front-end route and interaction flows", () => {
     await user.click(screen.getByRole("button", { name: "내 취향 삭제" }));
     await user.click(screen.getByRole("button", { name: /취향 삭제 확인/ }));
     await user.click(
-      await screen.findByRole("button", { name: /좋아하는 것부터 시작하기/ }),
+      await screen.findByRole("button", { name: /취향 찾아보기/ }),
     );
     expect(
       await screen.findByRole("button", { name: /다음으로/ }),

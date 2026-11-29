@@ -101,7 +101,7 @@ const views: View[] = [
   { key: "S05", screen: "S05", title: "좋아하는 곡 10개 선택", route: "/onboarding/tracks", group: 1, height: 2400 },
   { key: "S06", screen: "S06", title: "장르와 무드 선택", route: "/onboarding/mood", group: 1, height: 1650 },
   { key: "S07-A", screen: "S07", title: "취향 분석 중", route: "/onboarding/analyzing", group: 1, height: 1100 },
-  { key: "S07-B", screen: "S07", title: "분석 연결 실패 · 기본 취향", route: "/onboarding/analyzing", group: 1, height: 1200,
+  { key: "S07-B", screen: "S07", title: "분석 연결 실패 · 기본 취향", route: "/onboarding/analyzing", group: 1, height: 1095,
     offline: true, expected: "연결은 잠시 멈춰도," },
   { key: "S08", screen: "S08", title: "취향 분석 결과", route: "/taste", group: 2, height: 2400 },
   { key: "S09", screen: "S09", title: "로그인 후 홈", route: "/home", group: 2, height: 2000 },
@@ -181,7 +181,7 @@ function splitSelectors(selector: string) {
 }
 
 function exportCss() {
-  const css = ["global", "flows", "editorial", "landing", "readability"].map((name) =>
+  const css = ["global", "flows", "editorial", "landing", "readability", "tokens", "figma", "orbit"].map((name) =>
     readFileSync(`${dir}../src/styles/${name}.css`, "utf8")).join("\n");
   const tree = postcss.parse(css);
   tree.walkAtRules("import", (rule) => { rule.remove(); });
@@ -240,6 +240,13 @@ function serialize(root: HTMLElement, prefix: string) {
     const bytes = readFileSync(`${dir}../public${asset}`);
     image.src = `data:image/png;base64,${bytes.toString("base64")}`;
     image.loading = "eager";
+  });
+  root.querySelectorAll("svg image").forEach((image) => {
+    const asset = image.getAttribute("href");
+    if (!asset?.startsWith("/assets/figma/paint/") || !asset.endsWith(".svg"))
+      throw new Error(`Unexpected SVG image: ${asset}`);
+    const bytes = readFileSync(`${dir}../public${asset}`);
+    image.setAttribute("href", `data:image/svg+xml;base64,${bytes.toString("base64")}`);
   });
   return root.innerHTML;
 }
@@ -320,6 +327,8 @@ test("export actual frontend screens as one static, self-contained design atlas"
   expect(html).not.toMatch(/@import|fetch\(|localStorage|sessionStorage|passwordHash/);
   expect(fontCss).not.toMatch(/url\(https?:/);
   expect([...parsed.images].every((image) => image.src.startsWith("data:"))).toBe(true);
+  expect([...parsed.querySelectorAll("svg image")].every((image) =>
+    image.getAttribute("href")?.startsWith("data:image/svg+xml;base64,"))).toBe(true);
   const ids = [...parsed.querySelectorAll("[id]")].map((e) => e.id);
   expect(new Set(ids).size).toBe(ids.length);
   for (const element of parsed.querySelectorAll("[filter]")) {

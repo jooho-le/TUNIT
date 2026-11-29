@@ -28,3 +28,7 @@
 | 2026-11-27 | 현 위치 유지·번호 사본 검사/실행 전 차단·검사기7개 검증 | [번호 사본 재발 감지](2026-11-27-numbered-copy-detection.md) |
 | 2026-11-27 | 사본163개 백업 분리·전체 검증·감지/기록 보존·frontend 개발 준비 | [사본 정리·frontend 준비](2026-11-27-copy-cleanup-frontend-ready.md) |
 | 2026-11-29 | 홈 첫 행동·탐색 메뉴·랜딩 CTA·검색/입력 UX·76개 검사·정적 Chrome 검수 | [프론트 UX 개선](2026-11-29-frontend-ux-improvement.md) |
+| 2026-11-30 | 로컬 Figma49상태·원본SVG23개·토큰/공통 UI·Playwright 기능/픽셀 대조 | [Figma 디자인 반영](2026-11-30-figma-local-design-implementation.md) |
+| 2026-11-30 | 스플래시 3→4.5초·등장 효과/로고 지연 1.5배·76개 검사·49상태 보드 갱신 | [스플래시 속도 조정](2026-11-30-splash-playback-speed.md) |
+| 2026-11-30 | 음악 카드/재생 안내 겹침 해결·뷰포트별 섹션 높이·Playwright 9크기 검증 | [랜딩 화면 높이 수정](2026-11-30-landing-viewport-layout.md) |
+| 2026-11-30 | 초록 별표9곳을 승인한 C 연결 궤도SVG로 교체·Playwright18조합/랜딩9크기 검수 | [연결 궤도 적용](2026-11-30-remove-asterisk-decoration.md) |

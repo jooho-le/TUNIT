@@ -49,8 +49,8 @@ export default function IntroSequence({
     >
       <div className="splash-topline">
         <span>TUNIT <small>MUSIC CONNECTS US.</small></span>
-        <button className="splash-skip" onClick={onComplete}>
-          스플래시 건너뛰기 <Icon name="arrow" size={18} />
+        <button className="splash-skip" aria-label="스플래시 건너뛰기" onClick={onComplete}>
+          건너뛰기 <Icon name="arrow" size={18} />
         </button>
       </div>
       <h1 className="splash-accessible-title">TUNIT 스플래시</h1>

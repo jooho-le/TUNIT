@@ -2,6 +2,7 @@ import { Icon } from "../../components/ui";
 import { Link } from "react-router-dom";
 import { SoundWave } from "./HeroSection";
 import { stories, type Story } from "./content";
+import { ConnectionOrbit } from "../../components/ConnectionOrbit";
 
 function Record({
   tone = "yellow",
@@ -28,7 +29,7 @@ function TastePreview() {
         <span>YOUR TASTE ID</span>
         <Icon name="spark" size={18} />
       </div>
-      <div className="landing-taste-flower">✳</div>
+      <ConnectionOrbit />
       <span className="landing-preview-eyebrow">나의 취향을 이루는 조각들</span>
       <strong>
         나만의
@@ -189,7 +190,7 @@ function StorySection({ story }: { story: Story }) {
         </div>
         <figure className="landing-story-stage" data-reveal="zoom">
           <Preview />
-          <figcaption>INTERFACE STUDY / 화면 미리보기</figcaption>
+          <figcaption>INTERFACE STUDY /<span className="figma-screen-reader"> 화면 미리보기</span></figcaption>
         </figure>
       </div>
     </section>
