@@ -1,7 +1,7 @@
 import { Art, Icon } from "./ui";
 import type { Track } from "../types";
-export const musicUrl = (track: Track) =>
-  track.externalUrl === undefined ? `https://www.youtube.com/results?search_query=${encodeURIComponent(`${track.artist} ${track.title} official`)}` : track.externalUrl;
+import { musicLink } from "../features/musicLinks";
+export const musicUrl = (track: Track) => musicLink(track).href;
 export function SongRow({
   track,
   index = 0,
@@ -17,13 +17,15 @@ export function SongRow({
   disabled?: boolean;
   children?: React.ReactNode;
 }) {
+  const listen = musicLink(track);
   const body = (
     <>
       <span className="track-index">{String(index + 1).padStart(2, "0")}</span>
-      <Art art={track.art} />
+      <Art art={track.art} artworkUrl={track.artworkUrl} />
       <span className="track-info">
         <strong>{track.title}</strong>
         <span>{track.artist}</span>
+        {!onSelect && <span className="music-link-caption">{listen.label}</span>}
         {!!track.commonArtistGenres?.length && <span>공통 장르 · {track.commonArtistGenres.join(" · ")}</span>}
       </span>
       <span className="track-time">{track.length}</span>
@@ -46,17 +48,18 @@ export function SongRow({
         >
           {body}
         </button>
-      ) : musicUrl(track) ? (
+      ) : (
         <a
           className="track-row"
-          href={musicUrl(track)!}
+          href={listen.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${track.title} 외부 음악 검색`}
+          aria-label={`${track.title} ${listen.label}`}
         >
           {body}
         </a>
-      ) : <div className="track-row" aria-label={`${track.title} 외부 링크 없음`}>{body}</div>}
+      )}
+      {onSelect && <a className="song-listen-link" href={listen.href} target="_blank" rel="noopener noreferrer" aria-label={`${track.title} ${listen.label}`}>{listen.label}<Icon name="external" size={15} /></a>}
       {children}
     </div>
   );

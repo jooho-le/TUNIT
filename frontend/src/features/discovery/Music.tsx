@@ -10,6 +10,7 @@ import {
   Loading,
 } from "../../components/Feedback";
 import { SongRow, musicUrl } from "../../components/SongRow";
+import { musicLink, youtubeMusicSearch } from "../musicLinks";
 
 export function Music() {
   const resource = useResource(() => api.discovery(), "discovery"),
@@ -51,7 +52,7 @@ export function Music() {
       </div>
       {featured && (
         <section className="music-feature">
-          <Art art={featured.art} />
+          <Art art={featured.art} artworkUrl={featured.artworkUrl} />
           <div className="music-feature-copy">
             <span className="pill">먼저 들어볼 한 곡</span>
             <h2>{featured.title}</h2>
@@ -62,7 +63,7 @@ export function Music() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              외부 음악 서비스에서 듣기
+              {musicLink(featured).label}
               <Icon name="external" size={17} />
             </a> : <p className="sample-note">등록된 외부 듣기 링크가 없습니다.</p>}
           </div>
@@ -74,8 +75,9 @@ export function Music() {
         ))}
       </div>
       {!items.length && (
-        <Empty title="아직 탐색할 곡이 없어요.">
+        <Empty title={query.trim() ? "TUNIT에 아직 없는 곡이에요." : "아직 탐색할 곡이 없어요."}>
           <p>취향에 음악을 등록하거나 다른 검색어를 사용해 주세요.</p>
+          {query.trim() && <a className="text-link" href={youtubeMusicSearch("", query)} target="_blank" rel="noopener noreferrer">YouTube Music에서 검색 <Icon name="external" size={17} /></a>}
           <Link className="text-link" to="/my">
             내 취향 보완하기
           </Link>

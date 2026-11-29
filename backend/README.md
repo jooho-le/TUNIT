@@ -8,7 +8,7 @@ Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyw
 
 - Controller→Service→Repository, Entity와 공개 DTO 분리, 직접 DTO/페이지/공통 오류 응답.
 - 취향 COMPLETE: 아티스트 5명·곡 10곡·GENRE/MOOD 각각 1~3개. 회원가입은 Unicode 8자 이상/UTF-8 72바이트 이하 비밀번호, 닉네임 공백 정리 후 Unicode 1~50자, 별도 로그인.
-- 카탈로그는 등록 DB만 검색하며 이름/제목→UUID 순서, 기본20/최대50. 활성 GENRE·실제 참여 아티스트·곡/아티스트 장르 교집합을 반환한다. 기본 계정·음악·태그 자동 생성이나 외부 공급자 호출은 없다.
+- 사용자 카탈로그 API는 등록 DB만 검색하며 이름/제목→UUID 순서, 기본20/최대50. 활성 GENRE·실제 참여 아티스트·곡/아티스트 장르 교집합을 반환한다. 기본 계정·음악·태그 자동 생성이나 사용자 요청에 의한 외부 공급자 호출은 없다.
 - 개인 분석은 직접 선택·아티스트·곡 출처별 장르 분포를 정규화해 결합한다. 추천은 아티스트 Jaccard 30%·곡 Jaccard 30%·장르 cosine 40% 초기 가설이며 누락 특징은 null/가중치 재정규화한다. AI/임베딩·점수 영속 캐시가 없다.
 - 초대는 24시간·난수 토큰 SHA-256 저장·한 상대·완료 중복 금지. 익명 GET은 개인정보 없이 상태만 제공하고 매 비교마다 양측 공개/완료/동의/기한을 검사한다.
 - 관심 요청은 역할·PENDING 상태를 검사하고 수락과 연결 생성을 하나의 트랜잭션으로 처리한다. 사용자 쌍 잠금·부분 UNIQUE·@Version을 사용한다. 연결 해제는 현재 관계만 삭제하고 ACCEPTED 이력을 보존한다.
@@ -36,6 +36,12 @@ backend/scripts/test-postgres.sh
 
 전용 테스트 DB를 따로 쓸 때만 TUNIT_TEST_DB_URL/TUNIT_TEST_DB_USERNAME/TUNIT_TEST_DB_PASSWORD로 `./gradlew test`를 실행한다. 테스트는 격리 DB의 데이터를 초기화하므로 기존 개발/운영 DB를 지정하지 않는다.
 
+## 관리자 외부 음악 수집
+
+[카탈로그 안내](catalog/README.md)의 CLI를 사용한다. 기본 dry-run은 Flyway/DB 쓰기를 하지 않으며 `--apply`만 저장한다. MusicBrainz 정확한 MBID로 내부 UUID·선호 FK를 재사용하고, 기존 V1 UNIQUE와 트랜잭션 잠금을 이용한다. 공급자는 기본 OFF이며 표지/GENRE는 별도 검수 근거·기존 태그·호스트 허용을 요구한다. 웹 관리 API·스케줄러·일반 사용자 등록은 추가하지 않았다.
+
+2026-11-30 실제 임시 PostgreSQL 검사 **100 PASS**(기존72+외부 음악28), V1/V2·14개 테이블·bootJar 확인. 실제 MusicBrainz CLI 검색은 제한된 재시도 후 `PROVIDER_UNAVAILABLE`로 실패했다. 실데이터 50~100곡·실제 이미지 권리/품질 통계는 미완료다. [출처 검수](catalog/source-review.md)와 [EXT 검사 결과](../docs/external-music-implementation-review.md)를 구분해서 확인한다.
+
 ## 수동 실행과 남은 범위
 
 이번 작업에서는 상시 서버를 시작하지 않았다. 별도 개발 DB·검토한 음악/태그 데이터와 환경변수를 준비한 사용자가 직접 실행한다.
@@ -47,4 +53,4 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 
 GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자는 MOOD를 거절하고 조회는 활성 GENRE만 사용하지만 SQL 직접 입력까지 차단하지 못한다. ACCEPTED와 connection의 쌍 일치는 서비스 트랜잭션에서 보장하며 임의 외부 SQL에는 강제하지 않는다. 기존 데이터에 중복 PENDING이 있으면 V2는 실패하고 자동 삭제하지 않는다.
 
-추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 외부 공급자·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.
+추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 외부 공급자 실제 데이터 적재·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.

@@ -1,5 +1,6 @@
-import { type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { tracks } from "../features/catalog";
+import { musicLink, safeHttpsUrl } from "../features/musicLinks";
 type IconName =
   | "arrow"
   | "home"
@@ -97,21 +98,24 @@ export function Art({
   art,
   className = "",
   label,
+  artworkUrl,
 }: {
   art: string;
   className?: string;
   label?: string;
+  artworkUrl?: string | null;
 }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const url = safeHttpsUrl(artworkUrl);
+  const image = url && failed !== url;
   return (
     <div
-      className={`cover art-${art} ${className}`}
-      role={label ? "img" : undefined}
-      aria-label={label}
+      className={`cover art-${art} ${image ? "has-artwork" : ""} ${className}`}
+      role={!image && label ? "img" : undefined}
+      aria-label={!image ? label : undefined}
       aria-hidden={label ? undefined : true}
     >
-      <i />
-      <b />
-      <span className="art-grain" />
+      {image ? <img key={url} src={url} alt={label ?? ""} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(url)} /> : <><i /><b /><span className="art-grain" /></>}
     </div>
   );
 }
@@ -129,7 +133,7 @@ export function Vinyl({ small = false }: { small?: boolean }) {
 
 export const discovery = (index: number) => {
   window.open(
-    `https://www.youtube.com/results?search_query=${encodeURIComponent(`${tracks[index].artist} ${tracks[index].title} official`)}`,
+    musicLink(tracks[index]).href,
     "_blank",
     "noopener,noreferrer",
   );

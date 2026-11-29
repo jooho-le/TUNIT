@@ -50,6 +50,8 @@
 
 ## 중요한 본문·응답
 
+2026-11-30 외부 음악 작업에서도 기존 30개 HTTP 작업·OpenAPI·서버 DTO는 변경하지 않았다. 관리자 수집은 [별도 CLI](../backend/catalog/README.md)이며 사용자 요청 중 외부 공급자를 호출하지 않는다. React는 기존 `TrackSummary.artworkUrl`을 표시하고, 검토한 직접 음악 URL이 없으면 클라이언트에서 YouTube Music 검색 주소를 만든다. 검색 링크는 TUNIT 등록/저장 API가 아니다.
+
 - 취향 PUT: `{artistIds,trackIds,tagIds}` 세 배열 전체 교체. 공개·동의는 별도 `PATCH /me/profile/settings`의 `{isPublic?,comparisonConsent?}`로 변경한다. 부분 성공을 하나의 성공으로 표시하지 않는다.
 - 취향 COMPLETE: 아티스트 5명·곡 10곡·GENRE 1~3개·MOOD 1~3개. 닉네임 PATCH는 `{nickname}`만 받는다.
 - 관심 생성: `{recipientId}`만 받는다. 수락/거절/취소는 빈 본문이며 응답 `{id,status,connectionId,resolvedAt}`의 connectionId는 수락 때만 존재한다. 한마디 입력·일반 사용자 음악 등록은 확정된 서버 계약에 없어 HTTP UI에서 숨긴다.

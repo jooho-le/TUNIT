@@ -31,5 +31,10 @@ public class Track extends UuidEntity {
     public String getExternalUrl() { return externalUrl; }
     public String getArtworkUrl() { return artworkUrl; }
     public Instant getCreatedAt() { return createdAt; }
+    public void updateImportedMetadata(String title, String externalUrl, String artworkUrl) {
+        this.title = Objects.requireNonNull(title);
+        if (externalUrl != null) this.externalUrl = externalUrl;
+        if (artworkUrl != null) this.artworkUrl = artworkUrl;
+    }
 
 }

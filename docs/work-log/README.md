@@ -32,3 +32,5 @@
 | 2026-11-30 | 스플래시 3→4.5초·등장 효과/로고 지연 1.5배·76개 검사·49상태 보드 갱신 | [스플래시 속도 조정](2026-11-30-splash-playback-speed.md) |
 | 2026-11-30 | 음악 카드/재생 안내 겹침 해결·뷰포트별 섹션 높이·Playwright 9크기 검증 | [랜딩 화면 높이 수정](2026-11-30-landing-viewport-layout.md) |
 | 2026-11-30 | 초록 별표9곳을 승인한 C 연결 궤도SVG로 교체·Playwright18조합/랜딩9크기 검수 | [연결 궤도 적용](2026-11-30-remove-asterisk-decoration.md) |
+| 2026-11-30 | dev 기반 관리자 음악 적재·권리/MBID 게이트·표지/YT검색·백엔드100/프론트98 PASS·실제 공급자 검색 실패 명시 | [외부 음악 카탈로그](2026-11-30-external-music-catalog.md) |
+| 2026-11-30 | 미커밋45파일 보존·backend 최신화·외부 음악 기능 커밋/업로드와 dev PR 통합 | [backend Git 통합](2026-11-30-backend-git-integration.md) |

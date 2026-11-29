@@ -59,6 +59,22 @@ describe("Spring wire DTO to frontend view model contract", () => {
     expect(calls.every(c=>c.options.credentials === "include")).toBe(true);
     expect(await api.matches()).toEqual([]);
   });
+  it("preserves reviewed TrackSummary artworkUrl through catalog and discovery mapping", async () => {
+    server();
+    const original = fetch;
+    vi.stubGlobal("fetch", vi.fn(async (input: string, options?: RequestInit) => {
+      const response = await original(input, options);
+      if (input.includes("/catalog/tracks") || input.includes("/discover/tracks")) {
+        const body = await response.json();
+        body.items[0].artworkUrl = "https://covers.example.test/reviewed.jpg";
+        return json(body);
+      }
+      return response;
+    }));
+    const api = createHttpApi();
+    expect((await api.catalog()).tracks[0].artworkUrl).toBe("https://covers.example.test/reviewed.jpg");
+    expect((await api.discovery())[0].artworkUrl).toBe("https://covers.example.test/reviewed.jpg");
+  });
   it("sends the three UUID arrays only and saves public settings through the separate PATCH", async () => {
     const { api, calls, getSettings } = server(); const profile = await api.profile();
     await api.saveTaste({ ...profile.taste, public: false });

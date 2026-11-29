@@ -12,6 +12,7 @@ export interface Artist {
 export interface Track {
   commonArtistGenres?: string[];
   externalUrl?: string | null;
+  artworkUrl?: string | null;
   id: string;
   title: string;
   artist: string;
