@@ -1,5 +1,14 @@
 # 검증 기록
 
+## 랜딩 카드 겹침·화면 높이 수정 — 2026-11-30
+
+- `npm test`: **76 PASS**, 12파일. `npm run build`: **PASS**.
+- `node frontend/design/generate.mjs`: **3 PASS**, 49상태 보드 갱신.
+- Playwright 실제 빌드: **9크기 PASS**(320~3440px). 기능 소개 36조합의 높이/카드 경계, Hero/마지막 CTA 높이, 가로 넘침·앨범/재생 안내/캡션 겹침과 데스크톱 하단 메뉴 가림을 검사했다. 보호된 음악 CTA의 로그인 복귀 주소도 유지됐다. 런타임 오류 0.
+- `git diff --check`: **PASS**. 개발/프리뷰/백엔드 서버는 실행하지 않았다.
+
+모바일은 전체 내용을 읽을 수 있도록 한 화면보다 길어질 수 있다. Chrome의 로컬 mock 빌드를 요청 가로채기로 제공해 검사했으며 실제 Spring/DB 통합 결과가 아니다. 전체 49상태의 픽셀 비교는 재실행하지 않았다. 최종 PNG54장·좌표 JSON·검사 스크립트: `.preview/landing-viewport-2026-11-30/`. [상세 작업 기록](work-log/2026-11-30-landing-viewport-layout.md).
+
 ## 로컬 Figma 디자인 반영 — 2026-11-30
 
 | 실제 실행 | 결과 | 범위 |

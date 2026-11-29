@@ -30,3 +30,4 @@
 | 2026-11-29 | 홈 첫 행동·탐색 메뉴·랜딩 CTA·검색/입력 UX·76개 검사·정적 Chrome 검수 | [프론트 UX 개선](2026-11-29-frontend-ux-improvement.md) |
 | 2026-11-30 | 로컬 Figma49상태·원본SVG23개·토큰/공통 UI·Playwright 기능/픽셀 대조 | [Figma 디자인 반영](2026-11-30-figma-local-design-implementation.md) |
 | 2026-11-30 | 스플래시 3→4.5초·등장 효과/로고 지연 1.5배·76개 검사·49상태 보드 갱신 | [스플래시 속도 조정](2026-11-30-splash-playback-speed.md) |
+| 2026-11-30 | 음악 카드/재생 안내 겹침 해결·뷰포트별 섹션 높이·Playwright 9크기 검증 | [랜딩 화면 높이 수정](2026-11-30-landing-viewport-layout.md) |

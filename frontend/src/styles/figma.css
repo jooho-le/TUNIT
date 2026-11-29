@@ -71,7 +71,7 @@
 .freshman-shell .candidate-empty + .page-footer { margin-top: 24px; }
 .landing-story-taste .landing-story-stage { background: var(--color-rose-overlay); border-radius: 30px; }
 .landing-story-taste .landing-taste-preview { background: var(--color-preview-overlay); border-radius: 20px; }
-.landing-story-taste .landing-story-detail { font-size: 36px; line-height: 27.2px; white-space: nowrap; }
+.landing-story-taste .landing-story-detail { font-size: clamp(18px, 2vw, 28px); line-height: 1.5; white-space: normal; max-width: none; }
 .freshman-shell .landing-story-taste .landing-story-action { width: 273px; min-height: 83px; justify-content: center; font-size: 24px; line-height: 23.8px; border-radius: var(--radius-card); }
 .landing-story-taste .landing-story-action > svg { display: none; }
 .landing-story-twin { background: #000; }
