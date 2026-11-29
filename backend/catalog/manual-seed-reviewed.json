@@ -1,0 +1,1359 @@
+{
+  "usage": "NON_COMMERCIAL_DEVELOPMENT",
+  "provider": "MANUAL_REVIEWED",
+  "artists": [
+    {
+      "externalId": "tunit-seed-v1/artist/bts",
+      "internalId": "90717cff-baa3-5c69-b673-5cdd27082b78",
+      "name": "BTS",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/newjeans",
+      "internalId": "6323c276-5bbc-5927-a351-2c9d5760b90b",
+      "name": "NewJeans",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/coldplay",
+      "internalId": "8c314524-f607-5199-9ce5-29734008a1b9",
+      "name": "Coldplay",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/searchtrack.php?s=Coldplay&t=Yellow",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/iu",
+      "internalId": "f089f7c0-ce61-5c20-9622-5e3764c12cee",
+      "name": "IU",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.edam-ent.com/html/sub02/sub02_0201.php?bbsCode=b_notice02&idx=87&page=1&vType=view",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/the-beatles",
+      "internalId": "5bdf6ff6-024e-54d9-ac19-9866ee352433",
+      "name": "The Beatles",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.thebeatles.com/come-together",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/halsey",
+      "internalId": "79e6bf2a-c4cc-5ba0-b493-8f947a87b643",
+      "name": "Halsey",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/sia",
+      "internalId": "0392b043-fbbb-5991-bd2c-0c5eaa8aa445",
+      "name": "Sia",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "reuse": null
+    }
+  ],
+  "tracks": [
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/01",
+      "internalId": "5fa5fed5-f7af-5c92-8068-d895788c277c",
+      "title": "Life Goes On",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/02",
+      "internalId": "8ebe0936-04ca-58eb-af3b-7b42b22574e8",
+      "title": "내 방을 여행하는 법",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/03",
+      "internalId": "cd5ceb29-149c-5dbc-9ba4-588fb32ecdb6",
+      "title": "Blue & Grey",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/05",
+      "internalId": "2fd8a0f0-ea87-507c-82b3-bb9486dd5600",
+      "title": "잠시",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/06",
+      "internalId": "cf0f76de-bac0-5c5c-a375-209a8eda93dc",
+      "title": "병",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/07",
+      "internalId": "fddfa98c-c870-551f-bc2b-c1074956553b",
+      "title": "Stay",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/be-2020/08",
+      "internalId": "ce9ff4f3-a1b9-54ab-a070-78ef67209d37",
+      "title": "Dynamite",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "albumId": "be-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/01",
+      "internalId": "f9e646fc-f897-5f8e-9df9-e36313ecf265",
+      "title": "New Jeans",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/02",
+      "internalId": "f8a4a0f7-ac99-5242-ac20-894e1475b522",
+      "title": "Super Shy",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/03",
+      "internalId": "91da8939-4dd7-524e-99e6-dcad30f5cd4c",
+      "title": "ETA",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/04",
+      "internalId": "b9bae7be-6fff-5cec-bd45-1acf6f63b8f8",
+      "title": "Cool With You",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/05",
+      "internalId": "cb81841d-fde2-5a2d-bb06-8ce4649efe6a",
+      "title": "Get Up",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/06",
+      "internalId": "4af05f35-98e2-5cb4-8173-ab1b9dc4d47f",
+      "title": "ASAP",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "albumId": "get-up-2023",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/05",
+      "internalId": "ed4e126c-d351-57e2-adea-5798752a4355",
+      "title": "Yellow",
+      "version": "Parachutes album track; TheAudioDB track 32724184, album 2109615",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/searchtrack.php?s=Coldplay&t=Yellow",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/iu/unknown-planet-2026/01",
+      "internalId": "94a5d1ab-5577-59e6-b964-8d067582e987",
+      "title": "이 별로부터",
+      "version": "Original digital single tracklist (2026-09-10); numbered publisher titles",
+      "albumId": "unknown-planet-2026",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/iu",
+          "expectedName": "IU",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.edam-ent.com/html/sub02/sub02_0201.php?bbsCode=b_notice02&idx=87&page=1&vType=view",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/iu/unknown-planet-2026/02",
+      "internalId": "6c637d81-8bbf-514c-94f6-a95be71c43b3",
+      "title": "Dear my crazy soulmate",
+      "version": "Original digital single tracklist (2026-09-10); numbered publisher titles",
+      "albumId": "unknown-planet-2026",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/iu",
+          "expectedName": "IU",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.edam-ent.com/html/sub02/sub02_0201.php?bbsCode=b_notice02&idx=87&page=1&vType=view",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/the-beatles/abbey-road-1969/01",
+      "internalId": "33dbba69-9bd7-5db2-a3a5-1c1806eabe89",
+      "title": "Come Together",
+      "version": "Abbey Road original studio song; no live/remaster identifier asserted",
+      "albumId": "abbey-road-1969",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/the-beatles",
+          "expectedName": "The Beatles",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.thebeatles.com/come-together",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/01",
+      "internalId": "e0e369ac-ab66-5196-bcf2-1280441f5616",
+      "title": "Intro : Persona",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/02",
+      "internalId": "ac27ef9a-f0b1-5d0f-b36d-0a00389eca51",
+      "title": "작은 것들을 위한 시 (Boy With Luv) (Feat. Halsey)",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        },
+        {
+          "artistExternalId": "tunit-seed-v1/artist/halsey",
+          "expectedName": "Halsey",
+          "role": "FEATURED"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/03",
+      "internalId": "0979ada9-a40e-50aa-a3c4-68cf495011e8",
+      "title": "Make It Right",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/04",
+      "internalId": "25888675-3847-5143-96c3-759e791f6d72",
+      "title": "Jamais Vu",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/05",
+      "internalId": "864e0c35-4021-5d7c-90ad-09a7f3662b77",
+      "title": "Dionysus",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/06",
+      "internalId": "1e43ac10-9b52-5d3e-8157-95cc4d60047c",
+      "title": "Interlude : Shadow",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/07",
+      "internalId": "b42a8ef8-5404-5016-bdf1-406b3dc7dc83",
+      "title": "Black Swan",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/08",
+      "internalId": "6f8e121d-ff2c-5516-a832-4febc0c1ce87",
+      "title": "Filter",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/09",
+      "internalId": "be7fb13e-56e4-5e73-a218-136f7a8b82c3",
+      "title": "시차",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/10",
+      "internalId": "b58bf3ae-d767-5d80-a558-9ee3aaa16db9",
+      "title": "Louder than bombs",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/11",
+      "internalId": "d3d28ed3-380f-5bd9-a258-60ffddded24b",
+      "title": "ON",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/12",
+      "internalId": "07c23dcd-3e8a-57f2-81ea-0edaed3ec5df",
+      "title": "욱 (UGH!)",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/13",
+      "internalId": "9081fd75-b3e1-5e29-99e7-f583a695ae29",
+      "title": "00:00 (Zero O'Clock)",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/14",
+      "internalId": "936af249-8b33-5eab-9de0-bdcf44482b6f",
+      "title": "Inner Child",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/15",
+      "internalId": "72845d2a-46fd-589d-9022-11310d8a2cf0",
+      "title": "친구",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/16",
+      "internalId": "f144dc80-87d8-5cf8-8dc3-6abc761d2eec",
+      "title": "Moon",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/17",
+      "internalId": "1f0b15bc-909e-5520-9f8e-de1afb33caf2",
+      "title": "Respect",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/18",
+      "internalId": "96459bc7-b7ff-536c-aa09-685a2e5ba2b5",
+      "title": "We are Bulletproof : the Eternal",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/19",
+      "internalId": "e2379b56-9170-5bd4-89ff-7e2acf8b6395",
+      "title": "Outro : Ego",
+      "version": "Original 2020 album tracklist; no live/remaster asserted",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/20",
+      "internalId": "c159f99a-9d8f-5c27-9908-e0510e84cefd",
+      "title": "ON (Feat. Sia)",
+      "version": "Original 2020 album tracklist; digital-only edition",
+      "albumId": "map-of-the-soul-7-2020",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/bts",
+          "expectedName": "BTS",
+          "role": "PRIMARY"
+        },
+        {
+          "artistExternalId": "tunit-seed-v1/artist/sia",
+          "expectedName": "Sia",
+          "role": "FEATURED"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/01",
+      "internalId": "27808339-a309-568a-89bf-5e7f5ff343f5",
+      "title": "Attention",
+      "version": "Original EP tracklist PDCV-9009 (2022)",
+      "albumId": "new-jeans-2022",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/kidbwk",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/02",
+      "internalId": "6f3717a2-6fc9-568b-8393-d9b2837d0688",
+      "title": "Hype Boy",
+      "version": "Original EP tracklist PDCV-9009 (2022)",
+      "albumId": "new-jeans-2022",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/kidbwk",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/03",
+      "internalId": "d51c750a-adae-5256-a722-1d2226eb6ae7",
+      "title": "Cookie",
+      "version": "Original EP tracklist PDCV-9009 (2022)",
+      "albumId": "new-jeans-2022",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/kidbwk",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/04",
+      "internalId": "ef43fcdd-9440-596b-ad69-62e0fe0b049b",
+      "title": "Hurt",
+      "version": "Original EP tracklist PDCV-9009 (2022)",
+      "albumId": "new-jeans-2022",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/newjeans",
+          "expectedName": "NewJeans",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/kidbwk",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/01",
+      "internalId": "520d0bf0-01bd-566a-a643-abaa5088deeb",
+      "title": "Don't Panic",
+      "version": "Parachutes album 2109615 track 1; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724180",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/02",
+      "internalId": "3481e9b8-b481-53db-9c5c-6eeec4556961",
+      "title": "Shiver",
+      "version": "Parachutes album 2109615 track 2; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724181",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/03",
+      "internalId": "cbb66ed6-ce6d-599b-8686-09015b682ded",
+      "title": "Spies",
+      "version": "Parachutes album 2109615 track 3; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724182",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/04",
+      "internalId": "8dffb550-6d54-5887-ab62-91bb322a9030",
+      "title": "Sparks",
+      "version": "Parachutes album 2109615 track 4; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724183",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/06",
+      "internalId": "28961aa8-7111-58e7-9b40-224f7e52b84c",
+      "title": "Trouble",
+      "version": "Parachutes album 2109615 track 6; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724185",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/07",
+      "internalId": "6721a383-280d-5043-95d1-ee28eca820bf",
+      "title": "Parachutes",
+      "version": "Parachutes album 2109615 track 7; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724186",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/08",
+      "internalId": "d4790a94-f820-541b-8249-714fe0a182e9",
+      "title": "High Speed",
+      "version": "Parachutes album 2109615 track 8; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724187",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/09",
+      "internalId": "1762f028-c71c-5809-ae30-2bfe783824eb",
+      "title": "We Never Change",
+      "version": "Parachutes album 2109615 track 9; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724188",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    },
+    {
+      "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/10",
+      "internalId": "4358d1cf-8b4e-51e1-a9bc-3a80199101b0",
+      "title": "Everything's Not Lost",
+      "version": "Parachutes album 2109615 track 10; source-described album edition",
+      "albumId": "parachutes-2000",
+      "creditsComplete": true,
+      "credits": [
+        {
+          "artistExternalId": "tunit-seed-v1/artist/coldplay",
+          "expectedName": "Coldplay",
+          "role": "PRIMARY"
+        }
+      ],
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/track.php?h=32724189",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "artwork": null,
+      "externalLink": null,
+      "reuse": null
+    }
+  ]
+}

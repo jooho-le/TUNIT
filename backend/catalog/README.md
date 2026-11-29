@@ -4,6 +4,8 @@
 
 음악 검색은 기존 DB를 읽는다. 이 도구는 관리자가 직접 실행하는 일회성 프로세스이며 서버나 사용자용 등록 API를 열지 않는다. **MusicBrainz/표지 연동은 기본 OFF**다. 파일은 기본 시드가 아니며, 앱 시작 시 적재하지 않는다.
 
+2026-11-30 추가: [장애 진단·수동/TheAudioDB metadata 적재](resilience.md). 기존 MusicBrainz `--manifest`와 별도로 외부 호출 없는 `--manual-manifest`, opt-in `--audiodb-manifest`, 요청2회 한도의 `--diagnose-musicbrainz`를 제공한다. [검수한 소량 수동 시드](manual-seed-review.md)는 자동 적재하지 않는다.
+
 ## 실행
 
 JDK21·프로젝트 의존성과 마이그레이션된 전용 개발 PostgreSQL이 필요하다. 기존 `DB_URL`(JDBC URL)·`DB_USERNAME`·`DB_PASSWORD`를 실행 환경에 주입한다. `.env.example`은 자동으로 읽지 않으며 실제 자격증명을 파일/명령 이력/커밋에 넣지 않는다.

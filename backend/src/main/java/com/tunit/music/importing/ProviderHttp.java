@@ -16,20 +16,33 @@ public final class ProviderHttp implements AutoCloseable {
     @FunctionalInterface public interface Pause { void sleep(long millis) throws InterruptedException; }
     public static final class Failure extends RuntimeException {
         public final String code;
-        public Failure(String code) { super(code); this.code = code; }
+        public final String diagnostic;
+        public final Integer httpStatus;
+        public final int attempts;
+        public Failure(String code) { this(code,code,null,0); }
+        public Failure(String code,String diagnostic,Integer httpStatus,int attempts) {
+            super(code);this.code=code;this.diagnostic=diagnostic;this.httpStatus=httpStatus;this.attempts=attempts;
+        }
     }
+    public record Diagnostic(String operation, Integer httpStatus, String diagnostic, int attempts) {}
     private final Exchange exchange;
     private final Pause pause;
     private final LongSupplier millis;
     private final Map<String, Long> next = new HashMap<>();
     public ProviderHttp() { this(jdk(), Thread::sleep, () -> System.nanoTime() / 1_000_000); }
     public ProviderHttp(Exchange exchange, Pause pause, LongSupplier millis) { this.exchange = exchange; this.pause = pause; this.millis = millis; }
-    public synchronized Response get(URI uri, String agent) {
+    public Response get(URI uri, String agent) { return request(uri,agent,3); }
+    /** A diagnostic is one request, never the normal three-attempt collection policy. */
+    public Diagnostic inspect(String operation,URI uri,String agent) {
+        try { var result=request(uri,agent,1);return new Diagnostic(operation,result.status(),"HTTP_"+result.status(),1); }
+        catch(Failure failure){return new Diagnostic(operation,failure.httpStatus,failure.diagnostic,failure.attempts);}
+    }
+    private synchronized Response request(URI uri, String agent,int attempts) {
         String host = uri.getHost();
         if (!"https".equals(uri.getScheme()) || uri.getUserInfo() != null || uri.getPort() != -1
             || !Set.of("musicbrainz.org", "coverartarchive.org", "www.theaudiodb.com").contains(host)) throw new Failure("PROVIDER_HOST_REJECTED");
         long interval = "www.theaudiodb.com".equals(host) ? 2100 : 1100;
-        for (int attempt = 0; attempt < 3; attempt++) {
+        for (int attempt = 0; attempt < attempts; attempt++) {
             try {
                 long wait = Math.max(0, next.getOrDefault(host, millis.getAsLong()) - millis.getAsLong());
                 if (wait > 0) pause.sleep(wait);
@@ -37,25 +50,35 @@ public final class ProviderHttp implements AutoCloseable {
                 Response response = exchange.get(uri, agent);
                 if (response.status() == 200 || response.status() == 404) return response;
                 if (response.status() != 429 && response.status() != 503 && response.status() != 502 && response.status() != 504)
-                    throw new Failure("PROVIDER_HTTP_ERROR");
-                if (attempt == 2) throw new Failure("PROVIDER_UNAVAILABLE");
+                    throw new Failure("PROVIDER_HTTP_ERROR","HTTP_"+response.status(),response.status(),attempt+1);
+                if (attempt == attempts-1) throw new Failure("PROVIDER_UNAVAILABLE","HTTP_"+response.status(),response.status(),attempt+1);
                 long backoff = response.status() == 429 ? 60_000 : 1100L * (1L << attempt);
                 // Honor Retry-After only within this bounded CLI operation; larger requests are deferred.
                 String after = response.headers().entrySet().stream().filter(e -> e.getKey().equalsIgnoreCase("Retry-After"))
                     .flatMap(e -> e.getValue().stream()).findFirst().orElse("");
                 if (after.matches("\\d+")) {
                     long seconds;
-                    try { seconds = Long.parseLong(after); } catch (NumberFormatException e) { throw new Failure("PROVIDER_RETRY_LATER"); }
-                    if (seconds > 60) throw new Failure("PROVIDER_RETRY_LATER");
+                    try { seconds = Long.parseLong(after); } catch (NumberFormatException e) { throw new Failure("PROVIDER_RETRY_LATER","HTTP_"+response.status(),response.status(),attempt+1); }
+                    if (seconds > 60) throw new Failure("PROVIDER_RETRY_LATER","HTTP_"+response.status(),response.status(),attempt+1);
                     backoff = Math.max(backoff, seconds * 1000);
-                } else if (!after.isEmpty()) throw new Failure("PROVIDER_RETRY_LATER");
+                } else if (!after.isEmpty()) throw new Failure("PROVIDER_RETRY_LATER","HTTP_"+response.status(),response.status(),attempt+1);
                 pause.sleep(backoff);
             } catch (IOException error) {
-                if (attempt == 2) throw new Failure("PROVIDER_UNAVAILABLE");
+                if (attempt == attempts-1) throw new Failure("PROVIDER_UNAVAILABLE",ioDiagnostic(error),null,attempt+1);
                 try { pause.sleep(1100L * (1L << attempt)); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new Failure("PROVIDER_INTERRUPTED"); }
             } catch (InterruptedException error) { Thread.currentThread().interrupt(); throw new Failure("PROVIDER_INTERRUPTED"); }
         }
         throw new Failure("PROVIDER_UNAVAILABLE");
+    }
+    private static String ioDiagnostic(Throwable error) {
+        String fallback="IO_FAILURE";
+        for(int depth=0;error!=null && depth<8;depth++,error=error.getCause()) {
+            if(error instanceof java.net.UnknownHostException || error instanceof java.nio.channels.UnresolvedAddressException)return "DNS_FAILURE";
+            if(error instanceof javax.net.ssl.SSLException)return "TLS_FAILURE";
+            if(error instanceof java.net.http.HttpTimeoutException || error instanceof java.net.SocketTimeoutException || error instanceof TimeoutException)return "TIMEOUT";
+            if(error instanceof java.net.ConnectException)fallback="CONNECT_FAILURE";
+        }
+        return fallback;
     }
     /** Drain the last rate slot while the CLI process lock is still held, including consecutive runs. */
     @Override public synchronized void close() {
@@ -72,10 +95,10 @@ public final class ProviderHttp implements AutoCloseable {
             try {
                 var response = pending.get(10, TimeUnit.SECONDS);
                 return new Response(response.statusCode(), response.headers().map(), response.body());
-            } catch (TimeoutException timeout) { pending.cancel(true); throw new IOException("PROVIDER_TIMEOUT"); }
+            } catch (TimeoutException timeout) { pending.cancel(true); throw new IOException("PROVIDER_TIMEOUT",timeout); }
             catch (ExecutionException failure) {
                 if (failure.getCause() instanceof Failure known) throw known;
-                throw new IOException("PROVIDER_IO");
+                throw new IOException("PROVIDER_IO",failure.getCause());
             } catch (InterruptedException interrupted) { pending.cancel(true); throw interrupted; }
         };
     }

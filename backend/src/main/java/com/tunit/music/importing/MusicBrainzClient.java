@@ -19,6 +19,9 @@ public final class MusicBrainzClient {
     public String agent() { check(); return agent; }
     private void check() {
         if (!enabled) throw new ProviderHttp.Failure("MUSICBRAINZ_DISABLED");
+        validateAgent(agent);
+    }
+    static void validateAgent(String agent) {
         if (agent.length() > 300 || agent.contains("\n") || agent.contains("\r") || !agent.matches("TUNIT/[^ ]+ \\([^()]+\\)")
             || agent.contains("REAL-CONTACT") || agent.contains("example.") || !(agent.contains("@") || agent.contains("https://")))
             throw new ProviderHttp.Failure("MUSICBRAINZ_CONTACT_REQUIRED");
@@ -27,6 +30,11 @@ public final class MusicBrainzClient {
         boolean url=false;
         try {var uri=URI.create(contact);url="https".equals(uri.getScheme()) && uri.getHost()!=null && uri.getUserInfo()==null;} catch(IllegalArgumentException ignored) {}
         if(!email&&!url) throw new ProviderHttp.Failure("MUSICBRAINZ_CONTACT_REQUIRED");
+    }
+    public List<ProviderHttp.Diagnostic> diagnose() {
+        check();
+        return List.of(http.inspect("SEARCH_ARTIST",URI.create("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=1&query=BTS"),agent),
+            http.inspect("LOOKUP_ARTIST",URI.create("https://musicbrainz.org/ws/2/artist/b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d?fmt=json"),agent));
     }
     public ArtistData artist(UUID id) {
         var root = lookup("artist", id, "");

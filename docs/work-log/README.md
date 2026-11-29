@@ -34,3 +34,4 @@
 | 2026-11-30 | 초록 별표9곳을 승인한 C 연결 궤도SVG로 교체·Playwright18조합/랜딩9크기 검수 | [연결 궤도 적용](2026-11-30-remove-asterisk-decoration.md) |
 | 2026-11-30 | dev 기반 관리자 음악 적재·권리/MBID 게이트·표지/YT검색·백엔드100/프론트98 PASS·실제 공급자 검색 실패 명시 | [외부 음악 카탈로그](2026-11-30-external-music-catalog.md) |
 | 2026-11-30 | 미커밋45파일 보존·backend 최신화·외부 음악 기능 커밋/업로드와 dev PR 통합 | [backend Git 통합](2026-11-30-backend-git-integration.md) |
+| 2026-11-30 | 안전 진단·metadata 분리·오프라인50곡/7아티스트·UUID/FK 보존·생성물 중복 정리·116/98 PASS | [외부 음악 장애 대응](2026-11-30-external-music-resilience.md) |

@@ -41,7 +41,8 @@ elif [ -x /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/jav
   export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 fi
 cd "$TUNIT_BACKEND_DIR"
-"${TUNIT_GRADLE_BIN:-./gradlew}" --no-daemon --console=plain test bootJar --rerun-tasks
+# Discard generated copies/stale migrations before assembling or testing the classpath.
+"${TUNIT_GRADLE_BIN:-./gradlew}" --no-daemon --console=plain clean test bootJar --rerun-tasks
 mkdir -p build/reports
 {
   printf 'Temporary PostgreSQL verification (cluster stopped after this report)\n'

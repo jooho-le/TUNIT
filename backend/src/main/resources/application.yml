@@ -31,6 +31,8 @@ app:
     user-agent: ${MUSICBRAINZ_USER_AGENT:}
   theaudiodb:
     enabled: ${THEAUDIODB_ENABLED:false}
+    metadata-enabled: ${THEAUDIODB_METADATA_ENABLED:false}
+    user-agent: ${THEAUDIODB_USER_AGENT:}
     v1-key: ${THEAUDIODB_V1_KEY:123}
   catalog:
     external-hosts: ${CATALOG_EXTERNAL_HOSTS:}

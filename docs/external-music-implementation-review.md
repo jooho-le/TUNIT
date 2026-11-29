@@ -2,6 +2,8 @@
 
 기준: [Codex 구현 명세](https://app.notion.com/p/427d062130a981e99051fe625efec90d), [이용권한 검수](https://app.notion.com/p/427d062130a9817589e9ec81cca52662). 확인일 2026-11-30. Notion은 읽기만 한다.
 
+이 문서는 최초 연동 당시 기록이다. 이후 별도 명세의 진단·수동 적재·TheAudioDB metadata와 최신116개 검사/실제 HTTP 결과는 [장애 대응 대조](external-music-resilience-review.md)를 따른다.
+
 ## 구현 전 차이와 해결
 
 1. 시작한 `backend`는 `dev`보다 20커밋 뒤로 V1·11개 API만 있었다. 사용자의 “dev 위에 개발” 지시에 따라 `dev`(`1cc1192`)로 전환했다. 기존 V1/V2·30개 HTTP 작업·생성 타입·최신 디자인을 재사용하며 기존 backend 브랜치는 변경하지 않는다.
