@@ -17,6 +17,8 @@ VITE_API_MODE=mock npm run dev
 
 실행 중인 **전용 개발 PostgreSQL**과 DB_URL/DB_USERNAME/DB_PASSWORD가 필요하다. 이전 검증용 임시 DB는 검사 후 종료/삭제했으므로 개발 서버용 DB가 아니다. Spring은 `.env.example`이나 `.env`를 자동으로 읽지 않는다. 아래 주소/계정은 실제 준비한 개발 DB로 바꾼다.
 
+**2026-11-30 실행 오류 확인:** `SPRING_PROFILES_ACTIVE=local ./gradlew clean bootRun`만 복사하면 DB 환경변수가 설정되지 않은 터미널에서는 실행되지 않는다. `'url' must start with "jdbc"`는 URL 형식/전달 문제다. DB_URL은 `jdbc:postgresql://호스트:포트/DB이름`이어야 하며, 아래 DB 설정과 기동을 같은 터미널에서 수행한다. 실제 PostgreSQL과 해당 DB/계정이 준비되어 있어야 한다. 접속 문자열에 비밀번호를 넣거나 실제 설정값 전체를 채팅에 출력하지 않는다. [원인 확인 기록](2026-11-30-backend-db-startup-diagnosis.md).
+
 터미널1 — zsh에서 비밀번호를 화면/명령 이력에 남기지 않고 입력하고, 백엔드를 실행한다.
 
 ```sh
