@@ -27,3 +27,4 @@
 | 2026-11-27 | pull 뒤 미추적163개 사본·실제 기록 구분·내용 비교와 한계 확인 | [미추적 사본 진단](2026-11-27-git-untracked-copies-diagnosis.md) |
 | 2026-11-27 | 현 위치 유지·번호 사본 검사/실행 전 차단·검사기7개 검증 | [번호 사본 재발 감지](2026-11-27-numbered-copy-detection.md) |
 | 2026-11-27 | 사본163개 백업 분리·전체 검증·감지/기록 보존·frontend 개발 준비 | [사본 정리·frontend 준비](2026-11-27-copy-cleanup-frontend-ready.md) |
+| 2026-11-29 | 홈 첫 행동·탐색 메뉴·랜딩 CTA·검색/입력 UX·76개 검사·정적 Chrome 검수 | [프론트 UX 개선](2026-11-29-frontend-ux-improvement.md) |

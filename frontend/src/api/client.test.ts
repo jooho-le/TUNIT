@@ -104,5 +104,10 @@ describe("future HTTP adapter contract (mock fetch; no server)", () => {
     expect(safeReturn("https://other.example/")).toBe("/home");
     expect(safeReturn("//other.example")).toBe("/home");
     expect(safeReturn("/invite/real-token")).toBe("/invite/real-token");
+    expect(safeReturn("/music")).toBe("/music");
+    expect(safeReturn("/discover")).toBe("/discover");
+    expect(safeReturn("/invite")).toBe("/invite");
+    expect(safeReturn("/music/../../admin")).toBe("/home");
+    expect(safeReturn("/music?next=https://other.example")).toBe("/home");
   });
 });

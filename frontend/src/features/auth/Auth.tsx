@@ -26,7 +26,7 @@ export default function Auth() {
         id="S02"
         label="YOUR MUSIC STARTS HERE"
         title={
-          next !== "/home" ? (
+          next.startsWith("/invite/") ? (
             <>
               친구가 보낸 초대.
               <br />

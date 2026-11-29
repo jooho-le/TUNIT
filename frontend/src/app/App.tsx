@@ -46,9 +46,9 @@ function Protected({ requireTaste = true }: { requireTaste?: boolean }) {
       />
     );
   if (!session.user)
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   if (requireTaste && !session.profile?.complete)
-    return <Navigate to="/onboarding/intro" replace />;
+    return <Navigate to={`/onboarding/intro?next=${encodeURIComponent(location.pathname)}`} replace />;
   return <Outlet />;
 }
 function StartRoute() {
@@ -108,7 +108,7 @@ function Layout() {
     );
   }
   return (
-    <div className={`app freshman-shell ${editorial ? "is-editorial" : ""}`}>
+    <div className={`app freshman-shell ${editorial ? "is-editorial" : ""} ${showNav ? "has-workspace-nav" : ""}`}>
       <a
         className="skip-link"
         href="#main-content"

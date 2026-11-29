@@ -18,6 +18,16 @@ export default function Taste({ view }: { view: "result" | "my" | "solo" }) {
     [busy, setBusy] = useState(false),
     [confirm, setConfirm] = useState(false),
     [nickname, setNickname] = useState(profile.user.nickname);
+  const returnTo = safeReturn(params.get("next"));
+  const returnLabel = ({
+    "/home": "홈으로 가기",
+    "/discover": "사람 찾으러 가기",
+    "/music": "음악 발견하러 가기",
+    "/invite": "친구 초대하기",
+    "/solo": "내 취향 분석 보기",
+    "/connections": "내 연결 보기",
+    "/my": "내 취향 관리하기",
+  } as Record<string, string>)[returnTo] ?? "친구 초대로 돌아가기";
   if (catalog.loading) return <Loading />;
   if (catalog.error)
     return <ErrorNotice error={catalog.error} retry={catalog.reload} />;
@@ -134,10 +144,8 @@ export default function Taste({ view }: { view: "result" | "my" | "solo" }) {
             확률을 의미하지 않습니다.
           </p>
           {view === "result" ? (
-            <Link className="button" to={safeReturn(params.get("next"))}>
-              {params.get("next") && params.get("next") !== "/home"
-                ? "친구 초대로 돌아가기"
-                : "Home으로 가기"}
+            <Link className="button" to={returnTo}>
+              {returnLabel}
               <Icon name="arrow" />
             </Link>
           ) : (

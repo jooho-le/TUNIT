@@ -28,14 +28,14 @@ describe("front-end route and interaction flows", () => {
   it("protects direct routes and sends incomplete users to onboarding", async () => {
     let view = open("/home");
     expect(await screen.findByLabelText("이메일")).toBeVisible();
-    expect(window.location.hash).toBe("#/login");
+    expect(window.location.hash).toBe("#/login?next=%2Fhome");
     view.unmount();
     await signIn("a@example.com", false);
     view = open("/discover");
     expect(
       await screen.findByRole("button", { name: /좋아하는 것부터 시작하기/ }),
     ).toBeVisible();
-    expect(window.location.hash).toBe("#/onboarding/intro");
+    expect(window.location.hash).toBe("#/onboarding/intro?next=%2Fdiscover");
   });
 
   it("signs up, saves each onboarding stage, and returns to an invitation after the result", async () => {
@@ -206,7 +206,7 @@ describe("front-end route and interaction flows", () => {
     const user = userEvent.setup();
     const view = open("/my");
     await user.click(await screen.findByRole("button", { name: /로그아웃/ }));
-    await waitFor(() => expect(window.location.hash).toBe("#/login"));
+    await waitFor(() => expect(window.location.hash.split("?")[0]).toBe("#/login"));
     expect(await api.me()).toBeNull();
     await go("/home");
     await waitFor(() => expect(screen.getByLabelText("이메일")).toBeVisible());
@@ -217,7 +217,7 @@ describe("front-end route and interaction flows", () => {
     sessionStorage.removeItem("tunit-browser-demo-session");
     await go("/discover");
     expect(await screen.findByLabelText("이메일")).toBeVisible();
-    expect(window.location.hash).toBe("#/login");
+    expect(window.location.hash).toBe("#/login?next=%2Fdiscover");
   });
 
   it("keeps the music list when following external links and offers an accessible fallback", async () => {
