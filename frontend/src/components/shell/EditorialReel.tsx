@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { Icon } from "../ui";
+import { appNavigation, isNavigationActive } from "./navigation";
 import {
   stories,
   scrollToLandingSection,
 } from "../../features/landing/content";
 
-const navigation = [
-  { to: "/home", title: "홈", caption: "HOME", art: "home" },
-  { to: "/discover", title: "사람 찾기", caption: "DISCOVER", art: "twin" },
-  { to: "/music", title: "음악 발견", caption: "MUSIC", art: "music" },
-  { to: "/my", title: "내 취향", caption: "MY TASTE", art: "taste" },
-];
 const labels = ["TASTE PROFILE", "MUSIC TWIN", "NEW FAVORITES", "WITH FRIENDS"];
 const chapterNames = ["취향 분석", "사람 찾기", "음악 발견", "친구와 비교"];
 export default function EditorialReel({
@@ -45,7 +41,7 @@ export default function EditorialReel({
     return () => observer.disconnect();
   }, [landing, pathname]);
   return (
-    <div className="editorial-reel">
+    <div className={`editorial-reel ${authenticated && !landing ? "is-workspace-nav" : ""}`}>
       <div className="editorial-reel-edition">
         <span>{landing ? "THE TUNIT INDEX" : "YOUR LISTENING ROOM"}</span>
         <span>[ 2026 / VOL. 01 ]</span>
@@ -86,30 +82,21 @@ export default function EditorialReel({
         </nav>
       ) : authenticated ? (
         <nav className="editorial-reel-items" aria-label="하단 내비게이션">
-          {navigation.map((item, i) => (
-            <NavLink
+          {appNavigation.map((item) => (
+            <Link
               key={item.to}
               to={item.to}
-              className={({ isActive }) => (isActive ? "active" : "")}
+              className={isNavigationActive(pathname, item.paths) ? "active" : ""}
+              aria-current={isNavigationActive(pathname, item.paths) ? "page" : undefined}
             >
-              <span
-                className={`editorial-reel-art reel-art-${item.art}`}
-                aria-hidden="true"
-              >
-                <i />
-                <b />
-              </span>
+              <Icon name={item.icon} size={22} />
               <span className="editorial-reel-copy">
                 <strong>
-                  <small aria-hidden="true">0{i + 1}</small>
-                  {item.title}
+                  {item.label}
                 </strong>
                 <span>{item.caption}</span>
               </span>
-              <span className="editorial-reel-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </NavLink>
+            </Link>
           ))}
         </nav>
       ) : (

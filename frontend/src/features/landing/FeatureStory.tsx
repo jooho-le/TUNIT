@@ -1,4 +1,5 @@
 import { Icon } from "../../components/ui";
+import { Link } from "react-router-dom";
 import { SoundWave } from "./HeroSection";
 import { stories, type Story } from "./content";
 
@@ -140,6 +141,12 @@ const previews = {
   discovery: DiscoveryPreview,
   friends: FriendsPreview,
 };
+const storyActions = {
+  taste: { to: "/start", label: "내 취향 만들기" },
+  twin: { to: "/discover", label: "닮은 취향 찾으러 가기" },
+  discovery: { to: "/music", label: "새로운 음악 둘러보기" },
+  friends: { to: "/invite", label: "친구 초대하러 가기" },
+};
 function StorySection({ story }: { story: Story }) {
   const Preview = previews[story.id];
   return (
@@ -176,6 +183,9 @@ function StorySection({ story }: { story: Story }) {
           </h2>
           <p>{story.description}</p>
           <span className="landing-story-detail">{story.detail}</span>
+          <Link className="button secondary landing-story-action" to={storyActions[story.id].to}>
+            {storyActions[story.id].label}<Icon name="arrow" size={18} />
+          </Link>
         </div>
         <figure className="landing-story-stage" data-reveal="zoom">
           <Preview />

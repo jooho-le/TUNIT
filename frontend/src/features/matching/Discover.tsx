@@ -44,13 +44,15 @@ export function CandidateEmpty() {
 }
 export function Discover() {
   const resource = useResource(() => api.matches(), "matches"),
-    [query, setQuery] = useState("");
+    [query, setQuery] = useState(""),
+    [genre, setGenre] = useState("");
   if (resource.loading) return <Loading />;
   if (resource.error)
     return <ErrorNotice error={resource.error} retry={resource.reload} />;
   if (!resource.data!.length) return <CandidateEmpty />;
+  const availableGenres = [...new Set(resource.data!.flatMap((m) => m.genres))].slice(0, 5);
   const filtered = resource.data!.filter((m) =>
-    `${m.user.nickname} ${m.genres.join(" ")}`
+    (!genre || m.genres.includes(genre)) && `${m.user.nickname} ${m.genres.join(" ")}`
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
@@ -61,12 +63,10 @@ export function Discover() {
         label="YOUR NEXT FAVORITE PERSON"
         title={
           <>
-            같은 음악에,
-            <br />
-            마음이 움직이는 사람들<span className="yellow">.</span>
+            나와 닮은 취향을 찾아보세요<span className="yellow">.</span>
           </>
         }
-        description={`현재 공개된 추천 후보 ${resource.data!.length}명. 실제 입력 취향만 비교합니다.`}
+        description="프로필을 눌러 공통 음악을 보고, 마음이 통하면 관심을 보내세요."
       />
       <div className="discover-toolbar">
         <label className="search-field">
@@ -84,6 +84,12 @@ export function Discover() {
           <Icon name="arrow" size={16} />
         </Link>
       </div>
+      <div className="discovery-filters" role="group" aria-label="장르로 좁혀보기">
+        {["", ...availableGenres].map((value) => (
+          <button key={value} aria-pressed={genre === value} onClick={() => setGenre(value)}>{value || "전체 취향"}</button>
+        ))}
+      </div>
+      <p className="result-count" role="status">공개 취향 {filtered.length}명 <span>· 프로필에서 공통곡 확인</span></p>
       <div className="people-grid">
         {filtered.map((m, i) => (
           <Link
@@ -97,10 +103,7 @@ export function Discover() {
               <span className="portrait-letter">
                 {m.user.nickname.slice(0, 1)}
               </span>
-              <span className="match-chip">{m.score === null ? "정보 부족" : `${m.score}% TASTE`}</span>
-              <span className="person-open">
-                <Icon name="arrow" />
-              </span>
+              <span className="match-chip">{m.score === null ? "취향 정보 부족" : `취향 유사도 ${m.score}%`}</span>
             </div>
             <div className="person-meta">
               <div>
@@ -113,12 +116,13 @@ export function Discover() {
                 ))}
               </div>
             </div>
+            <span className="person-card-action">취향 프로필 보기 <Icon name="arrow" size={18} /></span>
           </Link>
         ))}
       </div>
       {!filtered.length && (
         <Empty title="검색한 취향이 아직 없어요.">
-          <button className="text-link" onClick={() => setQuery("")}>
+          <button className="text-link" onClick={() => { setQuery(""); setGenre(""); }}>
             전체 후보 보기
           </button>
         </Empty>

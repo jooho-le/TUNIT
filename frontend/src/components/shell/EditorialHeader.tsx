@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useSession } from "../../app/Session";
 import { Icon } from "../ui";
+import { appNavigation, isNavigationActive } from "./navigation";
 
 const entries = [
   { to: "/landing", name: "The beginning", label: "서비스 소개" },
   { to: "/home", name: "My frequency", label: "나의 홈" },
   { to: "/discover", name: "Music twin", label: "닮은 취향 발견" },
   { to: "/music", name: "New favorites", label: "새로운 음악" },
+  { to: "/connections", name: "Connections", label: "내 연결·관심 요청" },
   { to: "/my", name: "My taste", label: "내 취향 관리" },
 ];
 export default function EditorialHeader({
@@ -75,7 +77,7 @@ export default function EditorialHeader({
         <Link
           className="editorial-glyph"
           aria-label="TUNIT 처음으로"
-          to="/landing"
+          to={!landing && profile?.complete ? "/home" : "/landing"}
         >
           Tunit<span>.</span>
         </Link>
@@ -87,14 +89,22 @@ export default function EditorialHeader({
         <div className="editorial-header-actions">
           {!landing && profile?.complete && (
             <nav className="editorial-quick-nav" aria-label="주요 메뉴">
-              <NavLink to="/home">홈</NavLink>
-              <NavLink to="/discover">사람 찾기</NavLink>
-              <NavLink to="/music">음악 발견</NavLink>
+              {appNavigation.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={isNavigationActive(location.pathname, item.paths) ? "page" : undefined}
+                >
+                  <Icon name={item.icon} size={18} />{item.label}
+                </Link>
+              ))}
             </nav>
           )}
-          <Link className="editorial-account" to={user ? "/my" : "/login"}>
-            {user ? "내 취향" : "로그인"}
-          </Link>
+          {(landing || !profile?.complete) && (
+            <Link className="editorial-account" to={user ? "/my" : "/login"}>
+              {user ? "내 취향" : "로그인"}
+            </Link>
+          )}
           {landing && (
             <Link className="editorial-start" to="/start">
               시작하기 <Icon name="arrow" size={15} />

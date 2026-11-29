@@ -49,12 +49,12 @@ describe("editorial navigation and keyboard access", () => {
       }),
     );
     expect(await screen.findByLabelText("이메일")).toBeVisible();
-    expect(window.location.hash).toBe("#/login");
+    expect(window.location.hash).toBe("#/login?next=%2Fdiscover");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("uses the persistent reel for the four signed-in sections", async () => {
+  it("keeps the five signed-in destinations and request subpages discoverable", async () => {
     await api.signup({
       email: "reel@example.com",
       nickname: "릴리스너",
@@ -67,12 +67,12 @@ describe("editorial navigation and keyboard access", () => {
     const reel = await screen.findByRole("navigation", {
       name: "하단 내비게이션",
     });
-    expect(within(reel).getAllByRole("link")).toHaveLength(4);
+    expect(within(reel).getAllByRole("link")).toHaveLength(5);
     expect(within(reel).getByRole("link", { name: /HOME/ })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    await user.click(within(reel).getByRole("link", { name: /MY TASTE/ }));
+    await user.click(within(reel).getByRole("link", { name: "내 취향 MY TASTE" }));
     expect(await screen.findByRole("switch")).toBeVisible();
     expect(window.location.hash).toBe("#/my");
     expect(
@@ -86,6 +86,12 @@ describe("editorial navigation and keyboard access", () => {
     expect(await screen.findByRole("heading", { name: "아직 닿지 않은 주파수." })).toBeVisible();
     expect(window.location.hash).toBe("#/discover");
     expect(within(reel).getByRole("link", { name: /DISCOVER/ })).toHaveAttribute("aria-current", "page");
+    await user.click(within(reel).getByRole("link", { name: /CONNECTIONS/ }));
+    const requests = await screen.findByRole("navigation", { name: "연결과 관심 요청" });
+    await user.click(within(requests).getByRole("link", { name: "받은 요청" }));
+    expect(window.location.hash).toBe("#/interests/inbox");
+    expect(within(reel).getByRole("link", { name: /CONNECTIONS/ })).toHaveAttribute("aria-current", "page");
+    await waitFor(() => expect(within(screen.getByRole("navigation", { name: "연결과 관심 요청" })).getByRole("link", { name: "받은 요청" })).toHaveAttribute("aria-current", "page"));
   });
 
   it("opens the chapter reel after skipping the splash and keeps the route hash while scrolling", async () => {

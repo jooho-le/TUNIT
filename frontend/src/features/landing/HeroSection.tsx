@@ -39,21 +39,11 @@ export default function HeroSection({
       data-loop-scene
       aria-labelledby="landing-title"
     >
-      <div className="landing-hero-topline">
-        <span>MUSIC IS PERSONAL. CONNECTION IS HUMAN.</span>
-        <span>[ AN INDEPENDENT TASTE STUDY ]</span>
-      </div>
       <div className="landing-wordmark-stage">
-        <span className="landing-side-label">[ THE BEGINNING / 00 ]</span>
         <h1 id="landing-title" aria-label="TUNIT — 취향이 맞는 사람을 발견하다">
           <span>Tunit</span>
           <em>.</em>
         </h1>
-        <span className="landing-volume">
-          VOL.
-          <br />
-          001
-        </span>
       </div>
       <div className="landing-hero-caption">
         <span className="landing-hero-eyebrow">음악 취향으로 이어지는 우리</span>
@@ -96,9 +86,9 @@ export default function HeroSection({
           </a>
         </div>
         <span className="landing-hero-note">
-          아티스트 5명, 좋아하는 곡 10개.
+          01 음악 선택 → 02 취향 완성 → 03 연결
           <br />
-          나만의 취향에서 시작하세요.
+          아티스트 5명과 좋아하는 곡 10개로 시작해요.
         </span>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import { api, apiMode, ApiError } from "../../api";
 import { useResource } from "../../hooks/useResource";
 import {
@@ -16,6 +16,15 @@ const statuses = {
   REJECTED: "거절됨",
   CANCELLED: "취소됨",
 };
+function ConnectionTabs() {
+  return (
+    <nav className="segmented request-tabs" aria-label="연결과 관심 요청">
+      <NavLink to="/connections">연결된 사람</NavLink>
+      <NavLink to="/interests/inbox">받은 요청</NavLink>
+      <NavLink to="/interests/sent">보낸 요청</NavLink>
+    </nav>
+  );
+}
 export function InterestCompose() {
   const { userId = "" } = useParams(),
     navigate = useNavigate(),
@@ -152,20 +161,7 @@ export function InterestList({ kind }: { kind: "inbox" | "sent" }) {
             : "아직 수락되지 않은 요청은 보낸 사람이 취소할 수 있습니다."
         }
       />
-      <div className="segmented request-tabs">
-        <Link
-          aria-current={kind === "inbox" ? "page" : undefined}
-          to="/interests/inbox"
-        >
-          받은 요청
-        </Link>
-        <Link
-          aria-current={kind === "sent" ? "page" : undefined}
-          to="/interests/sent"
-        >
-          보낸 요청
-        </Link>
-      </div>
+      <ConnectionTabs />
       {error && <ErrorNotice error={error} retry={resource.reload} />}
       <div className="request-list">
         {resource.data!.map((r) => (
@@ -282,6 +278,7 @@ export function Connections() {
         }
         description="현재 연결된 친구만 표시합니다. 연결 해제 뒤에도 과거 수락 기록은 남습니다."
       />
+      <ConnectionTabs />
       {error && <ErrorNotice error={error} />}
       <div className="connection-list">
         {resource.data!.map((c) => (

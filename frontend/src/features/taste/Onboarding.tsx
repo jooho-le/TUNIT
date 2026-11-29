@@ -244,7 +244,7 @@ export default function Onboarding() {
             </>
           )
         }
-        description="선택한 정보는 중복 없이 저장됩니다. 언제든 다시 고를 수 있어요."
+        description={step === "artists" ? "아래 카드를 눌러 5명을 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : step === "tracks" ? "좋아하는 곡 10개를 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : "장르와 분위기를 각각 1~3개 골라주세요. 공개 여부는 직접 선택할 수 있어요."}
       />
       {error && <ErrorNotice error={error} />}{" "}
       {step !== "mood" && apiMode === "mock" && (
@@ -438,11 +438,14 @@ export default function Onboarding() {
                 ? `${taste.tracks.length} / 10`
                 : `${taste.genres.length + taste.moods.length}개 선택`}
           </strong>
-          <span>좋아하는 취향을 모으는 중</span>
+          <span id="selection-guidance" aria-live="polite">
+            {canNext ? "준비됐어요. 다음 단계로 이동해요." : step === "artists" ? `${5 - taste.artists.length}명을 더 고르면 다음으로 갈 수 있어요` : step === "tracks" ? `${10 - taste.tracks.length}곡을 더 고르면 다음으로 갈 수 있어요` : "장르와 분위기를 각각 1개 이상 골라주세요"}
+          </span>
         </div>
         <button
           className="button"
           disabled={!canNext || busy}
+          aria-describedby="selection-guidance"
           onClick={() =>
             void save(
               step === "artists"

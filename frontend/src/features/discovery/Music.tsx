@@ -36,11 +36,24 @@ export function Music() {
         }
         description={apiMode === "http" ? "등록된 음악 중 아직 선택하지 않은 곡을 탐색합니다." : "공개한 사용자의 곡과 직접 등록한 음악을 탐색합니다."}
       />
+      <div className="music-toolbar">
+        <label className="search-field">
+          <Icon name="search" />
+          <input
+            name="music-search"
+            aria-label="곡 검색"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="제목 또는 아티스트 검색"
+          />
+        </label>
+        <span className="result-count" role="status">탐색할 곡 {items.length}개</span>
+      </div>
       {featured && (
         <section className="music-feature">
           <Art art={featured.art} />
           <div className="music-feature-copy">
-            <span className="pill">PICK A FREQUENCY</span>
+            <span className="pill">먼저 들어볼 한 곡</span>
             <h2>{featured.title}</h2>
             <p>{featured.artist}</p>
             {musicUrl(featured) ? <a
@@ -55,16 +68,6 @@ export function Music() {
           </div>
         </section>
       )}
-      <label className="search-field">
-        <Icon name="search" />
-        <input
-          name="music-search"
-          aria-label="곡 검색"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="제목 또는 아티스트 검색"
-        />
-      </label>
       <div className="music-list">
         {items.map((t, i) => (
           <SongRow key={t.id} track={t} index={i} />
