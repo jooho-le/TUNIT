@@ -98,6 +98,24 @@ psql -X -v ON_ERROR_STOP=1 -f backend/catalog/audit-duplicates.sql
 
 초기50~100곡의 국내/영문·동명이곡·라이브/리마스터·피처링·복수 장르·커버 없음 사례, 실제 사용권과 출시 조건은 별도 검토 목록에 기록한다. 현재 빈 샘플은 이 검수 완료를 의미하지 않는다.
 
+## 곡 표지 전용 안전 백필
+
+[2026-12-01 검수 결과와 ART/FALL 판정](../../docs/artwork-source-review.md)을 먼저 확인한다. `artwork-enrichment-reviewed.json`은 기존7그룹/50곡 UUID만 바인딩한 별도 입력이며, 현재 **승인0·모든 url=null**이다. 미승인 CDN URL은 실행용 manifest에 넣지 않는다.
+
+`--artwork-manifest`는 기본 dry-run이다. UUID/source/externalId/title 전체를 확인하고 승인된 identity/front/사용권/HTTPS exact host가 모두 있을 때만 기존 `tracks.artwork_url`을 갱신한다. INSERT/제목 변경/참여자 추가/선호 변경은 없고 기존 non-null 표지도 보존한다. 보고의 albumGroups/approvedGroups는 그룹 수, updates/skips는 곡 수다.
+
+DB 환경변수와 Java21을 준비한 관리자는 **실행 중인 서버 JAR를 덮어쓰지 않고 따로 빌드한 산출물**을 지정한다. 아래는 dry-run만 수행한다.
+
+```sh
+TUNIT_ARTWORK_JAR=/absolute/path/to/tunit-backend-0.1.0-SNAPSHOT.jar
+"$JAVA_HOME/bin/java" -jar "$TUNIT_ARTWORK_JAR" --catalog-import \
+  --artwork-manifest "$PWD/backend/catalog/artwork-enrichment-reviewed.json" --dry-run
+```
+
+현재는 승인0이므로 apply하지 않는다. 이후 권리 증거·판본·표시 조건을 확정한 경우에만 대상DB/백업/격리DB 검사·dry-run을 마친 뒤 `--apply`를 명시한다. `import-music.sh`도 새 옵션을 지원하지만 clean 빌드를 하므로 실행 중인 개발 JAR와 병행하지 않는다.
+
+외부 검색/resolve에서 승인 정보를 사용하려면 Spring 시작 환경의 `CATALOG_ARTWORK_MANIFEST`에 검수 파일 경로를 지정한다. 기본은 빈 값이며 파일은 시작할 때만 읽는다. 승인 호스트는 import와 Spring의 `CATALOG_ARTWORK_HOSTS` 양쪽에 정확히 설정한다. 현재는 승인 호스트 추가나 서버 재시작을 하지 않았다. 저작자 표시 필수 자료는 UI 조건을 충족하기 전 `ARTWORK_ATTRIBUTION_UI_REQUIRED`로 보류한다.
+
 ## 아티스트 사진 별도 적재
 
 `artist-photos-reviewed.json`은 기존 `manual-seed-reviewed.json`의 동일 UUID/외부 키를 사용하는 사진6명 전용 입력이다. 앨범 표지는 포함하지 않는다. [검수 기록](artist-photo-source-review.json)에 저작자·라이선스·원본·ID·이용 범위가 있고 서비스 하단에서 같은 출처를 공개한다. The Beatles는 null, 앨범 표지는0/50이다. 원본 파일 바이너리는 레포에 없다.

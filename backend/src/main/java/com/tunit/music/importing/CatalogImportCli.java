@@ -22,12 +22,12 @@ public final class CatalogImportCli {
         var json=JsonMapper.builder().enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
         try {
             if(args.length==0 || Arrays.asList(args).contains("--help")) {
-                out.println("Usage: import-music.sh --manifest FILE [--dry-run|--apply]\n       import-music.sh --manual-manifest FILE [--dry-run|--apply]\n       import-music.sh --audiodb-manifest FILE [--dry-run|--apply]\n       import-music.sh --diagnose-musicbrainz\n       import-music.sh --search-artist QUERY | --search-recording QUERY\nDefault: dry-run; writes only with --apply. Manual mode makes no external requests. No .env file is auto-loaded.");return 0;
+                out.println("Usage: import-music.sh --manifest FILE [--dry-run|--apply]\n       import-music.sh --manual-manifest FILE [--dry-run|--apply]\n       import-music.sh --audiodb-manifest FILE [--dry-run|--apply]\n       import-music.sh --diagnose-musicbrainz\n       import-music.sh --search-artist QUERY | --search-recording QUERY\nArtwork enrichment: --artwork-manifest FILE [--dry-run|--apply] (existing artwork_url only).\nDefault: dry-run; writes only with --apply. Manual mode makes no external requests. No .env file is auto-loaded.");return 0;
             }
             String manifest=null,manifestKind=null,search=null,kind=null;boolean apply=false,mode=false,diagnose=false;
             for(int i=0;i<args.length;i++) {
                 switch(args[i]) {
-                    case "--manifest","--manual-manifest","--audiodb-manifest" -> {if(manifest!=null || i+1==args.length) throw new IllegalArgumentException("CLI_ARGUMENTS");manifestKind=args[i];manifest=args[++i];}
+                    case "--manifest","--manual-manifest","--audiodb-manifest","--artwork-manifest" -> {if(manifest!=null || i+1==args.length) throw new IllegalArgumentException("CLI_ARGUMENTS");manifestKind=args[i];manifest=args[++i];}
                     case "--diagnose-musicbrainz" -> {if(diagnose)throw new IllegalArgumentException("CLI_ARGUMENTS");diagnose=true;}
                     case "--apply","--dry-run" -> {if(mode) throw new IllegalArgumentException("CLI_ARGUMENTS");apply=args[i].equals("--apply");mode=true;}
                     case "--search-artist","--search-recording" -> {if(search!=null || i+1==args.length) throw new IllegalArgumentException("CLI_ARGUMENTS");kind=args[i].substring("--search-".length());search=args[++i];}
@@ -53,7 +53,8 @@ public final class CatalogImportCli {
                     try(var stream=Files.newInputStream(file)){data=stream.readNBytes(2_097_153);}
                     if(data.length>2_097_152) throw new IllegalArgumentException("MANIFEST_TOO_LARGE");
                     Object input;
-                    if("--manifest".equals(manifestKind))input=json.readValue(data,ImportManifest.class);
+                    if("--artwork-manifest".equals(manifestKind))input=ReviewedArtworkManifest.read(file);
+                    else if("--manifest".equals(manifestKind))input=json.readValue(data,ImportManifest.class);
                     else {
                         var reviewed=json.readValue(data,ReviewedCatalogManifest.class);
                         if(!reviewed.provider().equals("--manual-manifest".equals(manifestKind)?"MANUAL_REVIEWED":"THEAUDIODB"))throw new IllegalArgumentException("MANIFEST_ROUTE_PROVIDER_MISMATCH");
@@ -63,6 +64,7 @@ public final class CatalogImportCli {
                     // CLI args override application.yml: dry-run must not migrate a database on startup.
                     // Only this separate CLI suppresses framework exception payloads; summaries/codes remain visible.
                     try(var context=app.run("--spring.main.web-application-type=none","--spring.flyway.enabled="+apply,"--spring.jpa.hibernate.ddl-auto=validate","--spring.main.banner-mode=off","--logging.level.root=OFF")) {
+                        if(input instanceof ReviewedArtworkManifest artwork){out.println(json.writeValueAsString(context.getBean(ArtworkEnrichmentService.class).execute(artwork,apply)));return 0;}
                         boolean providerFailure;java.util.List<CatalogImportService.Review> reviews;CatalogImportService.Report report;
                         if(input instanceof ImportManifest original) {
                             var service=context.getBean(CatalogImportService.class);var plan=service.prepare(original);
@@ -89,7 +91,7 @@ public final class CatalogImportCli {
     @EnableAutoConfiguration
     @EntityScan(basePackages="com.tunit")
     @EnableJpaRepositories(basePackages="com.tunit")
-    @Import({ProviderConfig.class,SafeCatalogLinks.class,CatalogImportService.class,CatalogWriter.class,ReviewedCatalogAdapter.class})
+    @Import({ProviderConfig.class,SafeCatalogLinks.class,CatalogImportService.class,CatalogWriter.class,ReviewedCatalogAdapter.class,ArtworkEnrichmentService.class})
     public static class ImportContext {
         @Bean Clock importClock() {return Clock.systemUTC();}
     }

@@ -11,7 +11,7 @@ for TUNIT_IMPORT_ARG in "$@"; do
     TUNIT_IMPORT_ARGS+=("$TUNIT_IMPORT_ARG")
   fi
   case "$TUNIT_IMPORT_ARG" in
-    --manifest|--manual-manifest|--audiodb-manifest) TUNIT_IMPORT_MANIFEST_NEXT=1 ;;
+    --manifest|--manual-manifest|--audiodb-manifest|--artwork-manifest) TUNIT_IMPORT_MANIFEST_NEXT=1 ;;
     *) TUNIT_IMPORT_MANIFEST_NEXT=0 ;;
   esac
 done

@@ -1,6 +1,7 @@
 package com.tunit.music.live;
 
 import com.tunit.auth.TunitPrincipal;
+import com.tunit.music.ReviewedArtworkCatalog;
 import com.tunit.common.error.*;
 import java.util.*;
 import org.springframework.stereotype.Service;
@@ -8,8 +9,8 @@ import static com.tunit.music.live.LiveCatalogTypes.*;
 
 @Service
 public class UnifiedCatalogSearchService {
-    private final LocalCatalogAccess local;private final LiveCatalogProperties config;private final MusicProviderSearchAdapter providers;private final CandidateTokenStore tokens;private final UserSearchBudget users;
-    public UnifiedCatalogSearchService(LocalCatalogAccess local,LiveCatalogProperties config,MusicProviderSearchAdapter providers,CandidateTokenStore tokens,UserSearchBudget users){this.local=local;this.config=config;this.providers=providers;this.tokens=tokens;this.users=users;}
+    private final LocalCatalogAccess local;private final LiveCatalogProperties config;private final MusicProviderSearchAdapter providers;private final CandidateTokenStore tokens;private final UserSearchBudget users;private final ReviewedArtworkCatalog artwork;
+    public UnifiedCatalogSearchService(LocalCatalogAccess local,LiveCatalogProperties config,MusicProviderSearchAdapter providers,CandidateTokenStore tokens,UserSearchBudget users,ReviewedArtworkCatalog artwork){this.local=local;this.config=config;this.providers=providers;this.tokens=tokens;this.users=users;this.artwork=artwork;}
     public SearchResponse search(TunitPrincipal principal,Kind kind,String query,int limit,String artist){
         UUID user=local.authenticate(principal);String q=LiveQuery.normalize(query,config.getMinQueryLength());String a=kind==Kind.TRACK&&artist!=null?LiveQuery.normalize(artist,2):null;
         if(limit<1||limit>config.getResultLimit())throw new BusinessException(ErrorCode.INVALID_INPUT);
@@ -28,7 +29,8 @@ public class UnifiedCatalogSearchService {
         for(var result:replies)for(var c:result.candidates()){
             Item existing=local.existing(c);if(existing!=null){merged.putIfAbsent("LOCAL:"+existing.catalogId(),existing);continue;}
             String token=c.selectable()?tokens.issue(user,c):null;
-            var item=new Item(c.kind(),"EXTERNAL",null,c.provider().name(),c.id(),token,c.title(),c.name(),c.credits().stream().map(cr->new ArtistName(cr.name())).toList(),c.album(),c.version(),null,null,List.of(),c.selectable(),c.reason(),c.unreviewedImage()?ImageStatus.UNREVIEWED:ImageStatus.UNAVAILABLE);
+            String cover=artwork.track(c);
+            var item=new Item(c.kind(),"EXTERNAL",null,c.provider().name(),c.id(),token,c.title(),c.name(),c.credits().stream().map(cr->new ArtistName(cr.name())).toList(),c.album(),c.version(),null,cover,List.of(),c.selectable(),c.reason(),cover!=null?ImageStatus.APPROVED:c.kind()==Kind.TRACK||c.unreviewedImage()?ImageStatus.UNREVIEWED:ImageStatus.UNAVAILABLE);
             merged.merge(c.key(),item,(old,next)->!old.selectable()&&next.selectable()?next:old);
         }
         boolean ok=replies.stream().anyMatch(r->r.status()==ProviderStatus.OK),failed=replies.stream().anyMatch(r->r.status()==ProviderStatus.UNAVAILABLE),rate=replies.stream().anyMatch(r->r.status()==ProviderStatus.RATE_LIMITED),unsupported=replies.stream().anyMatch(r->r.status()==ProviderStatus.UNSUPPORTED_QUERY);

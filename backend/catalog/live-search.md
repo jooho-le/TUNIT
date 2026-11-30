@@ -28,7 +28,7 @@ LOCAL 아이템은 catalogId를 바로 사용한다. EXTERNAL은 selectable=true
 - MusicBrainz 후보가 있어도 **기존 LOCAL과 중복되지 않는 선택 가능한 후보**가 부족하면 TheAudioDB를 조회한다. 반환 순서는 LOCAL→선택 가능한 외부→검토 보류 후보이며, 보류 후보가 limit을 선점하지 않는다. 같은 MBID의 보류 후보를 추가 검증한 경우 검증된 후보를 사용한다. 이름으로 공급자 간 결과를 합치지 않는다.
 - TheAudioDB V1의 idArtist는 전체 credits가 아니다. 원래 곡 후보는 CREDITS_REVIEW_REQUIRED/selectable=false/token=null로 유지한다. 다만 공식 응답의 `strMusicBrainzID`·`strMusicBrainzArtistID`·`strMusicBrainzAlbumID`가 모두 유효한 MBID이면 요청당 최대1건의 정확 Recording 조회로 교차 검증한다. Recording ID·제목·PRIMARY 아티스트 MBID·release-group 소속 release 및 **전체 artist-credit**가 확인된 경우에만 별도 **MUSICBRAINZ 후보**를 제공한다. release-group ID를 release ID로 저장하지 않는다. 원래 AudioDB 숫자 ID/참여자를 MBID로 바꾸거나 이름으로 병합하지 않는다. Artist는 기존 숫자 ID lookup/이름 대조 후 등록 가능하다.
 - MusicBrainz 곡은 Recording MBID와 조회한 제목·버전·release ID·artist-credit를 대조한다. PRIMARY 최소1명, 명시적인 feat/featuring/ft joinphrase만 FEATURED로 처리한다. 다른 공급자/원본 ID를 이름으로 합치지 않는다.
-- 새 외부 이미지/장르는 권리 미검수 상태다. raw URL/genre를 내보내거나 저장하지 않는다. imageStatus UNAVAILABLE/UNREVIEWED를 사용한다. 기존 DB에 승인 저장된 이미지/태그만 기존 Mapper로 제공한다. 외부 검색을 켰다고 표지50곡이 생기지 않는다.
+- 새 외부 이미지/장르는 기본적으로 권리 미검수 상태다. 미승인 raw URL/genre를 내보내거나 저장하지 않는다. 로컬 `CATALOG_ARTWORK_MANIFEST`에서 exact provider/Recording/Release/제목/버전과 권리/호스트가 모두 승인된 곡만 검색 응답에 artworkUrl/imageStatus=APPROVED를 제공하고 resolve 시 같은 검수 정보로 저장한다. 추가 공급자 호출이나 GET DB 쓰기는 없다. 나머지 곡은 null/UNREVIEWED, 기존 LOCAL 이미지는 기존 Mapper를 사용한다. 현재 실제 승인은0/50이며 [P0 실측](../../docs/artwork-source-review.md)을 따른다.
 - version/album은 후보 정체성 검증용이며 현재14테이블에 새 필드를 추가하지 않았다. 기존 LOCAL에는 해당 값이 없어 null이다. Recording ID로 버전 정체성을 보존한다.
 
 ## 설정 및 이용 조건
