@@ -80,3 +80,7 @@
 ### 아티스트 사진 계약 추가 (2026-11-30)
 
 `ArtistSummary`는 기존 id/name/genres에 optional nullable `imageUrl`을 추가한다. /catalog/artists, /catalog/tracks 및 매칭/초대 응답 안의 아티스트가 같은 CatalogMapper를 사용한다. 승인된 HTTPS 이미지 host만 반환하고 없거나 미허용이면 null이다. 조회 중 외부 공급자를 호출하지 않는다. 신규 HTTP 경로 없이30개 작업을 유지한다. [구현·검수 결과](artist-photo-implementation-review.md).
+
+## 2026-12-01 신규 실시간 검색4개 API
+
+기존30개+신규4개=34개 작업이다. `/catalog/search/artists`, `/catalog/search/tracks` GET과 `/catalog/resolve/artists`, `/catalog/resolve/tracks` POST를 추가했다. GET은DB 무쓰기, POST는원본재검증/토큰/멱등등록만하며기존PUT으로UUID를저장한다. 전체요청/응답/상태/제한/프론트연결은 [실시간 검색 계약](../backend/catalog/live-search.md), 타입은 [OpenAPI 정본](../contracts/backend-foundation.openapi.json)을 따른다.

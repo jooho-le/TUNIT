@@ -21,7 +21,7 @@ public final class MusicBrainzClient {
         if (!enabled) throw new ProviderHttp.Failure("MUSICBRAINZ_DISABLED");
         validateAgent(agent);
     }
-    static void validateAgent(String agent) {
+    public static void validateAgent(String agent) {
         if (agent.length() > 300 || agent.contains("\n") || agent.contains("\r") || !agent.matches("TUNIT/[^ ]+ \\([^()]+\\)")
             || agent.contains("REAL-CONTACT") || agent.contains("example.") || !(agent.contains("@") || agent.contains("https://")))
             throw new ProviderHttp.Failure("MUSICBRAINZ_CONTACT_REQUIRED");

@@ -2,7 +2,7 @@
 
 [Notion 26문서 대조](../docs/notion-p0-implementation-review.md) · [API 계약](../docs/api-spec.md) · [검증 기록](../docs/test-results.md)
 
-Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyway·PostgreSQL이다. V1의 14개 테이블을 유지하고 V2에 같은/역방향 PENDING 중복 방지 인덱스, V3에 nullable artists.image_url TEXT를 추가했다. 인증·가입·취향·공개/동의 설정에 검색·프로필·추천·초대·관심·연결 해제를 더해 **30개 HTTP 작업**을 제공한다.
+Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyway·PostgreSQL이다. V1의 14개 테이블을 유지하고 V2에 같은/역방향 PENDING 중복 방지 인덱스, V3에 nullable artists.image_url TEXT를 추가했다. 인증·가입·취향·공개/동의 설정에 검색·프로필·추천·초대·관심·연결 해제를 더해 **34개 HTTP 작업**을 제공한다.
 
 ## 주요 구현
 
@@ -62,3 +62,9 @@ GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자
 기존14테이블/UUID/선호 FK를 유지하고 V3만 추가한다. ArtistSummary 및 곡/매칭의 중첩 ArtistSummary는 nullable `imageUrl`을 반환한다. DB 검색만 수행하고 사진 수집은 기존 관리자 CLI의 별도 승인 manifest로 실행한다. 승인된 개발 사진6명·실제 승인 앨범 표지0곡이며 기본 host 목록과 외부 공급자는 OFF를 유지한다. [대조·검수·테스트](../docs/artist-photo-implementation-review.md), [사진 적재](catalog/README.md#아티스트-사진-별도-적재)를 확인한다.
 
 2026-11-30 실제 전용 개발 DB(15432/tunit)에 검수된7명/50곡·사진6건을 명시 CLI로 적재했고 HTTP5173→Spring8080에서6사진 Network200·5/10 저장을 확인했다. 승인 표지0/50·GENRE/MOOD0으로 전체 E2E는 미완료다. [현재 실행 증거](../docs/live-http-media-verification.md).
+
+## 실시간 사용자 검색/선택 (12월1일 정본)
+
+[새 4개 API·설정·후보/장애 정책](catalog/live-search.md)을 추가했다. 기존 30개 작업과 V1~V3·14테이블은 유지한다. 새 search GET은 DB 우선 검색과 제한된 외부 후보 조회를 수행하며, resolve POST만 검증 후 공용 catalog에 저장한다. 신규 기능은 기본 OFF다.
+
+웹은 짧은 timeout·무재시도, 캐시·후보 토큰·single-flight·호출 제한·회로 차단을 사용한다. 기존 CLI도 동일 호스트의 budget과 Retry-After를 공유하도록 보완했다. 기존 catalog GET과 개인 취향 규칙은 바꾸지 않았다. TheAudioDB 곡은 완전한 credits를 확인할 수 없어 선택을 보류한다. [LIVE/FALL 실제 검증](../docs/live-search-test-matrix.md)을 확인한다.

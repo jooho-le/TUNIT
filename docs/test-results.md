@@ -1,5 +1,18 @@
 # 검증 기록
 
+## 12월1일 실시간 검색 백엔드 — 2026-12-01
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| 임시 PostgreSQL 전체 회귀 | **159 PASS / FAIL0 / ERROR0 / SKIP0**, bootJar PASS | 기존123+신규36 method, LIVE01~20/FALL01~17의37개 ID 매핑 |
+| 실제 Spring HTTP 세션/CSRF | **PASS**, 외부 transport는 fixture | search 무쓰기→resolve→5명/10곡 기존PUT COMPLETE→다시GET→다른 공개사용자 추천점수1.0 |
+| 실제 외부 API smoke 1차 | Artist MusicBrainz 검색/lookup/resolve200·재선택UUID 동일. Track은fallback 후보·선택보류 | 별도 실제 HTTP·임시 DB. 외부 공급자 fixture 아님 |
+| 2차 JAR 실제 외부 API smoke | Artist MusicBrainz UNAVAILABLE→AudioDB 검색/lookup/resolve200·UUID 동일. Track AudioDB 후보1·CREDITS_REVIEW_REQUIRED | **PARTIAL**. 실제 외부 곡 등록 성공으로 표시하지 않음 |
+| OpenAPI/생성 TS·npm build·공백 | **PASS** | 기존30+신규4 API, 프론트 변경은 generated.ts만 |
+| 실제 개발 DB/8080/5173·React | **변경/재시작/화면구현 없음** | 기존 세션/JAR 보존. 테스트는 별도 build 경로/임시 DB·무작위포트 |
+
+기본 live OFF이며 승인된 이용 범위·연락처·공급자 플래그가 필요하다. 미검수 이미지/장르는 null/빈 값, 기존6사진/50곡/표지0은 유지한다. 다중 호스트 같은NAT는 단일 outbound worker 또는 공유 budget 디렉터리 조건이 필요하다. [37개 테스트 매핑·실측 한계](live-search-test-matrix.md), [정본 대조](live-search-design-review.md), [API/설정/프론트 연결 안내](../backend/catalog/live-search.md).
+
 ## 실제 개발 DB·HTTP 이미지 표시 — 2026-11-30
 
 | 실제 실행 | 결과 | 범위 |

@@ -2,7 +2,7 @@
 
 음악 취향으로 나를 발견하고 사람을 연결하는 웹 프론트. React + TypeScript + Vite + React Router를 사용한다.
 
-프론트는 기본 **브라우저 로컬 데모**와 **Spring HTTP 어댑터**를 제공한다. Spring Boot·PostgreSQL에는 인증·취향 관리·검색·프로필·추천·친구 초대·관심·연결 해제의 30개 API를 구현했다. [Notion 26문서 대조](docs/notion-p0-implementation-review.md)와 [검증 기록](docs/test-results.md)에 확인 범위를 정리했다. 실제 개발 DB↔Spring↔HTTP 브라우저에서 사진6명 표시·검색·5명/10곡 저장·새로고침을 검증했다. 승인 곡 표지0/50과 GENRE/MOOD0으로 전체 취향 완성 E2E는 미완료이며 JCloud도 미검증이다. [실제 이미지 검증](docs/live-http-media-verification.md)을 확인한다.
+프론트는 기본 **브라우저 로컬 데모**와 **Spring HTTP 어댑터**를 제공한다. Spring Boot·PostgreSQL에는 인증·취향 관리·검색·프로필·추천·친구 초대·관심·연결 해제의 34개 API를 구현했다. [Notion 26문서 대조](docs/notion-p0-implementation-review.md)와 [검증 기록](docs/test-results.md)에 확인 범위를 정리했다. 실제 개발 DB↔Spring↔HTTP 브라우저에서 사진6명 표시·검색·5명/10곡 저장·새로고침을 검증했다. 승인 곡 표지0/50과 GENRE/MOOD0으로 전체 취향 완성 E2E는 미완료이며 JCloud도 미검증이다. [실제 이미지 검증](docs/live-http-media-verification.md)을 확인한다.
 
 개발 흐름은 **작업 브랜치 → dev → main**이다. 현재 코드는 `dev`에 통합하고, `main`은 개발 완료 후 반영한다. 자세한 기준은 [브랜치 운영](docs/git-workflow.md)에 있다.
 
@@ -168,3 +168,7 @@ VITE_API_MODE=http VITE_API_BASE_URL=/api/v1 \
   -D /Users/leejooho/Desktop/TUNIT/.preview/local-postgres/data \
   -m fast -w stop
 ```
+
+## 사용자 실시간 음악 검색 백엔드 (2026-12-01)
+
+DB 우선 검색2 GET·후보 resolve2 POST를 추가했다. 기존 catalog GET·취향 PUT·UUID·관리자 CLI는 유지한다. 기본 OFF이며 [API/플래그/제한/프론트 연결 안내](backend/catalog/live-search.md)를 따른다. 새 UI·React API 연결은 별도 작업이며 이번에는 생성 타입만 추가했다. 기존8080/5173과 실제 개발DB를 재시작/변경하지 않았다. [정본 대조](docs/live-search-design-review.md)와 최신 [검증 기록](docs/test-results.md)에서 fixture/실제HTTP/실제공급자 결과를 구분한다.

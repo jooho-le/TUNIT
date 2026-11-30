@@ -28,9 +28,11 @@ public final class ProviderHttp implements AutoCloseable {
     private final Exchange exchange;
     private final Pause pause;
     private final LongSupplier millis;
+    private final SharedProviderBudget shared;
     private final Map<String, Long> next = new HashMap<>();
-    public ProviderHttp() { this(jdk(), Thread::sleep, () -> System.nanoTime() / 1_000_000); }
-    public ProviderHttp(Exchange exchange, Pause pause, LongSupplier millis) { this.exchange = exchange; this.pause = pause; this.millis = millis; }
+    public ProviderHttp() { this(jdk(), Thread::sleep, () -> System.nanoTime() / 1_000_000, new SharedProviderBudget()); }
+    public ProviderHttp(Exchange exchange, Pause pause, LongSupplier millis) { this(exchange,pause,millis,null); }
+    public ProviderHttp(Exchange exchange, Pause pause, LongSupplier millis, SharedProviderBudget shared) { this.exchange = exchange; this.pause = pause; this.millis = millis; this.shared=shared; }
     public Response get(URI uri, String agent) { return request(uri,agent,3); }
     /** A diagnostic is one request, never the normal three-attempt collection policy. */
     public Diagnostic inspect(String operation,URI uri,String agent) {
@@ -39,15 +41,16 @@ public final class ProviderHttp implements AutoCloseable {
     }
     private synchronized Response request(URI uri, String agent,int attempts) {
         String host = uri.getHost();
-        if (!"https".equals(uri.getScheme()) || uri.getUserInfo() != null || uri.getPort() != -1
-            || !Set.of("musicbrainz.org", "coverartarchive.org", "www.theaudiodb.com").contains(host)) throw new Failure("PROVIDER_HOST_REJECTED");
+        validateEndpoint(uri);
         long interval = "www.theaudiodb.com".equals(host) ? 2100 : 1100;
         for (int attempt = 0; attempt < attempts; attempt++) {
             try {
                 long wait = Math.max(0, next.getOrDefault(host, millis.getAsLong()) - millis.getAsLong());
                 if (wait > 0) pause.sleep(wait);
+                if(shared!=null){boolean acquired=false;for(int slot=0;slot<3;slot++){if(shared.take(host)){acquired=true;break;}pause.sleep(interval);}if(!acquired)throw new Failure("PROVIDER_BUDGET_BUSY");}
                 next.put(host, millis.getAsLong() + interval);
                 Response response = exchange.get(uri, agent);
+                if(shared!=null && response.status()!=200 && response.status()!=404)shared.deferResponse(host,response);
                 if (response.status() == 200 || response.status() == 404) return response;
                 if (response.status() != 429 && response.status() != 503 && response.status() != 502 && response.status() != 504)
                     throw new Failure("PROVIDER_HTTP_ERROR","HTTP_"+response.status(),response.status(),attempt+1);
@@ -86,21 +89,29 @@ public final class ProviderHttp implements AutoCloseable {
         long wait=Math.max(0,next.values().stream().mapToLong(Long::longValue).max().orElse(now)-now);
         if(wait>0) try {pause.sleep(wait);} catch(InterruptedException e){Thread.currentThread().interrupt();throw new Failure("PROVIDER_INTERRUPTED");}
     }
-    private static Exchange jdk() {
+    public static void validateEndpoint(URI uri) {
+        if (!"https".equals(uri.getScheme()) || uri.getUserInfo() != null || uri.getPort() != -1 || uri.getFragment()!=null
+            || !Set.of("musicbrainz.org", "coverartarchive.org", "www.theaudiodb.com").contains(uri.getHost())) throw new Failure("PROVIDER_HOST_REJECTED");
+    }
+    private static Exchange jdk() { return jdk(Duration.ofSeconds(10)); }
+    /** Same bounded HTTPS transport, with a separate timeout and no collection backoff for web callers. */
+    public static Exchange jdk(Duration timeout) {
         var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER).build();
-        return (uri, agent) -> {
-            var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(10)).header("Accept", "application/json")
+        return (uri, agent) -> getOnce(client,uri,agent,timeout);
+    }
+    public static Response getOnce(HttpClient client,URI uri,String agent,Duration timeout) throws IOException,InterruptedException {
+            validateEndpoint(uri);
+            var request = HttpRequest.newBuilder(uri).timeout(timeout).header("Accept", "application/json")
                 .header("User-Agent", agent).GET().build();
             var pending = client.sendAsync(request, info -> new BoundedBody());
             try {
-                var response = pending.get(10, TimeUnit.SECONDS);
+                var response = pending.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
                 return new Response(response.statusCode(), response.headers().map(), response.body());
-            } catch (TimeoutException timeout) { pending.cancel(true); throw new IOException("PROVIDER_TIMEOUT",timeout); }
+            } catch (TimeoutException expired) { pending.cancel(true); throw new IOException("PROVIDER_TIMEOUT",expired); }
             catch (ExecutionException failure) {
                 if (failure.getCause() instanceof Failure known) throw known;
                 throw new IOException("PROVIDER_IO",failure.getCause());
             } catch (InterruptedException interrupted) { pending.cancel(true); throw interrupted; }
-        };
     }
     private static final class BoundedBody implements HttpResponse.BodySubscriber<String> {
         private final CompletableFuture<String> result=new CompletableFuture<>();

@@ -1,5 +1,7 @@
 # 외부 음악 장애 대응·오프라인 적재
 
+**2026-12-01:** 이 문서는 기존 관리자 경로의 실행 안내다. 사용자용 새 실시간검색/장애 대체는 [실시간 검색 계약](live-search.md)을 따른다. 기존GET는DB전용, 새searchGET만opt-in외부후보를조회한다. 수동시드가실시간미등록곡검색을대체한다는이전정책은폐기됐다.
+
 [설계 대조](../../docs/external-music-resilience-review.md) · [Notion 명세](https://app.notion.com/p/427d062130a981bbb1a7c9cf71a16be1)
 
 기존 `--manifest`는 MusicBrainz의 정확한 MBID 직접 조회를 계속 사용한다. 검색 장애가 발생해도 저장 중인 음악·사용자 API는 공급자를 호출하지 않는다. 다른 공급자/수동 경로로 자동 전환하지 않는다.

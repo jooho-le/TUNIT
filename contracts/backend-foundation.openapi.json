@@ -2726,6 +2726,468 @@
           }
         ]
       }
+    },
+    "/catalog/search/artists": {
+      "get": {
+        "summary": "DB 우선·외부 artists 후보 검색 (DB 무쓰기)",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "성공 DTO 직접 반환",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedCatalogSearchResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "외부/사용자 호출 제한 재시도 대기초. HTTP200 상태 필드와 함께 반환.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/resolve/artists": {
+      "post": {
+        "summary": "서버 후보 토큰 검증 및 artists 공용 UUID 확정",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "신규/재사용 모두200. 기존 ArtistSummary/TrackSummary와 동일. 선호는 별도 PUT.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistSummary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogResolveRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/search/tracks": {
+      "get": {
+        "summary": "DB 우선·외부 tracks 후보 검색 (DB 무쓰기)",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "성공 DTO 직접 반환",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedCatalogSearchResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "외부/사용자 호출 제한 재시도 대기초. HTTP200 상태 필드와 함께 반환.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20
+            }
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            },
+            "description": "TheAudioDB track fallback에 필요한 선택 인자. 생략 시 임의 가수 생성 없음."
+          }
+        ]
+      }
+    },
+    "/catalog/resolve/tracks": {
+      "post": {
+        "summary": "서버 후보 토큰 검증 및 tracks 공용 UUID 확정",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "공통 오류 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "신규/재사용 모두200. 기존 ArtistSummary/TrackSummary와 동일. 선호는 별도 PUT.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackSummary"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogResolveRequest"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3759,6 +4221,267 @@
           "size",
           "totalElements"
         ],
+        "additionalProperties": false
+      },
+      "LiveSearchKind": {
+        "type": "string",
+        "enum": [
+          "ARTIST",
+          "TRACK"
+        ]
+      },
+      "LiveProvider": {
+        "type": "string",
+        "enum": [
+          "MUSICBRAINZ",
+          "THEAUDIODB"
+        ]
+      },
+      "LiveProviderStatus": {
+        "type": "string",
+        "enum": [
+          "OK",
+          "UNAVAILABLE",
+          "RATE_LIMITED",
+          "DISABLED",
+          "UNSUPPORTED_QUERY"
+        ]
+      },
+      "LiveSearchStatus": {
+        "type": "string",
+        "enum": [
+          "COMPLETE",
+          "LOCAL_ONLY",
+          "PARTIAL",
+          "EXTERNAL_UNAVAILABLE",
+          "RATE_LIMITED"
+        ]
+      },
+      "LiveExternalStatus": {
+        "type": "string",
+        "enum": [
+          "NOT_QUERIED",
+          "OK",
+          "UNAVAILABLE",
+          "RATE_LIMITED",
+          "DISABLED"
+        ]
+      },
+      "LiveImageStatus": {
+        "type": "string",
+        "enum": [
+          "APPROVED",
+          "UNREVIEWED",
+          "UNAVAILABLE"
+        ]
+      },
+      "LiveArtistName": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LiveProviderState": {
+        "type": "object",
+        "required": [
+          "provider",
+          "status"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/LiveProvider"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LiveProviderStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LiveCatalogItem": {
+        "type": "object",
+        "required": [
+          "kind",
+          "origin",
+          "catalogId",
+          "provider",
+          "providerId",
+          "candidateToken",
+          "title",
+          "name",
+          "artists",
+          "album",
+          "version",
+          "imageUrl",
+          "artworkUrl",
+          "genreNames",
+          "selectable",
+          "reason",
+          "imageStatus"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/LiveSearchKind"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "LOCAL",
+              "EXTERNAL"
+            ]
+          },
+          "catalogId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "candidateToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveArtistName"
+            }
+          },
+          "album": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artworkUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "genreNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "selectable": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageStatus": {
+            "$ref": "#/components/schemas/LiveImageStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UnifiedCatalogSearchResponse": {
+        "type": "object",
+        "required": [
+          "query",
+          "kind",
+          "items",
+          "status",
+          "externalStatus",
+          "hasMore",
+          "providerStatuses",
+          "retryAfterSeconds"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/LiveSearchKind"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveCatalogItem"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/LiveSearchStatus"
+          },
+          "externalStatus": {
+            "$ref": "#/components/schemas/LiveExternalStatus"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "providerStatuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveProviderState"
+            }
+          },
+          "retryAfterSeconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "CatalogResolveRequest": {
+        "type": "object",
+        "required": [
+          "candidateToken"
+        ],
+        "properties": {
+          "candidateToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
         "additionalProperties": false
       }
     }
