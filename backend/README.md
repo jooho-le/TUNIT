@@ -38,7 +38,7 @@ backend/scripts/test-postgres.sh
 
 ## 관리자 외부 음악 수집
 
-최신 추가 사항은 [장애 진단·수동/TheAudioDB metadata 경로](catalog/resilience.md)를 따른다. 공통 writer·승인된 기존 UUID 재사용을 제공하고, 수동 경로는 외부 API 없이 동작한다. 생성물 번호 사본을 제외하도록 검사/적재 스크립트는 clean 후 빌드한다. **최신 임시 PostgreSQL116 PASS**와 실제50곡 시드/부족 수량은 [검증 기록](../docs/test-results.md)에 있다. 아래100개 결과는 최초 구현 당시 기록이다.
+최신 추가 사항은 [장애 진단·수동/TheAudioDB metadata 경로](catalog/resilience.md)를 따른다. 공통 writer·승인된 기존 UUID 재사용을 제공하고, 수동 경로는 외부 API 없이 동작한다. 생성물 번호 사본을 제외하도록 검사/적재 스크립트는 clean 후 빌드한다. **최신 임시 PostgreSQL123 PASS**와 실제50곡 시드/부족 수량은 [검증 기록](../docs/test-results.md)에 있다. 아래100개 결과는 최초 구현 당시 기록이다.
 
 [카탈로그 안내](catalog/README.md)의 CLI를 사용한다. 기본 dry-run은 Flyway/DB 쓰기를 하지 않으며 `--apply`만 저장한다. MusicBrainz 정확한 MBID로 내부 UUID·선호 FK를 재사용하고, 기존 V1 UNIQUE와 트랜잭션 잠금을 이용한다. 공급자는 기본 OFF이며 표지/GENRE는 별도 검수 근거·기존 태그·호스트 허용을 요구한다. 웹 관리 API·스케줄러·일반 사용자 등록은 추가하지 않았다.
 
@@ -55,8 +55,10 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 
 GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자는 MOOD를 거절하고 조회는 활성 GENRE만 사용하지만 SQL 직접 입력까지 차단하지 못한다. ACCEPTED와 connection의 쌍 일치는 서비스 트랜잭션에서 보장하며 임의 외부 SQL에는 강제하지 않는다. 기존 데이터에 중복 PENDING이 있으면 V2는 실패하고 자동 삭제하지 않는다.
 
-추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 외부 공급자 실제 데이터 적재·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.
+추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 온라인 공급자 대량 적재·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.
 
 ## 아티스트 사진 추가 — 2026-11-30
 
 기존14테이블/UUID/선호 FK를 유지하고 V3만 추가한다. ArtistSummary 및 곡/매칭의 중첩 ArtistSummary는 nullable `imageUrl`을 반환한다. DB 검색만 수행하고 사진 수집은 기존 관리자 CLI의 별도 승인 manifest로 실행한다. 승인된 개발 사진6명·실제 승인 앨범 표지0곡이며 기본 host 목록과 외부 공급자는 OFF를 유지한다. [대조·검수·테스트](../docs/artist-photo-implementation-review.md), [사진 적재](catalog/README.md#아티스트-사진-별도-적재)를 확인한다.
+
+2026-11-30 실제 전용 개발 DB(15432/tunit)에 검수된7명/50곡·사진6건을 명시 CLI로 적재했고 HTTP5173→Spring8080에서6사진 Network200·5/10 저장을 확인했다. 승인 표지0/50·GENRE/MOOD0으로 전체 E2E는 미완료다. [현재 실행 증거](../docs/live-http-media-verification.md).

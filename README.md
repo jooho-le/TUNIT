@@ -2,7 +2,7 @@
 
 음악 취향으로 나를 발견하고 사람을 연결하는 웹 프론트. React + TypeScript + Vite + React Router를 사용한다.
 
-프론트는 기본 **브라우저 로컬 데모**와 **Spring HTTP 어댑터**를 제공한다. Spring Boot·PostgreSQL에는 인증·취향 관리·검색·프로필·추천·친구 초대·관심·연결 해제의 30개 API를 구현했다. [Notion 26문서 대조](docs/notion-p0-implementation-review.md)와 [검증 기록](docs/test-results.md)에 확인 범위를 정리했다. 브라우저부터 실제 서버까지의 통합 실행과 JCloud 배포는 아직 검증하지 않았다.
+프론트는 기본 **브라우저 로컬 데모**와 **Spring HTTP 어댑터**를 제공한다. Spring Boot·PostgreSQL에는 인증·취향 관리·검색·프로필·추천·친구 초대·관심·연결 해제의 30개 API를 구현했다. [Notion 26문서 대조](docs/notion-p0-implementation-review.md)와 [검증 기록](docs/test-results.md)에 확인 범위를 정리했다. 실제 개발 DB↔Spring↔HTTP 브라우저에서 사진6명 표시·검색·5명/10곡 저장·새로고침을 검증했다. 승인 곡 표지0/50과 GENRE/MOOD0으로 전체 취향 완성 E2E는 미완료이며 JCloud도 미검증이다. [실제 이미지 검증](docs/live-http-media-verification.md)을 확인한다.
 
 개발 흐름은 **작업 브랜치 → dev → main**이다. 현재 코드는 `dev`에 통합하고, `main`은 개발 완료 후 반영한다. 자세한 기준은 [브랜치 운영](docs/git-workflow.md)에 있다.
 
@@ -74,7 +74,7 @@ VITE_API_MODE=mock npm run dev --workspace tunit -- --port 5173 --strictPort
 
 전용 로컬 DB는 `.preview/local-postgres/`, 포트15432, 계정 `tunit_dev`, DB `tunit`을 사용한다. 기존 개발 DB를 쓰는 경우 해당 DB의 JDBC URL·계정으로 환경변수를 설정하고 기존 [실행 안내](docs/work-log/2026-11-30-local-server-run-guide.md)를 따른다.
 
-처음에는 새 비밀번호를 입력하고, 재실행 때는 같은 비밀번호를 입력한다. PostgreSQL16 개발 도구와 현재 Mac에 설치된 JDK21 경로를 사용한다. 코드 실행은 지정한 개발 DB에 Flyway V1/V2/V3를 적용한다. `clean`은 `backend/build/` 생성물과 이전 테스트 보고를 정리한다.
+처음에는 새 비밀번호를 입력하고, 재실행 때는 같은 비밀번호를 입력한다. PostgreSQL16 개발 도구와 현재 Mac에 설치된 JDK21 경로를 사용한다. 코드는 빈 example의 명시 apply로 Flyway V1/V2/V3를 적용한 뒤, 메타데이터7명/50곡→별도 사진6명 순서로 적재하고 Spring을 시작한다. dry-run 보고에서 예상하지 못한 변경/검토 사유가 나오면 apply 전에 중단해 확인한다. 기존 UUID와 선호를 유지하며 기존 데이터를 삭제하거나 재생성하지 않는다. `clean`은 `backend/build/` 생성물과 이전 테스트 보고를 정리한다.
 
 ```zsh
 (
@@ -84,6 +84,7 @@ VITE_API_MODE=mock npm run dev --workspace tunit -- --port 5173 --strictPort
   export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
   export DB_URL='jdbc:postgresql://127.0.0.1:15432/tunit'
   export DB_USERNAME='tunit_dev'
+  export CATALOG_ARTWORK_HOSTS=upload.wikimedia.org
 
   read -s 'DB_PASSWORD?로컬 DB 비밀번호 입력(재실행 시 같은 값): '
   echo
@@ -121,9 +122,24 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'tunit')
 SQL
 
   cd backend
+  ./gradlew clean bootJar
+  TUNIT_APP_JAR=build/libs/tunit-backend-0.1.0-SNAPSHOT.jar
+  TUNIT_APP_JAVA="$JAVA_HOME/bin/java"
+
+  "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR" --catalog-import \
+    --manual-manifest catalog/manual-manifest.example.json --apply
+  "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR" --catalog-import \
+    --manual-manifest catalog/manual-seed-reviewed.json --dry-run
+  "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR" --catalog-import \
+    --manual-manifest catalog/manual-seed-reviewed.json --apply
+  "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR" --catalog-import \
+    --manual-manifest catalog/artist-photos-reviewed.json --dry-run
+  "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR" --catalog-import \
+    --manual-manifest catalog/artist-photos-reviewed.json --apply
+
   SPRING_PROFILES_ACTIVE=local SERVER_PORT=8080 \
     APP_PUBLIC_URL=http://127.0.0.1:5173 \
-    ./gradlew clean bootRun
+    "$TUNIT_APP_JAVA" -jar "$TUNIT_APP_JAR"
 )
 ```
 
@@ -139,7 +155,9 @@ VITE_API_MODE=http VITE_API_BASE_URL=/api/v1 \
 
 접속 주소는 http://127.0.0.1:5173 이다. Vite는 `/api` 요청을127.0.0.1:8080으로 전달한다. mock 계정·카탈로그는 실제 DB와 공유되지 않으며 HTTP에서는 회원가입 후 별도로 로그인한다. 실행 모드는 프로세스 시작 시 결정되므로 브라우저 새로고침만으로 전환되지 않는다.
 
-새 DB에는 아티스트·곡·태그를 자동 생성하지 않는다.50곡·7아티스트는 [수동 시드](backend/catalog/manual-seed-reviewed.json)와 [적재 안내](backend/catalog/resilience.md)를 이용한다. 적재 wrapper도 clean을 수행하므로 `bootRun`을 종료한 상태에서 실행하고, 새 터미널에는 같은 DB 환경변수를 다시 설정한다. GENRE/MOOD 기본 태그는 이 시드에 없으므로 HTTP 온보딩을 완료하려면 검수된 태그 데이터도 준비해야 한다. HTTP 모드로 전환해도 아티스트 사진은 별도 구현/권리 검수 전까지 기본 도형으로 표시된다.
+앱은 시작할 때 카탈로그를 자동 생성하지 않는다. 위 코드는 사용자가 명시한 관리자 적재를 Spring 시작 전에 실행한다. 기존 JAR를 직접 재사용하므로 실행 중인 서버의 생성물을 clean하지 않는다. [수동 시드](backend/catalog/manual-seed-reviewed.json)→[사진 manifest](backend/catalog/artist-photos-reviewed.json) 순서이며, import와 Spring **양쪽에 `CATALOG_ARTWORK_HOSTS=upload.wikimedia.org`**가 필요하다. 비어 있으면 DB에 사진이 있어도 API는 null을 반환한다. 현재6명은 사진을 표시하고 The Beatles는 기본 아트다. 사진 로드 실패 시에도 기본 아트로 돌아간다.
+
+실제 승인 앨범 표지는0/50곡이므로 곡 카드의 기본 아트는 별도 데이터/권리 미확보 상태다. 아티스트 사진으로 표지를 대체하지 않는다. GENRE/MOOD 기본 태그도 시드에 없어 취향 완성 단계가 막힐 수 있다. 검수된 태그가 준비될 때까지 임의 태그를 개발 DB에 추가하지 않는다. 자세한 내용은 [적재 안내](backend/catalog/resilience.md)를 따른다.
 
 ### 종료
 

@@ -40,3 +40,4 @@
 | 2026-11-30 | 실제 Vite mock 확인·아티스트 사진 미구현/기본 아트 경로 대조·README 실행 코드·41개 검사 | [아티스트 이미지 표시 진단](2026-11-30-onboarding-artwork-diagnosis.md) |
 | 2026-11-30 | 수정 명세의 아티스트 사진 V3·DTO·React·검수6명·실행 검증 | [아티스트 사진](2026-11-30-artist-photos.md) |
 | 2026-11-30 | 두 외부 음악 명세 대조·503 오프라인 계획·실사진 CLI·V3 안내 보완·123 PASS | [장애 대응·사진 통합 대조](2026-11-30-resilience-photo-cross-check.md) |
+| 2026-11-30 | 최신dev·실제DB7명/50곡·사진6명 Network200·HTTP5/10 저장·표지/태그 미완료 | [실제 HTTP 이미지 검증](2026-11-30-live-http-media.md) |
