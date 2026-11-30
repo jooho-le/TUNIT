@@ -37,6 +37,20 @@ app:
   catalog:
     external-hosts: ${CATALOG_EXTERNAL_HOSTS:}
     artwork-hosts: ${CATALOG_ARTWORK_HOSTS:}
+    live:
+      enabled: ${CATALOG_LIVE_SEARCH_ENABLED:false}
+      musicbrainz-enabled: ${CATALOG_LIVE_MUSICBRAINZ_ENABLED:false}
+      theaudiodb-enabled: ${CATALOG_LIVE_THEAUDIODB_ENABLED:false}
+      min-query-length: ${CATALOG_LIVE_MIN_QUERY_LENGTH:2}
+      result-limit: ${CATALOG_LIVE_RESULT_LIMIT:20}
+      cache-ttl-seconds: ${CATALOG_LIVE_CACHE_TTL_SECONDS:300}
+      negative-ttl-seconds: ${CATALOG_LIVE_NEGATIVE_TTL_SECONDS:30}
+      token-ttl-seconds: ${CATALOG_LIVE_TOKEN_TTL_SECONDS:600}
+      per-user-rpm: ${CATALOG_LIVE_PER_USER_RPM:6}
+      request-budget-ms: ${CATALOG_LIVE_REQUEST_BUDGET_MS:6000}
+      provider-timeout-ms: ${CATALOG_LIVE_PROVIDER_TIMEOUT_MS:3000}
+      cache-capacity: ${CATALOG_LIVE_CACHE_CAPACITY:1000}
+      token-capacity: ${CATALOG_LIVE_TOKEN_CAPACITY:10000}
   ai:
     embedding-enabled: ${AI_EMBEDDING_ENABLED:false}
   # Reserved for later integrations; no AI or external service is enabled here.

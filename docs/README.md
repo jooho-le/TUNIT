@@ -15,7 +15,7 @@
 | 전체 화면 스플래시 | 앱 시작/새로고침 시 약4.5초·취향/음악/사람/브랜드4컷, 내부 이동 반복 없음 |
 | P1 팔로우·공유         | 로컬 UI 구현, 실제 팔로우 API 미연동                            |
 | P2 채팅·공동 목록·피드 | 경로·연결 확인·준비 안내만 제공                                 |
-| Spring·PostgreSQL | 14개 테이블·V1/V2/V3·30개 API. 실제 개발 DB/HTTP에서 사진6명·검색·5/10 저장 확인 |
+| Spring·PostgreSQL | 14개 테이블·V1/V2/V3·34개 API. 실제 개발 DB/HTTP에서 사진6명·검색·5/10 저장 확인 |
 | 외부 음악 | 실제 개발 DB7명/50곡·사진6명 표시. 승인 커버0/50·태그0으로 전체 E2E는 미완료 |
 | JCloud                 | 프록시 예시만 준비, 미배포                                      |
 | 최신 검증 | 11/30 실제 HTTP 흐름15개·사진 가림6개 PASS, 전체 E2E는 표지/태그 부재로 FAIL. 기존 회귀123/101/보드3 PASS는 이전 실행 |
@@ -57,3 +57,5 @@
 - [아티스트 사진 명세 변경 대조](artist-photo-implementation-review.md): V3·API·React·실사진6명/커버0곡·출처·HTTP 검증 범위.
 
 - [실제 개발 DB·HTTP 이미지 검증](live-http-media-verification.md): 현재7명/50곡·사진6명 Network200·표지0·태그0 및 남은 범위.
+
+- [12월1일 실시간 검색 백엔드 정본 대조](live-search-design-review.md) · [4개 API/설정/프론트 연결 계약](../backend/catalog/live-search.md).
