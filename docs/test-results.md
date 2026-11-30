@@ -1,5 +1,39 @@
 # 검증 기록
 
+## P0 곡 표지 실제 표시 검수 — 2026-12-01
+
+| 실행 | 결과 | 실제/fixture 구분 |
+| --- | --- | --- |
+| 전체 백엔드 회귀·bootJar | **185 PASS / FAIL0 / ERROR0 / SKIP0** | 임시 PostgreSQL. 신규16개는 가상의 이미지·허가를 fixture로 명시 |
+| 공급자 앨범 조사 | 7그룹·실제 요청11회·후보6그룹/URL7개 | TheAudioDB/MB/CAA 실제200. 개별 권리 승인0 |
+| 실제 개발 DB 전용 CLI | dry-run UPDATE0·INSERT0·SKIP50·그룹7·승인0 | DB 차원 read-only. apply 미실행 |
+| 기존 DB 보존 | 아티스트7/사진6·곡50/표지0·V1/V2/V3 | UUID/출처/관계/선호 지문 전후 동일 |
+| 실제 HTTP·Chrome | http5173↔8080·1440/390px, 기존 기능8검사 PASS | 실제 API/브라우저, route/image mock 없음 |
+| **실제 표지 표시** | **미완료: 승인0/7·곡0/50·실표시0** | 곡 이미지 요청0. 빈 이미지를 PASS로 계산하지 않음 |
+| 실제 추천 |409·GENRE/MOOD0으로 INCOMPLETE | 기존 추천 알고리즘은 회귀검사로만 PASS |
+
+승인 URL만 반영하는 기존 행 전용 관리자 백필과 같은 검수 정보를 사용하는 검색/resolve를 구현했다. 표지 권리 근거를 확인하지 못해 기존 개발 DB에 이미지/임의 host를 넣지 않았다. 기존 렌더 경로를 유지하며 프론트·OpenAPI 필드를 변경하지 않았다. 실행 중인 개발 JAR/세션도 교체하지 않았다.
+
+최초 신규 검사1건은 Mockito 재설정 시 이전 answer가 호출되는 테스트 오류였고, doAnswer 방식으로 고친 뒤 최종185개를 통과했다. 최초 브라우저 검사도 동적 ‘선택됨 첫 항목’ locator 때문에 복원 대상이 달라져 실패했으며, 고정 항목으로 바꾸고 실제8검사를 재실행했다. 두 경우 모두 기존 데이터/제품을 우회하거나 성공 조건을 완화하지 않았다.
+
+[앨범별 후보·허가 근거·ART-01~12/FALL-18~24 판정](artwork-source-review.md), [작업 기록](work-log/2026-12-01-track-artwork-p0.md).
+
+## Recording 실검증·선택 가능 후보 fallback 보완 — 2026-12-01
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| 최신 GitHub dev 대조 | `e345429`, 시작 backend와 동일·미커밋0 | main/브랜치/Git 원격 변경 없음 |
+| 임시 PostgreSQL 백엔드 전체 회귀·bootJar | **169 PASS / FAIL0 / ERROR0 / SKIP0**, 빌드 PASS | 기존159+회귀10, LIVE01~20/FALL01~17·신규4 API·기존 취향 PUT 유지 |
+| 실제 MB 직접 Recording 검색 | **미완료**, 공개 표본2개 모두503·Retry-After1초 | fixture로 대체한 성공 판정 없음 |
+| 실제 AudioDB 식별자→MB 정확 Recording 교차 검증 | **PASS**, AudioDB200·MB정확조회200 | 전체 artist-credit·제목·PRIMARY ID·release-group 소속 release 확인 |
+| 실제 resolve POST→PostgreSQL | **PASS**,200·곡1건·전체크레딧1건·재선택 동일 UUID | 임시 artists1/tracks1, user_*0, GET catalog쓰기0 |
+| 실제 전체 목표 판정 | **PARTIAL**, opt-in smoke 종료2 | 직접 MB검색 시작 경로는 아직 미검증, 실제 외부5명/10곡 PUT은 미실행 |
+| 보존·정적 검사 | frontend/contracts diff0, 기존8080/5173/15432 PID 유지 | 실제 개발DB/세션/관리자 기능/설정 변경 없음 |
+
+첫 회귀에서 새 테스트1개가 다른 테스트의 circuit 실패 횟수를 공유해 실패했다. fixture를 성공 상태로 분리한 뒤 전체 회귀를 재실행했고, 실제503 Retry-After를 반영한 최종169개도 모두 통과했다. 최초 실공급자 실행의 보류 결과도 별도 보존했다. 실제 성공은 캐시 후속 GET→MB 정확조회→resolve 재조회→저장으로 확인했으며, 서버의 자동 재시도/대기는 추가하지 않았다.
+
+검수하지 않은 FEATURED·이미지/장르 권리 승인은 만들지 않았다. MBID/제목/앨범 그룹/전체 크레딧을 확인하지 못한 곡은 계속 보류한다. [단계별 실제 HTTP·DB 결과와 한계](live-search-test-matrix.md#후속-recording-검토--최신-실제-공급자-결과), [변경 파일·재현 명령·커밋 메시지](work-log/2026-12-01-recording-review.md).
+
 ## 12월1일 실시간 검색 백엔드 — 2026-12-01
 
 | 실제 실행 | 결과 | 범위 |

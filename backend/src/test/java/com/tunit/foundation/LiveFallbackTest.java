@@ -49,12 +49,12 @@ class LiveFallbackTest extends LiveSearchFixture {
     @Test void FALL10ConcurrentIdenticalQueriesCoalesceAndRapidDistinctQueriesAreLimited() throws Exception {
         CountDownLatch entered=new CountDownLatch(1),release=new CountDownLatch(1);AtomicInteger calls=new AtomicInteger();replies=u->{calls.incrementAndGet();entered.countDown();try{release.await(2,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}return normal(u);};
         var pool=Executors.newFixedThreadPool(10);
-        try{List<Future<?>> futures=new ArrayList<>();for(int i=0;i<10;i++)futures.add(pool.submit(()->search.search(principal(),Kind.ARTIST,term,20,null)));assertThat(entered.await(2,TimeUnit.SECONDS)).isTrue();release.countDown();for(var f:futures)f.get(5,TimeUnit.SECONDS);}finally{pool.shutdownNow();}
-        assertThat(calls.get()).isEqualTo(1);for(int i=0;i<10;i++)getSearch(Kind.ARTIST,term,20,null);assertThat(calls.get()).isEqualTo(1);
+        try{List<Future<?>> futures=new ArrayList<>();for(int i=0;i<10;i++)futures.add(pool.submit(()->search.search(principal(),Kind.ARTIST,term,1,null)));assertThat(entered.await(2,TimeUnit.SECONDS)).isTrue();release.countDown();for(var f:futures)f.get(5,TimeUnit.SECONDS);}finally{pool.shutdownNow();}
+        assertThat(calls.get()).isEqualTo(1);for(int i=0;i<10;i++)getSearch(Kind.ARTIST,term,1,null);assertThat(calls.get()).isEqualTo(1);
         var r=getSearch(Kind.ARTIST,term+" fresh",20,null);var r2=getSearch(Kind.ARTIST,term+" third",20,null);assertThat(List.of(r.path("status").asText(),r2.path("status").asText())).contains("RATE_LIMITED");
     }
     @Test void FALL11PositiveAndNegativeTtlsExpireAndMemoryIsBounded() throws Exception {
-        getSearch(Kind.ARTIST,term,20,null);getSearch(Kind.ARTIST,term,20,null);verify(transport,times(1)).get(any(),anyString(),anyInt());clock.advance(301);getSearch(Kind.ARTIST,term,20,null);verify(transport,times(2)).get(any(),anyString(),anyInt());
+        getSearch(Kind.ARTIST,term,1,null);getSearch(Kind.ARTIST,term,1,null);verify(transport,times(1)).get(any(),anyString(),anyInt());clock.advance(301);getSearch(Kind.ARTIST,term,1,null);verify(transport,times(2)).get(any(),anyString(),anyInt());
         config.setTheaudiodbEnabled(false);clock.advance(20);String q=term+" error";replies=u->new ProviderHttp.Response(503,Map.of(),"");getSearch(Kind.ARTIST,q,20,null);getSearch(Kind.ARTIST,q,20,null);verify(transport,times(3)).get(any(),anyString(),anyInt());clock.advance(31);getSearch(Kind.ARTIST,q,20,null);verify(transport,times(4)).get(any(),anyString(),anyInt());
         var cache=new BoundedExpiryCache<String,Integer>(clock,2);cache.put("one",1,1000);cache.put("two",2,1000);cache.put("three",3,1000);assertThat(cache.size()).isEqualTo(2);assertThat(cache.get("one")).isNull();clock.advance(2);assertThat(cache.size()).isZero();
     }

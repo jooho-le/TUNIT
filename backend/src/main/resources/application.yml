@@ -35,6 +35,7 @@ app:
     user-agent: ${THEAUDIODB_USER_AGENT:}
     v1-key: ${THEAUDIODB_V1_KEY:123}
   catalog:
+    artwork-manifest: ${CATALOG_ARTWORK_MANIFEST:}
     external-hosts: ${CATALOG_EXTERNAL_HOSTS:}
     artwork-hosts: ${CATALOG_ARTWORK_HOSTS:}
     live:

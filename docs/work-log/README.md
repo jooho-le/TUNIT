@@ -42,3 +42,7 @@
 | 2026-11-30 | 두 외부 음악 명세 대조·503 오프라인 계획·실사진 CLI·V3 안내 보완·123 PASS | [장애 대응·사진 통합 대조](2026-11-30-resilience-photo-cross-check.md) |
 | 2026-11-30 | 최신dev·실제DB7명/50곡·사진6명 Network200·HTTP5/10 저장·표지/태그 미완료 | [실제 HTTP 이미지 검증](2026-11-30-live-http-media.md) |
 | 2026-12-01 | 실시간 검색2·resolve2·cache/token/공유예산·159 PASS·실공급자 Artist 성공/Track 보류 | [실시간 검색 백엔드](2026-12-01-live-search-backend.md) |
+| 2026-12-01 | 선택 가능 후보 fallback·MBID 크레딧 교차 검증·169 PASS·실제 곡 등록/UUID 유지·직접 검색503 구분 | [Recording 검토·실검증](2026-12-01-recording-review.md) |
+| 2026-12-01 | 터미널 종료 신고·서버 실행 요청·기존 프론트/백엔드 HTTP200·DB 응답 확인 | [서버 종료 진단·실행 확인](2026-12-01-server-exit-diagnosis.md) |
+| 2026-12-01 | 실제 DB 표지0/50·HTTP 공통 fallback·잘린 노란 도형 원인 확인 | [곡 기본 아트 확인](2026-12-01-track-artwork-status.md) |
+| 2026-12-01 | P0 7앨범 검수·표지 전용 백필/검색 연결·185 PASS·실제 Chrome0/50으로 미완료 구분 | [P0 곡 표지 검수·백필](2026-12-01-track-artwork-p0.md) |

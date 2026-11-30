@@ -21,9 +21,15 @@ public final class LiveCatalogTypes {
     public record ResolveRequest(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max=128) String candidateToken) {}
     /** Trusted server-side identification only. No unreviewed URLs or raw provider payloads are retained. */
     public record Credit(String id,String name,ArtistRole role) {}
+    /** Explicit provider cross-references, never guessed from artist/title text. */
+    public record RecordingLink(String recordingId,String artistId,String releaseGroupId) {}
     public record Candidate(Provider provider,Kind kind,String id,String name,String title,List<Credit> credits,
-        String albumId,String album,String version,boolean selectable,String reason,boolean unreviewedImage) {
+        String albumId,String album,String version,boolean selectable,String reason,boolean unreviewedImage,RecordingLink recordingLink) {
         public Candidate { credits=credits==null?List.of():List.copyOf(credits); }
+        public Candidate(Provider provider,Kind kind,String id,String name,String title,List<Credit> credits,
+            String albumId,String album,String version,boolean selectable,String reason,boolean unreviewedImage){
+            this(provider,kind,id,name,title,credits,albumId,album,version,selectable,reason,unreviewedImage,null);
+        }
         public String key(){return provider+":"+kind+":"+id;}
     }
     public record ProviderResult(Provider provider,ProviderStatus status,List<Candidate> candidates,boolean hasMore,int retryAfterSeconds) {

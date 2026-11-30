@@ -25,9 +25,10 @@ LOCAL 아이템은 catalogId를 바로 사용한다. EXTERNAL은 selectable=true
 - COMPLETE/OK: 조회 정상(실제 외부0건도 포함). PARTIAL/OK: 일부 장애 후 다른 공급자 정상.
 - EXTERNAL_UNAVAILABLE/UNAVAILABLE: 외부 장애, DB 결과는 유지. RATE_LIMITED/RATE_LIMITED: 추가 호출 안 함, Retry-After 초 제공(검색 HTTP는200).
 - TheAudioDB title-only 곡 검색은 UNSUPPORTED_QUERY. 임의 가수를 만들지 않는다. MusicBrainz 실패와 함께면PARTIAL/UNAVAILABLE, AudioDB만 활성일 때는LOCAL_ONLY/NOT_QUERIED로 providerStatuses를 확인한다.
-- TheAudioDB V1의 idArtist는 전체 credits가 아니다. 곡 후보는 CREDITS_REVIEW_REQUIRED/selectable=false/token=null로 보류한다. Artist는 정확한 숫자 ID lookup/이름 대조 후 등록 가능하다.
+- MusicBrainz 후보가 있어도 **기존 LOCAL과 중복되지 않는 선택 가능한 후보**가 부족하면 TheAudioDB를 조회한다. 반환 순서는 LOCAL→선택 가능한 외부→검토 보류 후보이며, 보류 후보가 limit을 선점하지 않는다. 같은 MBID의 보류 후보를 추가 검증한 경우 검증된 후보를 사용한다. 이름으로 공급자 간 결과를 합치지 않는다.
+- TheAudioDB V1의 idArtist는 전체 credits가 아니다. 원래 곡 후보는 CREDITS_REVIEW_REQUIRED/selectable=false/token=null로 유지한다. 다만 공식 응답의 `strMusicBrainzID`·`strMusicBrainzArtistID`·`strMusicBrainzAlbumID`가 모두 유효한 MBID이면 요청당 최대1건의 정확 Recording 조회로 교차 검증한다. Recording ID·제목·PRIMARY 아티스트 MBID·release-group 소속 release 및 **전체 artist-credit**가 확인된 경우에만 별도 **MUSICBRAINZ 후보**를 제공한다. release-group ID를 release ID로 저장하지 않는다. 원래 AudioDB 숫자 ID/참여자를 MBID로 바꾸거나 이름으로 병합하지 않는다. Artist는 기존 숫자 ID lookup/이름 대조 후 등록 가능하다.
 - MusicBrainz 곡은 Recording MBID와 조회한 제목·버전·release ID·artist-credit를 대조한다. PRIMARY 최소1명, 명시적인 feat/featuring/ft joinphrase만 FEATURED로 처리한다. 다른 공급자/원본 ID를 이름으로 합치지 않는다.
-- 새 외부 이미지/장르는 권리 미검수 상태다. raw URL/genre를 내보내거나 저장하지 않는다. imageStatus UNAVAILABLE/UNREVIEWED를 사용한다. 기존 DB에 승인 저장된 이미지/태그만 기존 Mapper로 제공한다. 외부 검색을 켰다고 표지50곡이 생기지 않는다.
+- 새 외부 이미지/장르는 기본적으로 권리 미검수 상태다. 미승인 raw URL/genre를 내보내거나 저장하지 않는다. 로컬 `CATALOG_ARTWORK_MANIFEST`에서 exact provider/Recording/Release/제목/버전과 권리/호스트가 모두 승인된 곡만 검색 응답에 artworkUrl/imageStatus=APPROVED를 제공하고 resolve 시 같은 검수 정보로 저장한다. 추가 공급자 호출이나 GET DB 쓰기는 없다. 나머지 곡은 null/UNREVIEWED, 기존 LOCAL 이미지는 기존 Mapper를 사용한다. 현재 실제 승인은0/50이며 [P0 실측](../../docs/artwork-source-review.md)을 따른다.
 - version/album은 후보 정체성 검증용이며 현재14테이블에 새 필드를 추가하지 않았다. 기존 LOCAL에는 해당 값이 없어 null이다. Recording ID로 버전 정체성을 보존한다.
 
 ## 설정 및 이용 조건
@@ -50,6 +51,23 @@ export THEAUDIODB_V1_KEY=123
 같은 질의는 provider별 single-flight로 합친다. 캐시 key는 hash이고 query/kind/artist/limit/정책 버전을 구분한다. 토큰은32바이트 난수, 서버 hash cache·사용자ID/종류 바인딩, 만료/퇴출/재시작 시409다. 기존 UUID가 있으면 재조회/중복 INSERT하지 않는다. 미등록 원본은 외부 lookup을 완료한 뒤, 기존 CLI와 같은 catalog advisory lock 아래 짧은 트랜잭션에서만 등록한다.
 
 429 Retry-After(숫자/HTTP-date)는 요청 thread에서 기다리지 않고 해당 공급자를skip한다. 연속실패3회면30초OPEN. 정상/오류/캐시/호출수/지연/대체 여부만 로그로 기록하고 검색어·원문·UA·키·토큰·쿠키를 기록하지 않는다.
+
+503의 Retry-After도 지키며 `retryAfterSeconds`로 전달한다. 이 시간 동안 교차 검증이 차단되면 보류 상태를 유지한다. 이후 사용자가 다시 요청하면 검색 캐시를 재사용하고, 아직 실행하지 못한 정확 조회만 호출할 수 있다. 서버의 자동 재시도·sleep은 없다. 정확 조회도 기존 shared budget·회로·timeout·전체6초 예산·캐시를 적용한다. 실제 HTTP 상태/예외 종류와 circuit skip을 민감정보 없이 로그에 기록한다.
+
+MBID 누락/불일치, 제목 차이, 앨범 그룹이 정확 조회에 포함되지 않음, 전체 크레딧 누락, 원본 장애/요청 제한이면 계속 보류한다. Recording 조회에 포함되는 release 목록이 제한될 수 있어, 실제로 확인하지 못한 그룹을 임의 승인하거나 전체 release를 순회 수집하지 않는다. 이미지·장르 승인과는 별개이며 권리 상태를 변경하지 않는다.
+
+## 실제 Recording 검증 실행
+
+`backend/scripts/verify-live-recording.py`는 명시적인 opt-in이 있어야 실행된다. PostgreSQL 도구·Java21·빌드된 JAR가 필요하다. 기존 개발 DB/서버 대신 자체 임시 SCRAM PostgreSQL과 무작위포트 Spring을 사용하고 생성한 프로세스만 종료한다. 공개 표본2개와 최대1회 캐시 후속 GET만 사용한다. 인증·CSRF는 정상 경로로 처리한다.
+
+```sh
+python3 backend/scripts/verify-live-recording.py \
+  --allow-live-requests \
+  --jar backend/build/libs/tunit-backend-0.1.0-SNAPSHOT.jar \
+  --report-dir .preview/recording-verification
+```
+
+실행 중인 개발 서버의 JAR를 덮어쓰지 않도록 이미 빌드한 별도 산출물 경로를 `--jar`에 지정할 수 있다. 종료0은 MusicBrainz 직접 Recording 검색부터 저장까지 확인,2는 공급자 장애/미검증을 포함한 PARTIAL,1은 검사 실패다. 보고서는 fixture/실제 공급자·직접 검색/교차 검증을 구분한다. [최신 실측과 남은 한계](../../docs/live-search-test-matrix.md)를 확인한다.
 
 ## IP 예산의 배포 범위
 

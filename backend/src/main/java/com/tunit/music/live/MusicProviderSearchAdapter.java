@@ -23,12 +23,39 @@ public class MusicProviderSearchAdapter {
         try{MusicBrainzClient.validateAgent(p==Provider.MUSICBRAINZ?mbAgent:audioAgent);}catch(RuntimeException invalid){return false;}
         return p!=Provider.THEAUDIODB||audioKey.matches("[A-Za-z0-9_-]{1,128}");
     }
-    private String key(Kind kind,String query,String artist,int limit){return "v1-reviewed-media-only:"+kind+":"+query+":"+artist+":"+limit;}
-    public boolean cached(Kind kind,String query,String artist,int limit){
+    private String key(Kind kind,String query,String artist,int limit){return "v2-credit-links:"+kind+":"+query+":"+artist+":"+limit;}
+    public boolean cached(Kind kind,String query,String artist,int limit,java.util.function.Predicate<Candidate> usable){
         String k=key(kind,query,artist,limit);
-        if(enabled(Provider.MUSICBRAINZ)){var mb=gateway.cachedResult(Provider.MUSICBRAINZ,k);if(mb==null)return false;if(mb.status()==ProviderStatus.OK&&!mb.candidates().isEmpty())return true;}
-        return !enabled(Provider.THEAUDIODB)||kind==Kind.TRACK&&artist==null||gateway.cached(Provider.THEAUDIODB,k);
+        if(enabled(Provider.MUSICBRAINZ)){var mb=gateway.cachedResult(Provider.MUSICBRAINZ,k);if(mb==null)return false;if(mb.status()==ProviderStatus.OK&&mb.candidates().stream().filter(usable).count()>=limit)return true;}
+        if(!enabled(Provider.THEAUDIODB)||kind==Kind.TRACK&&artist==null)return true;
+        var audio=gateway.cachedResult(Provider.THEAUDIODB,k);if(audio==null)return false;
+        var linked=audio.candidates().stream().filter(c->c.recordingLink()!=null).findFirst();
+        return !enabled(Provider.MUSICBRAINZ)||linked.isEmpty()||gateway.cached(Provider.MUSICBRAINZ,linkKey(linked.get()));
     }
+    /** At most one additional exact Recording request, within the existing shared budget/deadline.
+     * The AudioDB row stays blocked; a proven link yields a canonical MUSICBRAINZ candidate.
+     * This never relabels AudioDB artist IDs as MusicBrainz IDs or infers missing participants. */
+    public ProviderResult verifyAudioRecording(ProviderResult audio,long deadline){
+        if(audio.provider()!=Provider.THEAUDIODB||audio.status()!=ProviderStatus.OK||!enabled(Provider.MUSICBRAINZ))return audio;
+        var linked=audio.candidates().stream().filter(c->c.kind()==Kind.TRACK&&c.recordingLink()!=null).findFirst();
+        if(linked.isEmpty())return audio;
+        var c=linked.get();var link=c.recordingLink();
+        var proof=gateway.request(Provider.MUSICBRAINZ,linkKey(c),recordingUri(link.recordingId()),mbAgent,deadline,body->{
+            var row=json.readTree(body);String release=null;
+            var releases=row.path("releases");if(releases.isArray())for(var r:releases)
+                if(link.releaseGroupId().equals(r.path("release-group").path("id").asText())&&validId(Provider.MUSICBRAINZ,r.path("id").asText())){release=r.path("id").asText();break;}
+            var actual=parseCandidate(Provider.MUSICBRAINZ,Kind.TRACK,row,release);
+            boolean verified=release!=null&&actual!=null&&actual.selectable()&&link.recordingId().equals(actual.id())
+                &&Objects.equals(c.title(),actual.title())&&release.equals(actual.albumId())
+                &&actual.credits().stream().anyMatch(cr->cr.role()==ArtistRole.PRIMARY&&link.artistId().equals(cr.id()));
+            return new ProviderResult(Provider.MUSICBRAINZ,ProviderStatus.OK,verified?List.of(actual):List.of(),false,0);
+        });
+        if(proof.candidates().isEmpty())return audio;
+        var candidates=new ArrayList<>(audio.candidates());candidates.addAll(proof.candidates());
+        return new ProviderResult(audio.provider(),audio.status(),candidates,audio.hasMore(),audio.retryAfterSeconds());
+    }
+    private String linkKey(Candidate c){return "credits-link:"+c.recordingLink()+":"+c.title();}
+    private URI recordingUri(String id){return URI.create("https://musicbrainz.org/ws/2/recording/"+id+"?fmt=json&inc=artist-credits%2Breleases%2Brelease-groups");}
     public ProviderResult search(Provider p,Kind kind,String query,String artist,int limit,long deadline){
         if(!enabled(p))return ProviderResult.state(p,ProviderStatus.DISABLED);
         if(p==Provider.THEAUDIODB&&kind==Kind.TRACK&&artist==null)return ProviderResult.state(p,ProviderStatus.UNSUPPORTED_QUERY);
@@ -78,7 +105,13 @@ public class MusicProviderSearchAdapter {
         if(credits.isEmpty()||credits.stream().map(Credit::id).distinct().count()!=credits.size())validCredits=false;
         boolean identity=label!=null&&albumId!=null;
         String reason=!identity?"IDENTITY_REVIEW_REQUIRED":!validCredits?"CREDITS_REVIEW_REQUIRED":null;
-        return new Candidate(p,kind,id,null,label,credits,albumId,album,version,reason==null,reason,image);
+        RecordingLink link=null;
+        if(p==Provider.THEAUDIODB&&label!=null&&albumId!=null){
+            String recording=row.path("strMusicBrainzID").asText(),artist=row.path("strMusicBrainzArtistID").asText(),group=row.path("strMusicBrainzAlbumID").asText();
+            if(validId(Provider.MUSICBRAINZ,recording)&&validId(Provider.MUSICBRAINZ,artist)&&validId(Provider.MUSICBRAINZ,group))
+                link=new RecordingLink(UUID.fromString(recording).toString(),UUID.fromString(artist).toString(),UUID.fromString(group).toString());
+        }
+        return new Candidate(p,kind,id,null,label,credits,albumId,album,version,reason==null,reason,image,link);
     }
     public static boolean validId(Provider p,String id){return id!=null&&(p==Provider.MUSICBRAINZ?id.matches("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"):id.matches("[1-9][0-9]{0,17}"));}
     private String field(JsonNode node,String key,int maximum){var v=node.path(key);if(!v.isString())return null;String text=v.asText().strip();return text.isEmpty()||text.codePointCount(0,text.length())>maximum||text.codePoints().anyMatch(Character::isISOControl)?null:text;}

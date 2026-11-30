@@ -18,7 +18,7 @@
 | Spring·PostgreSQL | 14개 테이블·V1/V2/V3·34개 API. 실제 개발 DB/HTTP에서 사진6명·검색·5/10 저장 확인 |
 | 외부 음악 | 실제 개발 DB7명/50곡·사진6명 표시. 승인 커버0/50·태그0으로 전체 E2E는 미완료 |
 | JCloud                 | 프록시 예시만 준비, 미배포                                      |
-| 최신 검증 | 11/30 실제 HTTP 흐름15개·사진 가림6개 PASS, 전체 E2E는 표지/태그 부재로 FAIL. 기존 회귀123/101/보드3 PASS는 이전 실행 |
+| 최신 검증 | 12/1 백엔드185 PASS·실제 Chrome 기존 기능8검사 PASS, 표지0/50으로 실표시 미완료. 추천은 태그0으로409 |
 
 ## 개발과 명세
 
@@ -59,3 +59,5 @@
 - [실제 개발 DB·HTTP 이미지 검증](live-http-media-verification.md): 현재7명/50곡·사진6명 Network200·표지0·태그0 및 남은 범위.
 
 - [12월1일 실시간 검색 백엔드 정본 대조](live-search-design-review.md) · [4개 API/설정/프론트 연결 계약](../backend/catalog/live-search.md).
+
+곡 표지의 실제 후보·사용권·ART-01~12/FALL-18~24 판정은 [P0 표지 검수](artwork-source-review.md)를 따른다.
