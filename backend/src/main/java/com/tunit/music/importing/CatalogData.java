@@ -23,7 +23,9 @@ public final class CatalogData {
         }
     }
     public record Identity(Key key, UUID internalId, Reuse reuse) {}
-    public record Artist(Identity identity, String name, List<GenreReview> genres) {}
+    public record Artist(Identity identity, String name, List<GenreReview> genres, String imageUrl) {
+        public Artist(Identity identity,String name,List<GenreReview> genres){this(identity,name,genres,null);}
+    }
     public record Credit(Key artist, ArtistRole role) {}
     public record Track(Identity identity, String title, List<Credit> credits, List<GenreReview> genres, String artworkUrl, String externalUrl) {}
     public record Plan(List<Artist> artists, List<Track> tracks, List<CatalogImportService.Review> reviews, boolean providerFailure) {}

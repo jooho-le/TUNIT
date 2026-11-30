@@ -63,8 +63,8 @@ public class CatalogWriter {
             int inserted=0,updated=0,skipped=0,relations=0;
             for(var value:plan.artists()) {
                 var entity=resolvedArtists.get(value.identity().key());boolean fresh=!artists.existsById(entity.getId());
-                if(fresh){inserted++;if(apply)em.persist(entity);}
-                else if(!entity.getName().equals(value.name())){updated++;if(apply)entity.rename(value.name());}else skipped++;
+                if(fresh){inserted++;if(apply){entity.updateImportedImage(value.imageUrl());em.persist(entity);}}
+                else if(!entity.getName().equals(value.name()) || value.imageUrl()!=null && !value.imageUrl().equals(entity.getImageUrl())){updated++;if(apply){entity.rename(value.name());entity.updateImportedImage(value.imageUrl());}}else skipped++;
                 for(var tag:genres(value.genres(),value.identity().key().toString(),review))if(fresh || !artistGenres.existsById(new ArtistGenreId(entity.getId(),tag.getId()))){relations++;if(apply)em.persist(new ArtistGenre(entity,tag));}
             }
             for(var value:plan.tracks()) {

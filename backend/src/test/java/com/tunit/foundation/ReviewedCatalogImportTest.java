@@ -119,12 +119,32 @@ class ReviewedCatalogImportTest extends FoundationIntegrationTest {
         assertThat(manifest.tracks()).hasSizeBetween(50,100);assertThat(manifest.artists()).hasSizeGreaterThanOrEqualTo(5);
         assertThat(manifest.tracks()).anyMatch(t->t.credits().stream().anyMatch(c->c.role()==ArtistRole.FEATURED));
         int migrations=jdbc.queryForObject("select count(*) from flyway_schema_history",Integer.class);
-        String before=System.getProperty("spring.profiles.active");System.setProperty("spring.profiles.active","test");
+        String before=System.getProperty("spring.profiles.active"),beforeHosts=System.getProperty("app.catalog.artwork-hosts");System.setProperty("spring.profiles.active","test");
         try {
             var dry=runCli(seed,false);assertThat(dry).contains("\"applied\":false");
             for(var t:manifest.tracks())assertThat(tracks.existsById(t.internalId())).isFalse();
             assertThat(runCli(seed,true)).contains("\"applied\":true");assertThat(runCli(seed,true)).contains("\"inserts\":0","\"relationshipInserts\":0");
-        }finally{if(before==null)System.clearProperty("spring.profiles.active");else System.setProperty("spring.profiles.active",before);}
+            var account=user("fixture-only-password");var artistId=manifest.artists().getFirst().internalId();var trackId=manifest.tracks().getFirst().internalId();
+            jdbc.update("insert into user_artists(user_id,artist_id,weight) values (?,?,4)",account.getId(),artistId);
+            jdbc.update("insert into user_tracks(user_id,track_id) values (?,?)",account.getId(),trackId);
+            Path photoFile=Path.of("catalog/artist-photos-reviewed.json");var photos=mapper.readValue(Files.readString(photoFile),ReviewedCatalogManifest.class);
+            System.setProperty("app.catalog.artwork-hosts","upload.wikimedia.org");
+            assertThat(runCli(photoFile,false)).contains("\"applied\":false","\"inserts\":0","\"updates\":6");
+            for(var a:manifest.artists())assertThat(artists.findById(a.internalId()).orElseThrow().getImageUrl()).isNull();
+            assertThat(runCli(photoFile,true)).contains("\"applied\":true","\"inserts\":0","\"updates\":6","\"reviewCount\":0");
+            assertThat(runCli(photoFile,true)).contains("\"inserts\":0","\"updates\":0","\"relationshipInserts\":0");
+            assertThat(runCli(seed,true)).contains("\"inserts\":0","\"updates\":0","\"relationshipInserts\":0");
+            for(var a:manifest.artists()) {
+                var actual=artists.findById(a.internalId()).orElseThrow();var approved=photos.artists().stream().filter(p->p.internalId().equals(a.internalId())).findFirst();
+                assertThat(actual.getSource()).isEqualTo("MANUAL_REVIEWED");assertThat(actual.getExternalId()).isEqualTo(a.externalId());
+                assertThat(actual.getImageUrl()).isEqualTo(approved.map(p->p.image().url()).orElse(null));
+            }
+            assertThat(jdbc.queryForObject("select weight from user_artists where user_id=? and artist_id=?",Integer.class,account.getId(),artistId)).isEqualTo(4);
+            assertThat(jdbc.queryForObject("select count(*) from user_tracks where user_id=? and track_id=?",Integer.class,account.getId(),trackId)).isEqualTo(1);
+        }finally{
+            if(before==null)System.clearProperty("spring.profiles.active");else System.setProperty("spring.profiles.active",before);
+            if(beforeHosts==null)System.clearProperty("app.catalog.artwork-hosts");else System.setProperty("app.catalog.artwork-hosts",beforeHosts);
+        }
         int missingImage=0,missingGenre=0,found=0;
         for(var t:manifest.tracks()){
             Track saved=tracks.findById(t.internalId()).orElseThrow();assertThat(saved.getSource()).isEqualTo("MANUAL_REVIEWED");assertThat(saved.getTitle()).isEqualTo(t.title());
@@ -139,7 +159,8 @@ class ReviewedCatalogImportTest extends FoundationIntegrationTest {
         }
         assertThat(found).isEqualTo(manifest.tracks().size());assertThat(missingImage).isEqualTo(manifest.tracks().size());assertThat(missingGenre).isEqualTo(manifest.tracks().size());
         assertThat(jdbc.queryForObject("select count(*) from flyway_schema_history",Integer.class)).isEqualTo(migrations);
-        Path report=Path.of("build/reports/manual-seed-quality.json");Files.createDirectories(report.getParent());Files.writeString(report,mapper.writeValueAsString(Map.of("tracks",manifest.tracks().size(),"artists",manifest.artists().size(),"targetMinimum",50,"dbSearchFound",found,"missingArtwork",missingImage,"missingGenre",missingGenre,"externalCalls",0,"database","temporary-test-only")));
+        long photoCount=manifest.artists().stream().filter(a->artists.findById(a.internalId()).orElseThrow().getImageUrl()!=null).count();assertThat(photoCount).isEqualTo(6);
+        Path report=Path.of("build/reports/manual-seed-quality.json");Files.createDirectories(report.getParent());Files.writeString(report,mapper.writeValueAsString(Map.of("tracks",manifest.tracks().size(),"artists",manifest.artists().size(),"artistPhotos",photoCount,"targetMinimum",50,"dbSearchFound",found,"missingArtwork",missingImage,"missingGenre",missingGenre,"externalCalls",0,"database","temporary-test-only")));
     }
     private String runCli(Path file,boolean apply){var out=new ByteArrayOutputStream();var err=new ByteArrayOutputStream();String[] args=apply?new String[]{"--manual-manifest",file.toString(),"--apply"}:new String[]{"--manual-manifest",file.toString()};assertThat(CatalogImportCli.run(args,new PrintStream(out),new PrintStream(err))).as(err.toString()).isZero();return out.toString();}
 }

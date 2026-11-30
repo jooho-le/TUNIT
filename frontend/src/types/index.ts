@@ -4,6 +4,7 @@ export interface User {
   nickname: string;
 }
 export interface Artist {
+  imageUrl?: string | null;
   id: string;
   name: string;
   genre: string;

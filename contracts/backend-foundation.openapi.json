@@ -3087,6 +3087,13 @@
             "items": {
               "$ref": "#/components/schemas/TagSummary"
             }
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reviewed artist photo HTTPS URL; null when unavailable or not allowlisted."
           }
         },
         "required": [

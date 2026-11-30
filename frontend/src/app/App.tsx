@@ -134,7 +134,7 @@ function Layout() {
       >
         {!session.ready && !editorial ? <Loading /> : <Outlet />}
         <footer className="page-footer">
-          <span>© TUNIT</span>
+          <span>© TUNIT · <a href="/assets/catalog-media/credits.html" target="_blank" rel="noopener noreferrer">이미지 출처</a></span>
           <Link to="/landing">SAME TASTE. NEW CONNECTION. ↗</Link>
           <span>[ GOOD MUSIC. BETTER PEOPLE. ]</span>
         </footer>

@@ -99,11 +99,13 @@ export function Art({
   className = "",
   label,
   artworkUrl,
+  fallback,
 }: {
   art: string;
   className?: string;
   label?: string;
   artworkUrl?: string | null;
+  fallback?: ReactNode;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const url = safeHttpsUrl(artworkUrl);
@@ -115,7 +117,7 @@ export function Art({
       aria-label={!image ? label : undefined}
       aria-hidden={label ? undefined : true}
     >
-      {image ? <img key={url} src={url} alt={label ?? ""} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(url)} /> : <><i /><b /><span className="art-grain" /></>}
+      {image ? <img key={url} src={url} alt={label ?? ""} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(url)} /> : <><i /><b /><span className="art-grain" />{fallback}</>}
     </div>
   );
 }

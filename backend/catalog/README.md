@@ -19,7 +19,7 @@ backend/scripts/import-music.sh --manifest /absolute/path/reviewed-catalog.json 
 backend/scripts/import-music.sh --manifest /absolute/path/reviewed-catalog.json --apply
 ```
 
-기본은 dry-run이다. dry-run은 Flyway까지 비활성화해 DDL/DML을 쓰지 않으며 기존 스키마를 validate한다. apply만 기존 Flyway 이력을 확인하고 단일 트랜잭션으로 카탈로그를 저장한다. 기존 V1/V2는 변경하지 않았으며 새 마이그레이션은 필요 없다. 상대 manifest 경로는 호출한 디렉터리 기준이다. 예시 JSON은 빈 배열이라 실제 곡을 만들지 않는다.
+기본은 dry-run이다. dry-run은 Flyway까지 비활성화해 DDL/DML을 쓰지 않으며 기존 스키마를 validate한다. apply만 기존 Flyway 이력을 확인하고 단일 트랜잭션으로 카탈로그를 저장한다. 기존 V1/V2는 변경하지 않았으며, 아티스트 사진 추가에 필요한 V3(image_url)를 적용해야 한다. dry-run은 스키마를 변경하지 않으므로 V2까지만 적용된 DB에서는 먼저 별도 승인한 마이그레이션 절차를 완료한다. [웹 서버 없는 준비 방법](resilience.md#사진-컬럼v3과-dry-run-전제). 상대 manifest 경로는 호출한 디렉터리 기준이다. 예시 JSON은 빈 배열이라 실제 곡을 만들지 않는다.
 
 공급자 사용을 검토한 비상업 개발 환경에서만 `MUSICBRAINZ_ENABLED=true`와 `MUSICBRAINZ_USER_AGENT`를 환경으로 설정한다. User-Agent는 `TUNIT/0.1 (실제 연락 가능한 이메일 또는 HTTPS URL)` 형식이다. 템플릿/가짜 연락처는 거절한다. 명세의 코어 시험 수집 범위만 지원하며 다른 이용 범위는 별도 검토가 필요하다.
 
@@ -97,3 +97,19 @@ psql -X -v ON_ERROR_STOP=1 -f backend/catalog/audit-duplicates.sql
 ```
 
 초기50~100곡의 국내/영문·동명이곡·라이브/리마스터·피처링·복수 장르·커버 없음 사례, 실제 사용권과 출시 조건은 별도 검토 목록에 기록한다. 현재 빈 샘플은 이 검수 완료를 의미하지 않는다.
+
+## 아티스트 사진 별도 적재
+
+`artist-photos-reviewed.json`은 기존 `manual-seed-reviewed.json`의 동일 UUID/외부 키를 사용하는 사진6명 전용 입력이다. 앨범 표지는 포함하지 않는다. [검수 기록](artist-photo-source-review.json)에 저작자·라이선스·원본·ID·이용 범위가 있고 서비스 하단에서 같은 출처를 공개한다. The Beatles는 null, 앨범 표지는0/50이다. 원본 파일 바이너리는 레포에 없다.
+
+DB_URL/DB_USERNAME/DB_PASSWORD를 이미 전용 개발 환경에 설정한 관리자만 아래를 실행한다. 기존7명/50곡 메타데이터 시드를 먼저 적용한다. 기본은 dry-run이며 `--apply`를 명시해야 갱신된다. import와 별도로, 사용자 본인이 Spring을 실행할 때에도 같은 검수 host 환경변수를 주입해야 API가 URL을 노출한다. `.env.example`은 자동 로드되지 않는다. 실행 중인 Spring이 있다면 clean 빌드 도구를 동시에 사용하지 않는다.
+
+```sh
+export CATALOG_ARTWORK_HOSTS=upload.wikimedia.org
+backend/scripts/import-music.sh --manual-manifest backend/catalog/artist-photos-reviewed.json --dry-run
+backend/scripts/import-music.sh --manual-manifest backend/catalog/artist-photos-reviewed.json --apply
+```
+
+V3는 기존 V1/V2를 수정하지 않고 nullable `artists.image_url`만 추가한다. 사진의 `provider=REVIEWED_EXTERNAL`, `artistExternalId` 일치, 별도 approval, HTTPS exact host가 모두 필요하다. MusicBrainz manifest의 ArtistInput에도 optional image를 지원한다. TheAudioDB 경로는 `strArtistThumb` 후보가 있어도 자동 승인하지 않으며 `provider=THEAUDIODB` 별도 이미지 승인과 정확한 후보 URL 일치가 필요하다. 이름/장르/곡/선호 정책은 그대로다. manifest에 image가 없거나 null이면 기존 사진을 삭제하지 않는다.
+
+실제 서비스 GENRE/MOOD 시드는 아직 별도 검수 대상이다. 사진 적재는 태그를 만들거나 임의 아티스트 장르를 넣지 않는다. 이6건은 비상업 개발 검수 범위이며 상업 출시·초상권 검수를 포괄 승인한 것이 아니다.

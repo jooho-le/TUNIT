@@ -264,8 +264,7 @@ export default function Onboarding() {
                 onClick={() => toggle("artists", a.id, 5)}
               >
                 <div className="artist-art">
-                  <Art art={a.art} />
-                  <span className="artist-monogram">{a.name.slice(0, 1)}</span>
+                  <Art art={a.art} artworkUrl={a.imageUrl} label={`${a.name} 아티스트 사진`} fallback={<span className="artist-monogram" aria-hidden="true">{a.name.slice(0, 1)}</span>} />
                   <span className="selection-check">
                     <Icon
                       name={taste.artists.includes(a.id) ? "check" : "plus"}

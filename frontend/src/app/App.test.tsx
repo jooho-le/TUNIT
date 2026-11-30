@@ -1,6 +1,6 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { api } from "../api";
 import { actor, validTaste } from "../test/helpers";
@@ -25,6 +25,21 @@ const go = async (path: string) => {
 };
 
 describe("front-end route and interaction flows", () => {
+  it("keeps five-artist selection and deselection when a reviewed photo fails", async () => {
+    await signIn("photo@example.test",false);
+    const data=await api.catalog();
+    vi.spyOn(api,"catalog").mockResolvedValue({...data,artists:data.artists.map((a,i)=>({...a,imageUrl:i===0?"https://covers.example.test/artist.jpg":i===1?"http://covers.example.test/rejected.jpg":null}))});
+    const view=open("/onboarding/artists");const user=userEvent.setup();
+    const image=await screen.findByAltText(`${data.artists[0].name} 아티스트 사진`);
+    expect(image).toHaveAttribute("loading","lazy");
+    const cards=view.container.querySelectorAll(".artist-card");
+    expect(cards[0].querySelector(".artist-monogram")).toBeNull();expect(cards[1].querySelector("img")).toBeNull();
+    fireEvent.error(image);expect(cards[0].querySelector("img")).toBeNull();expect(cards[0].querySelector(".artist-monogram")).not.toBeNull();
+    for(const a of data.artists.slice(0,5))await user.click(screen.getByRole("button",{name:new RegExp(a.name)}));
+    expect(screen.getAllByRole("button",{pressed:true})).toHaveLength(5);
+    expect(cards[5]).toBeDisabled();
+    await user.click(cards[0]);expect(screen.getAllByRole("button",{pressed:true})).toHaveLength(4);expect(cards[5]).not.toBeDisabled();
+  });
   it("protects direct routes and sends incomplete users to onboarding", async () => {
     let view = open("/home");
     expect(await screen.findByLabelText("이메일")).toBeVisible();

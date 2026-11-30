@@ -51,6 +51,18 @@ function server() {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Spring wire DTO to frontend view model contract", () => {
+  it("maps nullable artist photos in catalog and nested matching DTOs", async () => {
+    server();const original=fetch;const photo="https://covers.example.test/artist.jpg";
+    vi.stubGlobal("fetch",vi.fn(async(input:string,options?:RequestInit)=>{
+      const response=await original(input,options);
+      if(input.includes("/catalog/artists")){const body=await response.json();body.items[0].imageUrl=photo;return json(body);}
+      if(input.includes("/matches/")){const body=await response.json();body.commonArtists=[{id:id(100),name:"Artist 0",genres:[],imageUrl:photo}];return json(body);}
+      return response;
+    }));
+    const api=createHttpApi();const data=await api.catalog();
+    expect(data.artists[0].imageUrl).toBe(photo);expect(data.artists[1].imageUrl).toBeNull();
+    expect((await api.match(id(2))).commonArtists[0].imageUrl).toBe(photo);
+  });
   it("reads canonical catalog, separate tags, taste IDs and real profile analysis", async () => {
     const { api, calls } = server(); const profile = await api.profile(); const catalog = await api.catalog();
     expect(profile.complete).toBe(true); expect(profile.taste.genres).toEqual(["Rock"]); expect(profile.taste.moods).toEqual(["Calm"]);

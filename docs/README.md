@@ -15,10 +15,10 @@
 | 전체 화면 스플래시 | 앱 시작/새로고침 시 약4.5초·취향/음악/사람/브랜드4컷, 내부 이동 반복 없음 |
 | P1 팔로우·공유         | 로컬 UI 구현, 실제 팔로우 API 미연동                            |
 | P2 채팅·공동 목록·피드 | 경로·연결 확인·준비 안내만 제공                                 |
-| Spring·PostgreSQL | 14개 테이블·V1/V2·30개 API·실제 임시 DB 테스트; HTTP 브라우저 통합은 미검증 |
+| Spring·PostgreSQL | 14개 테이블·V1/V2/V3·30개 API·실제 임시 DB 테스트; HTTP 브라우저 통합은 미검증 |
 | 외부 음악 | 관리자 진단·공통 writer·오프라인50곡 검증·TheAudioDB metadata opt-in. 개발 DB 적재/전체 E2E는 미완료 |
 | JCloud                 | 프록시 예시만 준비, 미배포                                      |
-| 최신 검증 | 11/30 백엔드116개·프론트98개·빌드 PASS. curl MusicBrainz503/200·이후 Java200/200 관측. Spring/DB 브라우저 E2E 미실행 |
+| 최신 검증 | 11/30 백엔드123개·프론트101개·보드3개·빌드 PASS. curl MusicBrainz503/200·이후 Java200/200 관측. Spring/DB 브라우저 E2E 미실행 |
 
 ## 개발과 명세
 
@@ -53,3 +53,5 @@
 | [작업 기록](work-log/README.md)                  | 날짜별 변경·검증·커밋 메시지             |
 
 디자인 참고 원본은 `design/references/`, 날짜별 이력은 `work-log/`에 보관한다. 현재 상태를 설명하는 문서에는 대화 과정이나 임시 오류 로그를 반복해서 추가하지 않는다. 변경 이력은 작업 기록에 남긴다.
+
+- [아티스트 사진 명세 변경 대조](artist-photo-implementation-review.md): V3·API·React·실사진6명/커버0곡·출처·HTTP 검증 범위.

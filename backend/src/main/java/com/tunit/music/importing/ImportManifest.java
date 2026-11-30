@@ -18,7 +18,10 @@ public record ImportManifest(String usage, List<ArtistInput> artists, List<Recor
     }
     public record GenreReview(UUID tagId, String source, String license, String attribution,
                               boolean shareAlikeAcknowledged, Approval approval) {}
-    public record ArtistInput(UUID mbid, String expectedName, List<GenreReview> genres) {}
+    public record ArtistImageReview(String provider, String artistExternalId, String url, Approval approval) {}
+    public record ArtistInput(UUID mbid, String expectedName, List<GenreReview> genres, ArtistImageReview image) {
+        public ArtistInput(UUID mbid,String expectedName,List<GenreReview> genres){this(mbid,expectedName,genres,null);}
+    }
     public record CreditInput(UUID mbid, String expectedName, ArtistRole role) {}
     public record ArtworkReview(String provider, UUID releaseMbid, UUID releaseGroupMbid,
                                 String approvedUrl, Approval approval) {}
