@@ -16,22 +16,27 @@ public class UnifiedCatalogSearchService {
         var found=local.search(kind,q,limit);if(found.items().size()>=limit)return new SearchResponse(q,kind,found.items(),SearchStatus.LOCAL_ONLY,ExternalStatus.NOT_QUERIED,found.hasMore(),List.of(),null);
         if(!config.isEnabled()||!providers.enabled(Provider.MUSICBRAINZ)&&!providers.enabled(Provider.THEAUDIODB))return new SearchResponse(q,kind,found.items(),SearchStatus.LOCAL_ONLY,ExternalStatus.DISABLED,found.hasMore(),List.of(),null);
         int remaining=limit-found.items().size();
-        if(!providers.cached(kind,q,a,remaining)&&!users.take(user))return new SearchResponse(q,kind,found.items(),SearchStatus.RATE_LIMITED,ExternalStatus.RATE_LIMITED,found.hasMore(),List.of(),10);
+        Set<UUID> localIds=new HashSet<>();found.items().forEach(i->localIds.add(i.catalogId()));
+        if(!providers.cached(kind,q,a,remaining,c->usable(c,localIds))&&!users.take(user))return new SearchResponse(q,kind,found.items(),SearchStatus.RATE_LIMITED,ExternalStatus.RATE_LIMITED,found.hasMore(),List.of(),10);
         long deadline=System.nanoTime()+config.getRequestBudgetMs()*1_000_000L;List<ProviderResult> replies=new ArrayList<>();
         var mb=providers.search(Provider.MUSICBRAINZ,kind,q,a,remaining,deadline);replies.add(mb);
-        if(mb.status()!=ProviderStatus.OK||mb.candidates().isEmpty())replies.add(providers.search(Provider.THEAUDIODB,kind,q,a,remaining,deadline));
+        if(mb.status()!=ProviderStatus.OK||mb.candidates().stream().filter(c->usable(c,localIds)).count()<remaining){
+            var audio=providers.search(Provider.THEAUDIODB,kind,q,a,remaining,deadline);
+            replies.add(kind==Kind.TRACK?providers.verifyAudioRecording(audio,deadline):audio);
+        }
         LinkedHashMap<String,Item> merged=new LinkedHashMap<>();for(var item:found.items())merged.put("LOCAL:"+item.catalogId(),item);
         for(var result:replies)for(var c:result.candidates()){
             Item existing=local.existing(c);if(existing!=null){merged.putIfAbsent("LOCAL:"+existing.catalogId(),existing);continue;}
             String token=c.selectable()?tokens.issue(user,c):null;
             var item=new Item(c.kind(),"EXTERNAL",null,c.provider().name(),c.id(),token,c.title(),c.name(),c.credits().stream().map(cr->new ArtistName(cr.name())).toList(),c.album(),c.version(),null,null,List.of(),c.selectable(),c.reason(),c.unreviewedImage()?ImageStatus.UNREVIEWED:ImageStatus.UNAVAILABLE);
-            merged.putIfAbsent(c.key(),item);
+            merged.merge(c.key(),item,(old,next)->!old.selectable()&&next.selectable()?next:old);
         }
         boolean ok=replies.stream().anyMatch(r->r.status()==ProviderStatus.OK),failed=replies.stream().anyMatch(r->r.status()==ProviderStatus.UNAVAILABLE),rate=replies.stream().anyMatch(r->r.status()==ProviderStatus.RATE_LIMITED),unsupported=replies.stream().anyMatch(r->r.status()==ProviderStatus.UNSUPPORTED_QUERY);
         SearchStatus status=ok?(failed||rate?SearchStatus.PARTIAL:SearchStatus.COMPLETE):rate?SearchStatus.RATE_LIMITED:unsupported?(failed?SearchStatus.PARTIAL:SearchStatus.LOCAL_ONLY):failed?SearchStatus.EXTERNAL_UNAVAILABLE:SearchStatus.LOCAL_ONLY;
         ExternalStatus external=ok?ExternalStatus.OK:rate?ExternalStatus.RATE_LIMITED:failed?ExternalStatus.UNAVAILABLE:ExternalStatus.NOT_QUERIED;
         int retry=replies.stream().mapToInt(ProviderResult::retryAfterSeconds).max().orElse(0);
         org.slf4j.LoggerFactory.getLogger(getClass()).info("liveCatalog kind={} status={} externalStatus={} fallback={} items={}",kind,status,external,replies.size()>1,Math.min(limit,merged.size()));
-        return new SearchResponse(q,kind,merged.values().stream().limit(limit).toList(),status,external,found.hasMore()||merged.size()>limit||replies.stream().anyMatch(ProviderResult::hasMore),replies.stream().map(r->new ProviderState(r.provider(),r.status())).toList(),retry>0?retry:null);
+        return new SearchResponse(q,kind,merged.values().stream().sorted(Comparator.comparingInt(i->i.origin().equals("LOCAL")?0:i.selectable()?1:2)).limit(limit).toList(),status,external,found.hasMore()||merged.size()>limit||replies.stream().anyMatch(ProviderResult::hasMore),replies.stream().map(r->new ProviderState(r.provider(),r.status())).toList(),retry>0?retry:null);
     }
+    private boolean usable(Candidate c,Set<UUID> localIds){var existing=local.existing(c);return existing==null?c.selectable():!localIds.contains(existing.catalogId());}
 }

@@ -67,4 +67,6 @@ GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자
 
 [새 4개 API·설정·후보/장애 정책](catalog/live-search.md)을 추가했다. 기존 30개 작업과 V1~V3·14테이블은 유지한다. 새 search GET은 DB 우선 검색과 제한된 외부 후보 조회를 수행하며, resolve POST만 검증 후 공용 catalog에 저장한다. 신규 기능은 기본 OFF다.
 
-웹은 짧은 timeout·무재시도, 캐시·후보 토큰·single-flight·호출 제한·회로 차단을 사용한다. 기존 CLI도 동일 호스트의 budget과 Retry-After를 공유하도록 보완했다. 기존 catalog GET과 개인 취향 규칙은 바꾸지 않았다. TheAudioDB 곡은 완전한 credits를 확인할 수 없어 선택을 보류한다. [LIVE/FALL 실제 검증](../docs/live-search-test-matrix.md)을 확인한다.
+웹은 짧은 timeout·무재시도, 캐시·후보 토큰·single-flight·호출 제한·회로 차단을 사용한다. 기존 CLI도 동일 호스트의 budget과 Retry-After를 공유한다. 기존 catalog GET과 개인 취향 규칙은 유지한다. 선택 가능한 후보가 부족할 때도 대체 검색한다. TheAudioDB 곡 자체는 보류하며, 명시된 MBID3종을 정확 Recording/전체 artist-credit/발매 그룹으로 교차 확인한 경우에만 별도 MusicBrainz 후보를 제공한다.
+
+최신 백엔드 회귀 **169 PASS**, 실제 대체 경로의 곡 resolve/DB 저장·재선택 UUID 유지 **PASS**. MusicBrainz 직접 Recording 검색은 실제503이어서 **미완료**다. 정상 응답을 fixture로 위장하지 않았다. [LIVE/FALL 및 실측](../docs/live-search-test-matrix.md), [opt-in 실공급자 검증 실행](catalog/live-search.md#실제-recording-검증-실행)을 확인한다.

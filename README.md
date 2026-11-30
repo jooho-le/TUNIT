@@ -172,3 +172,5 @@ VITE_API_MODE=http VITE_API_BASE_URL=/api/v1 \
 ## 사용자 실시간 음악 검색 백엔드 (2026-12-01)
 
 DB 우선 검색2 GET·후보 resolve2 POST를 추가했다. 기존 catalog GET·취향 PUT·UUID·관리자 CLI는 유지한다. 기본 OFF이며 [API/플래그/제한/프론트 연결 안내](backend/catalog/live-search.md)를 따른다. 새 UI·React API 연결은 별도 작업이며 이번에는 생성 타입만 추가했다. 기존8080/5173과 실제 개발DB를 재시작/변경하지 않았다. [정본 대조](docs/live-search-design-review.md)와 최신 [검증 기록](docs/test-results.md)에서 fixture/실제HTTP/실제공급자 결과를 구분한다.
+
+후속 검토에서는 선택 가능 후보 기준 fallback과 TheAudioDB의 명시적 MBID 교차 검증을 보완했다. **169개 회귀 PASS**, 실제 곡1건의 교차 검증→resolve→임시 PostgreSQL 저장·UUID 재사용을 확인했다. MusicBrainz 직접 Recording 검색은503으로 미완료다. [작업 내역·실측 한계](docs/work-log/2026-12-01-recording-review.md). 이번 후속 작업에는 프론트 변경이 없다.
