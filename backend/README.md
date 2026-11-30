@@ -2,7 +2,7 @@
 
 [Notion 26문서 대조](../docs/notion-p0-implementation-review.md) · [API 계약](../docs/api-spec.md) · [검증 기록](../docs/test-results.md)
 
-Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyway·PostgreSQL이다. V1의 14개 테이블을 유지하고 V2에 같은/역방향 PENDING 중복 방지 인덱스를 추가했다. 인증·가입·취향·공개/동의 설정에 검색·프로필·추천·초대·관심·연결 해제를 더해 **30개 HTTP 작업**을 제공한다.
+Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyway·PostgreSQL이다. V1의 14개 테이블을 유지하고 V2에 같은/역방향 PENDING 중복 방지 인덱스, V3에 nullable artists.image_url TEXT를 추가했다. 인증·가입·취향·공개/동의 설정에 검색·프로필·추천·초대·관심·연결 해제를 더해 **30개 HTTP 작업**을 제공한다.
 
 ## 주요 구현
 
@@ -56,3 +56,7 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자는 MOOD를 거절하고 조회는 활성 GENRE만 사용하지만 SQL 직접 입력까지 차단하지 못한다. ACCEPTED와 connection의 쌍 일치는 서비스 트랜잭션에서 보장하며 임의 외부 SQL에는 강제하지 않는다. 기존 데이터에 중복 PENDING이 있으면 V2는 실패하고 자동 삭제하지 않는다.
 
 추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 외부 공급자 실제 데이터 적재·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.
+
+## 아티스트 사진 추가 — 2026-11-30
+
+기존14테이블/UUID/선호 FK를 유지하고 V3만 추가한다. ArtistSummary 및 곡/매칭의 중첩 ArtistSummary는 nullable `imageUrl`을 반환한다. DB 검색만 수행하고 사진 수집은 기존 관리자 CLI의 별도 승인 manifest로 실행한다. 승인된 개발 사진6명·실제 승인 앨범 표지0곡이며 기본 host 목록과 외부 공급자는 OFF를 유지한다. [대조·검수·테스트](../docs/artist-photo-implementation-review.md), [사진 적재](catalog/README.md#아티스트-사진-별도-적재)를 확인한다.

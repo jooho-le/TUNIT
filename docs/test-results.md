@@ -1,5 +1,32 @@
 # 검증 기록
 
+## 두 외부 음악 명세 통합 대조 — 2026-11-30
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| 임시 PostgreSQL 백엔드 검사 | **123 PASS / FAIL0 / ERROR0 / SKIP0**, bootJar PASS | 이전122+503 뒤 수동 계획1, 실제 CLI 사진 dry/apply/repeat·metadata 재적용·UUID/선호 보존 |
+| 실제 non-web CLI/DB 집계 | **7명·50곡·사진6건·표지0건**, 검색50/50 | 시드 UUID 기준. 임시 DB이며 사용자 지속 개발 DB·실 UI와 별도 |
+| 기존 MusicBrainz 진단 CLI | 검색**200**,직접 조회**503**, 각1회·종료2 | 부분 실패. 원인/영구 복구 미확정 |
+| 실제 TheAudioDB4회 | **200×4**, 사진 후보2/2·곡 썸네일 후보1/2 | 표시권 승인0. 국내 표본1명/1곡·일반 커버리지 미측정 |
+| OpenAPI 생성 타입/공백 | **PASS** | 공개30개 API 유지 |
+| 실제 브라우저 HTTP E2E | **미실행, 서버 실행 승인 대기** | 실제 UI 사진 성공/오류/모바일 수치 미측정 |
+
+프론트101개·보드3개·빌드 PASS는 직전 작업 결과이며 이번에는 프론트 변경이 없어 다시 실행하지 않았다. 실제 승인 사진6/7·앨범 표지0/50은 그대로다. [후속 작업 기록](work-log/2026-11-30-resilience-photo-cross-check.md), [두 명세 대조](external-music-resilience-review.md).
+
+## 아티스트 사진 명세 보완 — 2026-11-30
+
+| 실제 실행 | 결과 | 범위 |
+| --- | --- | --- |
+| 임시 PostgreSQL 백엔드 전체 검사 | **122 PASS / FAIL0 / ERROR0 / SKIP0**, bootJar PASS | 기존116+사진6, V2→V3/재실행/14테이블·UUID·선호 가중치 보존·DTO·승인/host/ID |
+| `npm test` / `npm run build` | **101 PASS** / **PASS** | 기존98+사진/HTTP 매핑/5선택3, React 오류/기존 듣기 링크 회귀 |
+| `node frontend/design/generate.mjs` | **3 PASS**,49상태 생성 | 사진 fallback/출처 링크 마크업, mock 보드 |
+| OpenAPI 생성 타입 / 공백 | **PASS** | ArtistSummary optional nullable imageUrl, 기존30개 작업 유지 |
+| 실제 사진 검수 | **6/7명** | 라이선스·저작자·소속 아티스트·실사진 확인,200·exact 최종 host. 저작권 근거는 source-review에 기록 |
+| 실제 앨범 front 표지 | **0/50곡, 미완료** | 미승인 표지는 null 유지. 디스크·로고·인물 사진을 대신 넣지 않음 |
+| 실제 브라우저 HTTP E2E | **실행 승인 대기** | 별도 포트/임시 DB/Spring/Vite 준비. mock/DOM 통과와 구분 |
+
+5173은 마지막 확인에서 연결 거부 상태였고 시작/재시작하지 않았다. 기존 개발DB·개인 환경 설정도 변경하지 않았다. 상세 파일·초기 실패와 수정·미완료는 [작업 기록](work-log/2026-11-30-artist-photos.md), [명세 대조](artist-photo-implementation-review.md)를 따른다.
+
 ## 외부 음악 장애 대응·수동 시드 — 2026-11-30
 
 | 실제 실행 | 결과 | 범위 |

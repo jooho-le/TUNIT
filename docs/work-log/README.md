@@ -37,3 +37,6 @@
 | 2026-11-30 | 안전 진단·metadata 분리·오프라인50곡/7아티스트·UUID/FK 보존·생성물 중복 정리·116/98 PASS | [외부 음악 장애 대응](2026-11-30-external-music-resilience.md) |
 | 2026-11-30 | mock/실제 API 모드·DB 환경변수·Spring/Vite 실행·시드/태그 전제 안내, 서버 미실행 | [로컬 서버 실행 안내](2026-11-30-local-server-run-guide.md) |
 | 2026-11-30 | JDBC URL 오류·DB 환경변수 전제·로컬5432 응답 없음 확인, DB 위치 질문·서버 미실행 | [백엔드 시작 오류 확인](2026-11-30-backend-db-startup-diagnosis.md) |
+| 2026-11-30 | 실제 Vite mock 확인·아티스트 사진 미구현/기본 아트 경로 대조·README 실행 코드·41개 검사 | [아티스트 이미지 표시 진단](2026-11-30-onboarding-artwork-diagnosis.md) |
+| 2026-11-30 | 수정 명세의 아티스트 사진 V3·DTO·React·검수6명·실행 검증 | [아티스트 사진](2026-11-30-artist-photos.md) |
+| 2026-11-30 | 두 외부 음악 명세 대조·503 오프라인 계획·실사진 CLI·V3 안내 보완·123 PASS | [장애 대응·사진 통합 대조](2026-11-30-resilience-photo-cross-check.md) |

@@ -74,3 +74,5 @@ HTTP 모드는 UUID/페이지 계약으로 서버 데이터에 연결한다. 가
 ## 명세 원문
 
 Notion 문서 링크와 P0~P2 범위는 [요구사항](requirements.md)에 모았습니다. 현재 구현 상태는 [문서 안내](README.md), 실제 검증 결과는 [검증 기록](test-results.md)을 확인하세요.
+
+2026-11-30: S04는 승인된 실제 Artist.imageUrl이 있으면 사진, null/오류면 기존 도형+모노그램을 표시한다. 공통 아티스트 이미지에도 같은 URL을 적용했다. S05의 곡 표지는 별도 artworkUrl이며 사진으로 대체하지 않는다. 페이지 하단에서 이미지 출처를 확인한다. 기본 mock은 여전히 사진 없는 예시12명이다. [구현/실데이터 구분](artist-photo-implementation-review.md).

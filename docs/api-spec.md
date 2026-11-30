@@ -76,3 +76,7 @@
 초기 mock의 410/422와 다른 서버 정책은 [상태 규칙](state-transitions.md)에 분리했다. HTTP 요청을 mock 성공으로 대체하거나 변경 요청을 자동 재시도하지 않는다. 정상 상태 코드라도 JSON이 잘못됐으면 502 INVALID_RESPONSE로 처리한다.
 
 회원탈퇴·초대 철회(P1)·공급자 API·팔로우/채팅은 이 계약에 추가하지 않았다.
+
+### 아티스트 사진 계약 추가 (2026-11-30)
+
+`ArtistSummary`는 기존 id/name/genres에 optional nullable `imageUrl`을 추가한다. /catalog/artists, /catalog/tracks 및 매칭/초대 응답 안의 아티스트가 같은 CatalogMapper를 사용한다. 승인된 HTTPS 이미지 host만 반환하고 없거나 미허용이면 null이다. 조회 중 외부 공급자를 호출하지 않는다. 신규 HTTP 경로 없이30개 작업을 유지한다. [구현·검수 결과](artist-photo-implementation-review.md).

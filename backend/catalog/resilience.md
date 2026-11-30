@@ -18,7 +18,7 @@ Artist 검색(BTS)·명세에 있는 The Beatles Artist MBID 직접 조회를 **
 
 ## 공급자 없는 수동 경로
 
-DB 환경변수는 기존처럼 프로세스에 주입한다. 전용 개발 DB에 V1/V2가 적용되어 있어야 기본 dry-run이 스키마를 validate할 수 있다. **수동 경로는 MusicBrainz/TheAudioDB 호출을 전혀 하지 않는다.**
+DB 환경변수는 기존처럼 프로세스에 주입한다. 전용 개발 DB에 V1/V2/V3가 적용되어 있어야 기본 dry-run이 스키마를 validate할 수 있다. **수동 경로는 MusicBrainz/TheAudioDB 호출을 전혀 하지 않는다.**
 
 ```sh
 backend/scripts/import-music.sh --manual-manifest backend/catalog/manual-manifest.example.json
@@ -32,11 +32,12 @@ backend/scripts/import-music.sh --manual-manifest backend/catalog/manual-seed-re
 
 | 항목 | 필수 검수와 의미 |
 | --- | --- |
-| Artist | externalId(관리한 안정된 로컬 키 또는 실제 공급자 ID), name, approval, 선택 internalId/genres/reuse |
+| Artist | externalId(관리한 안정된 로컬 키 또는 실제 공급자 ID), name, approval, 선택 internalId/genres/reuse/image |
 | Track | externalId, title, version, albumId, creditsComplete=true, 전체 credits, approval, 선택 internalId/genres/artwork/externalLink/reuse |
 | Credit | artistExternalId·expectedName·PRIMARY/FEATURED. 같은 manifest의 검수된 아티스트만 참조, PRIMARY 최소1명 |
 | Approval | approved=true, 비어 있지 않은 reviewer/reference, 미래가 아닌 reviewedAt. 별도 승인 없이 임의로 true를 채우지 않음 |
 | GENRE | 기존 활성 GENRE UUID와 수동/라이선스 검수. MOOD·미검수·새 장르 자동 생성 없음 |
+| Artist image | provider/artistExternalId/url/approval. metadata 승인과 별도로 권리·동일 아티스트 ID·HTTPS exact host 검수. null이면 기존 사진을 삭제하지 않음 |
 | Artwork | url/albumId/approval. 트랙과 같은 albumId·별도 권리 근거·허용 HTTPS 호스트. 불확실하면 null |
 | ExternalLink | 기존 url/approval 구조와 서버 호스트 허용 목록. 없으면 React의 YouTube Music 검색 링크 사용 |
 
@@ -67,3 +68,29 @@ backend/scripts/import-music.sh --audiodb-manifest /absolute/path/reviewed-audio
 - 장르/썸네일 필드를 자동 수입하지 않는다. 검수 이미지가 원본 응답의 썸네일과 같아도 별도 권리/album/호스트 승인이 필요하다. 이미지 파일/가사/오디오/YouTube 검색 결과는 적재하지 않는다.
 
 진단·실제 공급자 표본, fixture, 임시 PostgreSQL, 전체 E2E는 [검증 기록](../../docs/test-results.md)에서 구분한다.
+
+## 사진 컬럼(V3)과 dry-run 전제
+
+현재 Artist Entity는 V3의 nullable `artists.image_url`을 사용한다. **V2까지만 적용한 DB는 새 코드의 dry-run에서도 validate에 실패**한다. dry-run이 자동으로 마이그레이션하도록 바꾸지 않는다.
+
+전용 개발 DB에 환경변수를 이미 주입한 관리자는 기존 승인된 마이그레이션 절차를 사용한다. 웹 서버 없이 준비하려면, 실제로 비어 있는 `manual-manifest.example.json`에 명시적 `--apply`를 실행해 V1/V2/V3를 적용할 수 있다. 이는 **스키마 변경 승인 명령**이며 카탈로그 행은0건이다. 기존 DB를 초기화하거나 V1/V2를 수정하지 않는다. 아래는 안내일 뿐 사용자 DB에서 자동 실행하지 않았다.
+
+```sh
+backend/scripts/import-music.sh --manual-manifest backend/catalog/manual-manifest.example.json --apply
+backend/scripts/import-music.sh --manual-manifest backend/catalog/manual-seed-reviewed.json --dry-run
+backend/scripts/import-music.sh --manual-manifest backend/catalog/manual-seed-reviewed.json --apply
+```
+
+## 사진6명은 별도 opt-in
+
+기존7명/50곡 metadata 시드에 이미지를 자동 추가하지 않는다. [사진 검수 기록](artist-photo-source-review.json)과 서비스 하단 출처 표시를 함께 유지한다. metadata 적용 후 별도 manifest를 사용한다.
+
+```sh
+export CATALOG_ARTWORK_HOSTS=upload.wikimedia.org
+backend/scripts/import-music.sh --manual-manifest backend/catalog/artist-photos-reviewed.json --dry-run
+backend/scripts/import-music.sh --manual-manifest backend/catalog/artist-photos-reviewed.json --apply
+```
+
+관리자 CLI와 사용자가 실행할 Spring 프로세스 모두 동일한 승인 host를 주입해야 한다. 기본 host/공급자 플래그는 비어 있거나 OFF다. TheAudioDB Artist `strArtistThumb` 파싱도 있지만 `THEAUDIODB` 이미지 승인·ID·후보 URL 일치를 별도로 검증한다. 공개 응답의 사진/썸네일 후보가 있다는 이유로 `r2.theaudiodb.com`을 허용 목록에 추가하지 않는다.
+
+2026-11-30 두 명세 대조 결과: 실제 임시 PostgreSQL/non-web CLI에서7명/50곡·사진6건, photo dry-run의 변경 예정6/실제 변경0, apply6·재적용0·metadata 재적용 후 사진 유지·UUID/선호 FK 보존을 확인했다. MusicBrainz503을 가정한 자동 검사에서도 수동7명/50곡+사진6명 계획은 외부 호출0이다. 백엔드123개 PASS. 사진6/7·실제 승인 앨범 표지0/50이며 **실제 브라우저 표시 수는 미측정**이다. 사용자의 지속 개발 DB는 변경하지 않았다. 최신 실측/미완료는 [두 문서 대조 기록](../../docs/work-log/2026-11-30-resilience-photo-cross-check.md)을 따른다.

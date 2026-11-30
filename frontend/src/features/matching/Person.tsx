@@ -51,7 +51,7 @@ export function MatchDetail({
             <div className="common-artists">
               {match.commonArtists.map((a) => (
                 <div key={a.id}>
-                  <Art art={a.art} />
+                  <Art art={a.art} artworkUrl={a.imageUrl} label={`${a.name} 아티스트 사진`} />
                   <span>{a.name}</span>
                 </div>
               ))}

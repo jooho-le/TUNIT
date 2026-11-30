@@ -23,7 +23,7 @@ public class CatalogMapper {
             .sorted((a,b) -> UuidOrder.compare(a.getId(), b.getId()))
             .map(t -> new TagSummary(t.getId(), t.getName(), t.getType())).toList();
     }
-    public ArtistSummary artist(Artist artist) { return new ArtistSummary(artist.getId(), artist.getName(), artistGenres(artist.getId())); }
+    public ArtistSummary artist(Artist artist) { return new ArtistSummary(artist.getId(), artist.getName(), artistGenres(artist.getId()),links.artwork(artist.getImageUrl())); }
     public TrackSummary track(Track track) {
         var artists = participants.findById_TrackId(track.getId()).stream()
             .sorted(Comparator.comparing(TrackArtist::getArtistRole).thenComparing(a -> a.getId().getArtistId(), UuidOrder::compare))

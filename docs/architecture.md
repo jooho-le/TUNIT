@@ -14,7 +14,7 @@ React는 기본 로컬 mock과 같은 출처 Spring HTTP 어댑터를 제공한�
 | `frontend/src/api/`                  | 공통 뷰 모델·OpenAPI 생성 타입·mock/HTTP·오류 처리                               |
 | `frontend/src/components/`, `hooks/` | 공통 UI·데이터 로딩·스크롤 모션                                    |
 | `frontend/src/styles/`               | 공통 토큰·기능 화면·랜딩 스타일                                    |
-| `backend/`                           | Spring Boot·14개 Entity/Repository·V1/V2·P0 서비스·세션/CSRF·DB 검사 |
+| `backend/`                           | Spring Boot·14개 Entity/Repository·V1/V2/V3·P0 서비스·세션/CSRF·DB 검사 |
 | `contracts/`                         | 현재 OpenAPI·TypeScript 생성기·초기 계약 보존본                                                       |
 | `deploy/`                            | JCloud 프록시 예시                                                 |
 
@@ -48,8 +48,10 @@ React는 기본 로컬 mock과 같은 출처 Spring HTTP 어댑터를 제공한�
 
 ## 백엔드와 배포 경계
 
-백엔드는 Java21·Spring Boot4.1.2·Gradle9.5.1, PostgreSQL16이다. DDL은 Flyway V1/V2, Hibernate는 validate다. 취향 쓰기는 사용자 행 잠금, 관심/연결/초대 쓰기는 정렬한 사용자 쌍 잠금 후 업무 행 잠금을 사용한다. 수락 상태와 연결 INSERT는 같은 트랜잭션이며 실제 DB 오류로 롤백을 검사했다. 조회는 DTO를 반환하고 DB를 변경하지 않는다.
+백엔드는 Java21·Spring Boot4.1.2·Gradle9.5.1, PostgreSQL16이다. DDL은 Flyway V1/V2/V3, Hibernate는 validate다. 취향 쓰기는 사용자 행 잠금, 관심/연결/초대 쓰기는 정렬한 사용자 쌍 잠금 후 업무 행 잠금을 사용한다. 수락 상태와 연결 INSERT는 같은 트랜잭션이며 실제 DB 오류로 롤백을 검사했다. 조회는 DTO를 반환하고 DB를 변경하지 않는다.
 
 등록 DB만 검색하고 개인 장르는 선택/아티스트/곡 출처별 정규화로 계산한다. 추천·발견은 현재 소규모 등록 데이터를 메모리에서 계산하므로 대규모 부하·N+1 최적화는 후속이다. 외부 링크는 검토한 HTTPS 호스트 허용 목록만 반환하며 기본은 null이다. 외부 공급자 호출·AI·시드 데이터·백그라운드 동기화가 없다.
 
 현재 HTTP 어댑터는 UUID/페이지/취향 세 배열/설정 PATCH 및 초대 complete 계약에 맞춰 변환한다. 실제 개발 DB와 카탈로그 준비, 브라우저 쿠키·HTTPS·Nginx/JCloud 전체 동작은 별도 검증이 필요하다. [백엔드 안내](../backend/README.md)·[배포 안내](../deploy/README.md)를 참고한다. 이번 임시 테스트 DB는 종료·삭제했고 상시 서버는 시작하지 않았다.
+
+외부 음악의 관리자 CLI·오프라인50곡 시드·별도 사진6명 manifest는 opt-in이다. 사용자 GET은 계속 DB만 조회한다. V3 artist image_url과 사진 출처 페이지의 상세는 [사진 구현 대조](artist-photo-implementation-review.md)를 따른다. 기존 본문의 ‘외부 공급자/시드 없음’은 자동 동작 없음의 의미이며 수동 관리자 도구까지 없다는 뜻은 아니다.

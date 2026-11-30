@@ -17,7 +17,9 @@ public class CatalogImportService {
     public record Review(String item, String code, String diagnostic) {
         public Review(String item, String code) { this(item,code,null); }
     }
-    public record ArtistPlan(MusicBrainzClient.ArtistData data, List<GenreReview> genres) {}
+    public record ArtistPlan(MusicBrainzClient.ArtistData data, List<GenreReview> genres, String imageUrl) {
+        public ArtistPlan(MusicBrainzClient.ArtistData data,List<GenreReview> genres){this(data,genres,null);}
+    }
     public record TrackPlan(MusicBrainzClient.RecordingData data, RecordingInput input, String artworkUrl, String externalUrl) {}
     public record Plan(List<ArtistPlan> artists, List<TrackPlan> tracks, List<Review> reviews, boolean providerFailure) {}
     public record Report(boolean applied, int inserts, int updates, int skips, int relationshipInserts, int reviewCount, List<Review> reviews) {}
@@ -40,7 +42,8 @@ public class CatalogImportService {
             try {
                 var data=music.artist(value.mbid());
                 if(!same(data.name(),value.expectedName())) { review.add(new Review(item,"NAME_REVIEW_REQUIRED")); continue; }
-                artistPlans.put(data.mbid(),new ArtistPlan(data,List.copyOf(list(value.genres()))));
+                String image=ArtistImageResolver.resolve(value.image(),data.mbid().toString(),null,false,links,code->review.add(new Review(item,code)));
+                artistPlans.put(data.mbid(),new ArtistPlan(data,List.copyOf(list(value.genres())),image));
             } catch(ProviderHttp.Failure failure) { review.add(new Review(item,failure.code,failure.diagnostic)); failed|=!failure.code.equals("MBID_NOT_FOUND"); }
         }
         seen.clear();
@@ -72,7 +75,7 @@ public class CatalogImportService {
     }
     public Report execute(Plan plan, boolean apply) {
         var normalizedArtists=plan.artists().stream().map(a -> new CatalogData.Artist(
-            identity(a.data().mbid()),a.data().name(),a.genres())).toList();
+            identity(a.data().mbid()),a.data().name(),a.genres(),a.imageUrl())).toList();
         var normalizedTracks=plan.tracks().stream().map(t -> new CatalogData.Track(identity(t.data().mbid()),t.data().title(),
             t.input().credits().stream().map(c -> new CatalogData.Credit(key(c.mbid()),c.role())).toList(),
             t.input().genres(),t.artworkUrl(),t.externalUrl())).toList();

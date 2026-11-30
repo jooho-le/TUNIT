@@ -56,3 +56,97 @@ contracts/   OpenAPI 정본·타입 생성기·초기 계약 보존본
 deploy/      JCloud 역방향 프록시 예시
 docs/        개발·명세·디자인 참고·검증·작업 기록
 ```
+
+## 로컬 서버 실행 터미널 코드
+
+Mac의 zsh 기준이다. 처음 설치한 환경은 루트에서 `npm ci`가 필요하다. 아래 코드는 셸 주석 없이 복사할 수 있으며, 개발 DB 비밀번호는 입력할 때 표시되지 않는다.
+
+### 프론트 화면만 확인: mock 모드
+
+```zsh
+cd /Users/leejooho/Desktop/TUNIT
+VITE_API_MODE=mock npm run dev --workspace tunit -- --port 5173 --strictPort
+```
+
+접속 주소는 http://127.0.0.1:5173 이다. mock은 브라우저 로컬 계정·예시 카탈로그를 사용한다. 아티스트의 노랑/보라 도형과 이름 첫 글자는 현재 기본 아트다. **아티스트 `imageUrl`과 곡 `artworkUrl` 표시 코드가 구현돼 있다.** 기본 mock은 사진 없는 예시12명이며 실제 DB 사진과 별개다. 별도 검수한 사진 manifest는6명, 앨범 표지는0/50곡이다. HTTP 사진 적재·한계는 [사진 구현 대조](docs/artist-photo-implementation-review.md), [관리자 실행법](backend/catalog/README.md)을 따른다.
+
+### 실제 DB 연결: 터미널 1에서 PostgreSQL·백엔드 실행
+
+전용 로컬 DB는 `.preview/local-postgres/`, 포트15432, 계정 `tunit_dev`, DB `tunit`을 사용한다. 기존 개발 DB를 쓰는 경우 해당 DB의 JDBC URL·계정으로 환경변수를 설정하고 기존 [실행 안내](docs/work-log/2026-11-30-local-server-run-guide.md)를 따른다.
+
+처음에는 새 비밀번호를 입력하고, 재실행 때는 같은 비밀번호를 입력한다. PostgreSQL16 개발 도구와 현재 Mac에 설치된 JDK21 경로를 사용한다. 코드 실행은 지정한 개발 DB에 Flyway V1/V2/V3를 적용한다. `clean`은 `backend/build/` 생성물과 이전 테스트 보고를 정리한다.
+
+```zsh
+(
+  set -e
+  cd /Users/leejooho/Desktop/TUNIT
+
+  export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+  export DB_URL='jdbc:postgresql://127.0.0.1:15432/tunit'
+  export DB_USERNAME='tunit_dev'
+
+  read -s 'DB_PASSWORD?로컬 DB 비밀번호 입력(재실행 시 같은 값): '
+  echo
+  export DB_PASSWORD
+
+  TUNIT_PG_BIN="$(pg_config --bindir)"
+  TUNIT_PG_DIR="$PWD/.preview/local-postgres"
+  mkdir -p "$TUNIT_PG_DIR"
+  chmod 700 "$TUNIT_PG_DIR"
+
+  if [ ! -s "$TUNIT_PG_DIR/data/PG_VERSION" ]; then
+    "$TUNIT_PG_BIN/initdb" \
+      -D "$TUNIT_PG_DIR/data" \
+      -U "$DB_USERNAME" \
+      --encoding=UTF8 --locale=C \
+      --auth-local=scram-sha-256 \
+      --auth-host=scram-sha-256 \
+      --pwfile=<(printf '%s\n' "$DB_PASSWORD")
+  fi
+
+  if ! "$TUNIT_PG_BIN/pg_ctl" -D "$TUNIT_PG_DIR/data" status >/dev/null 2>&1; then
+    "$TUNIT_PG_BIN/pg_ctl" \
+      -D "$TUNIT_PG_DIR/data" \
+      -l "$TUNIT_PG_DIR/postgres.log" \
+      -o "-h 127.0.0.1 -p 15432 -k '$TUNIT_PG_DIR'" \
+      -w start
+  fi
+
+  PGPASSWORD="$DB_PASSWORD" "$TUNIT_PG_BIN/psql" \
+    -h 127.0.0.1 -p 15432 -U "$DB_USERNAME" -d postgres \
+    -v ON_ERROR_STOP=1 <<'SQL'
+SELECT 'CREATE DATABASE tunit'
+WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'tunit')
+\gexec
+SQL
+
+  cd backend
+  SPRING_PROFILES_ACTIVE=local SERVER_PORT=8080 \
+    APP_PUBLIC_URL=http://127.0.0.1:5173 \
+    ./gradlew clean bootRun
+)
+```
+
+### 실제 DB 연결: 터미널 2에서 프론트 실행
+
+이미 mock 프론트가5173에서 실행 중이면 해당 터미널에서 Ctrl+C로 종료한 뒤 아래 명령으로 시작한다. 다른 프로젝트의 서버는 종료하지 않는다.
+
+```zsh
+cd /Users/leejooho/Desktop/TUNIT
+VITE_API_MODE=http VITE_API_BASE_URL=/api/v1 \
+  npm run dev --workspace tunit -- --port 5173 --strictPort
+```
+
+접속 주소는 http://127.0.0.1:5173 이다. Vite는 `/api` 요청을127.0.0.1:8080으로 전달한다. mock 계정·카탈로그는 실제 DB와 공유되지 않으며 HTTP에서는 회원가입 후 별도로 로그인한다. 실행 모드는 프로세스 시작 시 결정되므로 브라우저 새로고침만으로 전환되지 않는다.
+
+새 DB에는 아티스트·곡·태그를 자동 생성하지 않는다.50곡·7아티스트는 [수동 시드](backend/catalog/manual-seed-reviewed.json)와 [적재 안내](backend/catalog/resilience.md)를 이용한다. 적재 wrapper도 clean을 수행하므로 `bootRun`을 종료한 상태에서 실행하고, 새 터미널에는 같은 DB 환경변수를 다시 설정한다. GENRE/MOOD 기본 태그는 이 시드에 없으므로 HTTP 온보딩을 완료하려면 검수된 태그 데이터도 준비해야 한다. HTTP 모드로 전환해도 아티스트 사진은 별도 구현/권리 검수 전까지 기본 도형으로 표시된다.
+
+### 종료
+
+프론트와 백엔드는 실행한 각 터미널에서 Ctrl+C로 종료한다. 위 명령으로 시작한 전용 PostgreSQL은 따로 종료한다.
+
+```zsh
+"$(pg_config --bindir)/pg_ctl" \
+  -D /Users/leejooho/Desktop/TUNIT/.preview/local-postgres/data \
+  -m fast -w stop
+```

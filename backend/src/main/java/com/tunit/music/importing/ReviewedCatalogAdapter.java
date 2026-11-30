@@ -20,8 +20,10 @@ public class ReviewedCatalogAdapter {
             String item="artist:"+value.externalId();
             if(!valid(value.externalId(),manifest.provider()) || !name(value.name(),200) || !approved(value.approval()) || !reuse(value.reuse()) || !seen.add(value.externalId())){review.add(new Review(item,"ARTIST_REVIEW_REQUIRED"));continue;}
             try {
-                if(online && !same(audio.artist(value.externalId()).name(),value.name())){review.add(new Review(item,"NAME_REVIEW_REQUIRED"));continue;}
-                artists.put(value.externalId(),new CatalogData.Artist(identity(manifest.provider(),value.externalId(),value.internalId(),value.reuse()),value.name(),list(value.genres())));
+                String candidate=null;
+                if(online){var data=audio.artist(value.externalId());if(!same(data.name(),value.name())){review.add(new Review(item,"NAME_REVIEW_REQUIRED"));continue;}candidate=data.imageUrl();}
+                String image=ArtistImageResolver.resolve(value.image(),value.externalId(),candidate,online,links,code->review.add(new Review(item,code)));
+                artists.put(value.externalId(),new CatalogData.Artist(identity(manifest.provider(),value.externalId(),value.internalId(),value.reuse()),value.name(),list(value.genres()),image));
             }catch(ProviderHttp.Failure failure){review.add(new Review(item,failure.code,failure.diagnostic));failed|=!failure.code.equals("AUDIODB_NOT_FOUND");}
         }
         seen.clear();

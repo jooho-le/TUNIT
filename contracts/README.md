@@ -5,3 +5,5 @@
 - [openapi.yaml](openapi.yaml): 초기 프론트 제안 보존본. 현재 서버 구현·새 클라이언트 개발의 기준으로 사용하지 않는다.
 
 요청·오류·권한·보류 범위는 [API 문서](../docs/api-spec.md), 실제 실행 증거는 [검증 기록](../docs/test-results.md)에 있다. 생성 타입은 DTO 모양을 검사하며 런타임 데이터 전체 검증기를 대신하지 않는다.
+
+2026-11-30: ArtistSummary에 optional nullable `imageUrl`을 추가했다. GET catalog 및 중첩 DTO 모두 같은 계약이며 이전 필드는 유지한다.

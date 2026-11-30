@@ -10,6 +10,14 @@ import { api } from "../api";
 
 const track: Track = { id: "fixture", title: "봄 & 여름? 🎵", artist: "가수 A & B", art: "lilac", length: "—" };
 describe("EXT-11..15 reviewed cover and music links", () => {
+  it("shows a monogram only when the artist photo is absent or fails", () => {
+    const fallback=<span className="artist-monogram">B</span>;
+    const view=render(<Art art="lilac" label="BTS 아티스트 사진" artworkUrl="https://covers.example.test/bts.jpg" fallback={fallback} />);
+    expect(view.container.querySelector(".artist-monogram")).toBeNull();
+    fireEvent.error(screen.getByAltText("BTS 아티스트 사진"));
+    expect(view.container.querySelector("img")).toBeNull();
+    expect(view.container.querySelector(".artist-monogram")).toHaveTextContent("B");
+  });
   it("renders an HTTPS cover, falls back on error, and retries only a new URL", () => {
     const view = render(<Art art="lilac" label="검수한 표지" artworkUrl="https://covers.example.test/one.jpg" />);
     const image = screen.getByRole("img", { name: "검수한 표지" });

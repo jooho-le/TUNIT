@@ -7,14 +7,14 @@ import tools.jackson.databind.json.JsonMapper;
 
 /** Optional metadata provider, independent of MusicBrainz and the artwork-only flag. */
 public final class AudioDbClient {
-    public record ArtistData(String id,String name) {}
+    public record ArtistData(String id,String name,String imageUrl) {}
     public record TrackData(String id,String title,String albumId,String primaryArtistId,String artworkUrl) {}
     private final ProviderHttp http;
     private final boolean enabled;
     private final String key,agent;
     private final JsonMapper json=JsonMapper.builder().build();
     public AudioDbClient(ProviderHttp http,boolean enabled,String key,String agent){this.http=http;this.enabled=enabled;this.key=key;this.agent=agent==null?"":agent;}
-    public ArtistData artist(String id){var row=lookup("artist.php?i=",id,"artists","idArtist");return new ArtistData(id,MusicBrainzClient.required(row,"strArtist",200));}
+    public ArtistData artist(String id){var row=lookup("artist.php?i=",id,"artists","idArtist");return new ArtistData(id,MusicBrainzClient.required(row,"strArtist",200),row.path("strArtistThumb").asText());}
     public TrackData track(String id){var row=lookup("track.php?h=",id,"track","idTrack");return new TrackData(id,MusicBrainzClient.required(row,"strTrack",255),numeric(row.path("idAlbum").asText()),numeric(row.path("idArtist").asText()),row.path("strTrackThumb").asText());}
     private JsonNode lookup(String endpoint,String id,String array,String idField){
         if(!enabled)throw new ProviderHttp.Failure("THEAUDIODB_METADATA_DISABLED");
