@@ -69,7 +69,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   return (
     <SessionContext.Provider value={value}>
       {apiMode === "mock" && (
-        <div className="demo-banner" role="note">
+        <div className="demo-banner club-demo-note" role="note">
           <span className="figma-screen-reader">
           로컬 프론트 데모 · 계정과 취향은 이 브라우저에만 저장됩니다. 실제 서버
           인증·DB와 연결되지 않았습니다.

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api";
 import { useResource } from "../../hooks/useResource";
+import { ListeningOrbit } from "../../components/ListeningArt";
 import { Art, Icon, Tag } from "../../components/ui";
 import {
   Heading,
@@ -90,35 +91,43 @@ export function Discover() {
         ))}
       </div>
       <p className="result-count" role="status">공개 취향 {filtered.length}명 <span>· 프로필에서 공통곡 확인</span></p>
-      <div className="people-grid">
-        {filtered.map((m, i) => (
-          <Link
-            className="person-card"
-            key={m.user.id}
-            to={`/people/${m.user.id}`}
-          >
-            <div className="person-image">
-              <Art art={i % 2 ? "rose" : "ocean"} />
-              <span className="portrait-orbit" />
-              <span className="portrait-letter">
-                {m.user.nickname.slice(0, 1)}
-              </span>
-              <span className="match-chip">{m.score === null ? "취향 정보 부족" : `취향 유사도 ${m.score}%`}</span>
-            </div>
-            <div className="person-meta">
-              <div>
-                <h3>{m.user.nickname}</h3>
-                <p>{m.moods.slice(0, 2).join(" · ")}</p>
+      <div className="rd-people-layout">
+        <div className="people-grid rd-people-feature">
+          {filtered.map((m, i) => (
+            <Link
+              className="person-card"
+              key={m.user.id}
+              to={`/people/${m.user.id}`}
+            >
+              <div className="person-image">
+                <Art art={i % 2 ? "rose" : "ocean"} />
+                <span className="portrait-orbit" />
+                <span className="portrait-letter">
+                  {m.user.nickname.slice(0, 1)}
+                </span>
+                <span className="match-chip">{m.score === null ? "취향 정보 부족" : `취향 유사도 ${m.score}%`}</span>
               </div>
-              <div className="person-tags">
-                {m.genres.slice(0, 2).map((g) => (
-                  <Tag key={g}>{g}</Tag>
-                ))}
+              <div className="person-meta">
+                <div>
+                  <h3>{m.user.nickname}</h3>
+                  <p>{m.moods.slice(0, 2).join(" · ")}</p>
+                </div>
+                <div className="person-tags">
+                  {m.genres.slice(0, 2).map((g) => (
+                    <Tag key={g}>{g}</Tag>
+                  ))}
+                </div>
               </div>
-            </div>
-            <span className="person-card-action">취향 프로필 보기 <Icon name="arrow" size={18} /></span>
-          </Link>
-        ))}
+              <span className="person-card-action">취향 프로필 보기 <Icon name="arrow" size={18} /></span>
+            </Link>
+          ))}
+        </div>
+        <aside className="rd-people-note">
+          <p className="eyebrow">YOUR NEXT FAVORITE PERSON</p>
+          <p className="sample-note">비슷한 플레이리스트 너머,<br />서로 다른 이야기를 만나보세요.</p>
+          <div className="rd-people-orbit"><ListeningOrbit /></div>
+          <Link className="text-link" to="/invite">친구와 비교해 보기 <Icon name="arrow" size={17} /></Link>
+        </aside>
       </div>
       {!filtered.length && (
         <Empty title="검색한 취향이 아직 없어요.">

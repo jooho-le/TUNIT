@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { ApiError } from "../api";
 import { Icon } from "./ui";
+import { ListeningOrbit } from "./ListeningArt";
 import { ConnectionOrbit } from "./ConnectionOrbit";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
+const featureHeadings = new Set(["S15", "S16", "S19", "S20", "S17", "S18", "S21", "S22", "S23", "S25", "S26", "PRIVATE"]);
+
 export function Heading({
   id,
   label,
@@ -17,7 +20,7 @@ export function Heading({
   description?: string;
   children?: ReactNode;
 }) {
-  return (
+  const content = (
     <div className="page-greeting" data-screen={id}>
       <p className="eyebrow">{label}</p>
       <h1>{title}</h1>
@@ -25,6 +28,12 @@ export function Heading({
       {children}
     </div>
   );
+  return featureHeadings.has(id) ? (
+    <div className="rd-flow-feature">
+      {content}
+      <div className="rd-flow-art"><ListeningOrbit /></div>
+    </div>
+  ) : content;
 }
 export function Loading() {
   return (

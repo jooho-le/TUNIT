@@ -15,6 +15,7 @@ import LandingPage from "../features/landing/LandingPage";
 import IntroSequence from "../features/landing/IntroSequence";
 import EditorialHeader from "../components/shell/EditorialHeader";
 import EditorialReel from "../components/shell/EditorialReel";
+import WorkspaceRail from "../components/shell/WorkspaceRail";
 import Auth from "../features/auth/Auth";
 import Onboarding from "../features/taste/Onboarding";
 import Home from "../pages/Home";
@@ -102,13 +103,13 @@ function Layout() {
   }, [location.pathname]);
   if (splashActive) {
     return (
-      <div className="app freshman-shell" data-screen="S01">
+      <div className="app freshman-shell listening-club" data-screen="S01">
         <IntroSequence onComplete={finishSplash} />
       </div>
     );
   }
   return (
-    <div className={`app freshman-shell ${editorial ? "is-editorial" : ""} ${showNav ? "has-workspace-nav" : ""} ${location.pathname === "/onboarding/intro" ? "is-onboarding-intro" : ""}`}>
+    <div className={`app freshman-shell listening-club ${location.pathname === "/login" ? "is-auth" : ""} ${editorial ? "is-editorial" : ""} ${showNav ? "has-workspace-nav" : ""} ${location.pathname === "/onboarding/intro" ? "is-onboarding-intro" : ""}`}>
       <a
         className="skip-link"
         href="#main-content"
@@ -121,16 +122,18 @@ function Layout() {
       </a>
       <EditorialHeader
         landing={editorial}
+        workspace={showNav}
         open={menuOpen}
         onOpenChange={setMenuOpen}
       />
+      {showNav && <WorkspaceRail inert={menuOpen} />}
       <main
         id="main-content"
         ref={root}
         tabIndex={-1}
         inert={menuOpen || undefined}
         aria-hidden={menuOpen || undefined}
-        className={`content ${editorial ? "route-landing editorial-canvas" : "application-canvas"}`}
+        className={`content ${editorial ? "route-landing editorial-canvas" : "application-canvas rd-flow-canvas"} ${["/my", "/taste", "/solo"].includes(location.pathname) ? "rd-profile-canvas" : ""} ${/^\/(matches|friends)\//.test(location.pathname) ? "rd-comparison-canvas" : ""}`}
       >
         {!session.ready && !editorial ? <Loading /> : <Outlet />}
         <footer className="page-footer">
@@ -139,7 +142,7 @@ function Layout() {
           <span>[ GOOD MUSIC. BETTER PEOPLE. ]</span>
         </footer>
       </main>
-      <div inert={menuOpen || undefined} aria-hidden={menuOpen || undefined}>
+      <div className="club-reel-container" inert={menuOpen || undefined} aria-hidden={menuOpen || undefined}>
         <EditorialReel landing={editorial} authenticated={showNav} />
       </div>
     </div>

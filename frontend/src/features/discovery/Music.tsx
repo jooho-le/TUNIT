@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, apiMode } from "../../api";
 import { useResource } from "../../hooks/useResource";
+import { ListeningWave } from "../../components/ListeningArt";
 import { Art, Icon } from "../../components/ui";
 import {
   Heading,
@@ -50,29 +51,32 @@ export function Music() {
         </label>
         <span className="result-count" role="status">탐색할 곡 {items.length}개</span>
       </div>
-      {featured && (
-        <section className="music-feature">
-          <Art art={featured.art} artworkUrl={featured.artworkUrl} />
-          <div className="music-feature-copy">
-            <span className="pill">먼저 들어볼 한 곡</span>
-            <h2>{featured.title}</h2>
-            <p>{featured.artist}</p>
-            {musicUrl(featured) ? <a
-              className="button"
-              href={musicUrl(featured)!}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {musicLink(featured).label}
-              <Icon name="external" size={17} />
-            </a> : <p className="sample-note">등록된 외부 듣기 링크가 없습니다.</p>}
-          </div>
-        </section>
-      )}
-      <div className="music-list">
-        {items.map((t, i) => (
-          <SongRow key={t.id} track={t} index={i} />
-        ))}
+      <div className="rd-music-layout">
+        {featured && (
+          <section className="music-feature">
+            <Art art={featured.art} artworkUrl={featured.artworkUrl} />
+            <div className="music-feature-copy">
+              <span className="pill">먼저 들어볼 한 곡</span>
+              <h2>{featured.title}</h2>
+              <p>{featured.artist}</p>
+              {musicUrl(featured) ? <a
+                className="button"
+                href={musicUrl(featured)!}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {musicLink(featured).label}
+                <Icon name="external" size={17} />
+              </a> : <p className="sample-note">등록된 외부 듣기 링크가 없습니다.</p>}
+            </div>
+            <div className="rd-feature-meter"><ListeningWave /></div>
+          </section>
+        )}
+        <div className="music-list">
+          {items.map((t, i) => (
+            <SongRow key={t.id} track={t} index={i} />
+          ))}
+        </div>
       </div>
       {!items.length && (
         <Empty title={query.trim() ? "TUNIT에 아직 없는 곡이에요." : "아직 탐색할 곡이 없어요."}>
