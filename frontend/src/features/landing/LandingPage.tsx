@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import ChapterDeck from "./ChapterDeck";
 import HeroSection from "./HeroSection";
 import FeatureStory from "./FeatureStory";
 import FinalCTA from "./FinalCTA";
@@ -14,6 +15,7 @@ export default function LandingPage() {
     <div ref={root} className="landing-page" data-screen="S01">
       <div className="landing-story-content">
         <HeroSection startRef={startRef} />
+        <ChapterDeck />
         <FeatureStory />
         <FinalCTA />
       </div>

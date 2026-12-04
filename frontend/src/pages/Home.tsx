@@ -3,10 +3,12 @@ import { useSession } from "../app/Session";
 import { api } from "../api";
 import { useResource } from "../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../components/Feedback";
-import { Icon, Tag, Vinyl } from "../components/ui";
+import { ListeningOrbit } from "../components/ListeningArt";
+import { Art, Icon, Tag, Vinyl } from "../components/ui";
 
 export default function Home() {
   const { profile } = useSession();
+  const catalog = useResource(() => api.catalog(), "catalog");
   const data = useResource(
     () => Promise.all([api.matches(), api.interests("inbox"), api.connections()]),
     "home",
@@ -16,6 +18,10 @@ export default function Home() {
   const [matches, inbox, connections] = data.data!;
   const pending = inbox.filter((r) => r.status === "PENDING");
   const taste = profile!.taste;
+  const selectedTracks = taste.tracks.flatMap(id => {
+    const track = catalog.data?.tracks.find(track => track.id === id);
+    return track ? [track] : [];
+  }).slice(0, 3);
   const hasMatches = matches.length > 0;
   return (
     <div className="home-workspace">
@@ -45,6 +51,7 @@ export default function Home() {
           <Link className="button" to={hasMatches ? "/discover" : "/music"}>
             {hasMatches ? "취향이 맞는 사람 찾기" : "새로운 음악 둘러보기"}<Icon name="arrow" />
           </Link>
+          <div className="rd-spotlight-orbit"><ListeningOrbit /></div>
         </section>
         <section className="home-taste-summary" aria-labelledby="home-taste-title">
           <div className="home-taste-top"><span className="home-kicker">MY TASTE ID</span><span className="home-visibility">{taste.public ? "공개 중" : "비공개"}</span></div>
@@ -74,6 +81,17 @@ export default function Home() {
             <strong>내 취향 분석 보기 <Icon name="arrow" size={18} /></strong>
           </Link>
         </div>
+      </section>
+      <section className="rd-home-records" aria-labelledby="home-records-title">
+        <div className="home-section-heading"><div><p className="eyebrow">IN YOUR ROTATION</p><h2 id="home-records-title">지금, 당신의 플레이리스트.</h2></div><Link className="text-link" to="/music">음악 더 발견하기 <Icon name="arrow" size={17} /></Link></div>
+        {catalog.loading ? <p role="status" className="sample-note">저장한 음악을 불러오고 있어요.</p> : catalog.error ? <p className="sample-note">저장한 음악을 불러오지 못했어요. <button className="text-link" onClick={catalog.reload}>다시 불러오기</button></p> : selectedTracks.length ? (
+          <div className="rd-record-shelf">
+            {selectedTracks.map(track => <Link className="rd-record-card" key={track.id} to="/my">
+              <Art art={track.art} artworkUrl={track.artworkUrl} label={`${track.title} 앨범 표지`} />
+              <span className="track-info"><strong>{track.title}</strong><span>{track.artist}</span></span>
+            </Link>)}
+          </div>
+        ) : <p className="sample-note">저장한 곡이 없어요. <Link className="text-link" to="/my">내 취향 채우기 ↗</Link></p>}
       </section>
       <section className="home-activity" aria-labelledby="home-activity-title">
         <div className="home-section-heading"><h2 id="home-activity-title">이어지는 연결</h2><Link className="text-link" to="/connections">모두 보기 <Icon name="arrow" size={17} /></Link></div>

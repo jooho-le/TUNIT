@@ -10,6 +10,7 @@ import { useSession } from "../../app/Session";
 import { useResource } from "../../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../../components/Feedback";
 import { ActionButton, Art, Icon } from "../../components/ui";
+import { ListeningOrbit } from "../../components/ListeningArt";
 import { SongRow } from "../../components/SongRow";
 import { youtubeMusicSearch } from "../musicLinks";
 import { genres, moods } from "../../features/catalog";
@@ -116,6 +117,7 @@ export default function Onboarding() {
         <span className="micro muted">
           단계마다 저장되어 나중에 이어갈 수 있어요.
         </span>
+        <aside className="rd-intro-display"><ListeningOrbit /><div className="rd-auth-footer"><span className="tag">아티스트 5명</span><span className="tag">노래 10곡</span><span className="tag">나의 취향</span></div></aside>
       </section>
     );
   if (step === "analyzing")
@@ -204,261 +206,271 @@ export default function Onboarding() {
           <small>0{index + 1} / 03</small>
         </div>
       </div>
-      <Heading
-        id={`S0${index + 4}`}
-        label={
-          step === "artists"
-            ? "YOUR ARTISTS"
-            : step === "tracks"
-              ? "YOUR LIFE, ON REPEAT"
-              : "SET THE MOOD"
-        }
-        title={
-          step === "artists" ? (
-            <>
-              당신의 세계를 채우는
-              <br />
-              아티스트 <span className="yellow">다섯.</span>
-            </>
-          ) : step === "tracks" ? (
-            <>
-              몇 번을 들어도 좋은
-              <br />
-              노래 <span className="yellow">열 곡.</span>
-            </>
-          ) : (
-            <>
-              지금 당신의
-              <br />
-              <span className="yellow">주파수</span>는 어떤가요?
-            </>
-          )
-        }
-        description={step === "artists" ? "아래 카드를 눌러 5명을 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : step === "tracks" ? "좋아하는 곡 10개를 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : "장르와 분위기를 각각 1~3개 골라주세요. 공개 여부는 직접 선택할 수 있어요."}
-      />
-      {error && <ErrorNotice error={error} />}{" "}
-      {step !== "mood" && (
-        <label className="search-field">
-          <Icon name="search" />
-          <input
-            name="taste-search"
-            aria-label="음악·아티스트 검색"
-            placeholder="음악 또는 아티스트 찾기"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+      <div className="rd-picker-layout">
+        <aside className="rd-picker-brief">
+          <Heading
+            id={`S0${index + 4}`}
+            label={
+              step === "artists"
+                ? "YOUR ARTISTS"
+                : step === "tracks"
+                  ? "YOUR LIFE, ON REPEAT"
+                  : "SET THE MOOD"
+            }
+            title={
+              step === "artists" ? (
+                <>
+                  당신의 세계를 채우는
+                  <br />
+                  아티스트 <span className="yellow">다섯.</span>
+                </>
+              ) : step === "tracks" ? (
+                <>
+                  몇 번을 들어도 좋은
+                  <br />
+                  노래 <span className="yellow">열 곡.</span>
+                </>
+              ) : (
+                <>
+                  지금 당신의
+                  <br />
+                  <span className="yellow">주파수</span>는 어떤가요?
+                </>
+              )
+            }
+            description={step === "artists" ? "아래 카드를 눌러 5명을 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : step === "tracks" ? "좋아하는 곡 10개를 골라주세요. 다시 누르면 선택을 취소할 수 있어요." : "장르와 분위기를 각각 1~3개 골라주세요. 공개 여부는 직접 선택할 수 있어요."}
           />
-        </label>
-      )}
-      {step === "artists" && (
-        <div className="artist-grid">
-          {catalog.data.artists
-            .filter((a) => a.name.toLowerCase().includes(query.toLowerCase()))
-            .map((a) => (
-              <button
-                key={a.id}
-                className={`artist-card ${taste.artists.includes(a.id) ? "selected" : ""}`}
-                aria-pressed={taste.artists.includes(a.id)}
-                disabled={
-                  !taste.artists.includes(a.id) && taste.artists.length >= 5
-                }
-                onClick={() => toggle("artists", a.id, 5)}
-              >
-                <div className="artist-art">
-                  <Art art={a.art} artworkUrl={a.imageUrl} label={`${a.name} 아티스트 사진`} fallback={<span className="artist-monogram" aria-hidden="true">{a.name.slice(0, 1)}</span>} />
-                  <span className="selection-check">
-                    <Icon
-                      name={taste.artists.includes(a.id) ? "check" : "plus"}
-                      size={16}
-                    />
-                  </span>
-                </div>
-                <strong>{a.name}</strong>
-                <span>{a.genre}</span>
-              </button>
-            ))}
-        </div>
-      )}
-      {step === "tracks" && (
-        <div className="select-tracks">
-          {catalog.data.tracks
-            .filter((t) =>
-              `${t.title} ${t.artist}`
-                .toLowerCase()
-                .includes(query.toLowerCase()),
-            )
-            .map((track, i) => (
-              <SongRow
-                key={track.id}
-                track={track}
-                index={i}
-                selected={taste.tracks.includes(track.id)}
-                disabled={
-                  !taste.tracks.includes(track.id) && taste.tracks.length >= 10
-                }
-                onSelect={() => toggle("tracks", track.id, 10)}
-              />
-            ))}
-        </div>
-      )}
-      {step === "tracks" && query.trim() && !catalog.data.tracks.some(t => `${t.title} ${t.artist}`.toLowerCase().includes(query.toLowerCase())) && (
-        <div className="catalog-search-empty" role="status">
-          <p>TUNIT에 아직 없는 곡이에요.</p>
-          <a className="text-link" href={youtubeMusicSearch("", query)} target="_blank" rel="noopener noreferrer">YouTube Music에서 검색 <Icon name="external" size={17} /></a>
-          <p className="sample-note">검색 링크는 곡을 등록하거나 취향에 저장하지 않습니다.</p>
-        </div>
-      )}
-      {step !== "mood" && apiMode === "mock" && (
-        <details className="custom-entry">
-          <summary>찾는 음악이 없나요? 직접 추가하기</summary>
-          <form
-            className="inline-form"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              setError(null);
-              try {
-                if (step === "artists") await api.addArtist(customName);
-                else await api.addTrack(customName, customArtist);
-                setCustomName("");
-                setCustomArtist("");
-                catalog.reload();
-                setQuery("");
-              } catch (e) {
-                setError(e as Error);
+          <ol className="rd-picker-route" aria-label="취향 입력 단계">
+            {["아티스트", "노래", "무드"].map((label, i) => <li key={label} className="tag" aria-current={index === i ? "step" : undefined}>0{i + 1} {label}</li>)}
+          </ol>
+          <div className="rd-picker-decoration"><ListeningOrbit /></div>
+          <div className="selection-footer">
+            <div>
+              <strong>
+                {step === "artists"
+                  ? `${taste.artists.length} / 5`
+                  : step === "tracks"
+                    ? `${taste.tracks.length} / 10`
+                    : `${taste.genres.length + taste.moods.length}개 선택`}
+              </strong>
+              <span id="selection-guidance" aria-live="polite">
+                {canNext ? "준비됐어요. 다음 단계로 이동해요." : step === "artists" ? `${5 - taste.artists.length}명을 더 고르면 다음으로 갈 수 있어요` : step === "tracks" ? `${10 - taste.tracks.length}곡을 더 고르면 다음으로 갈 수 있어요` : "장르와 분위기를 각각 1개 이상 골라주세요"}
+              </span>
+            </div>
+            <button
+              className="button"
+              disabled={!canNext || busy}
+              aria-describedby="selection-guidance"
+              onClick={() =>
+                void save(
+                  step === "artists"
+                    ? "tracks"
+                    : step === "tracks"
+                      ? "mood"
+                      : "analyzing",
+                )
               }
-            }}
-          >
-            <label>
-              {step === "artists" ? "아티스트 이름" : "곡명"}
+            >
+              {busy
+                ? "저장 중…"
+                : step === "mood"
+                  ? "나의 취향 완성하기"
+                  : "다음으로"}
+              <Icon name="arrow" />
+            </button>
+          </div>
+        </aside>
+        <div className="rd-picker-choices">
+          {error && <ErrorNotice error={error} />}{" "}
+          {step !== "mood" && (
+            <label className="search-field">
+              <Icon name="search" />
               <input
-                name="custom-name"
-                value={customName}
-                onChange={(e) => setCustomName(e.target.value)}
-                required
-                maxLength={80}
+                name="taste-search"
+                aria-label="음악·아티스트 검색"
+                placeholder="음악 또는 아티스트 찾기"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
             </label>
-            {step === "tracks" && (
-              <label>
-                아티스트
+          )}
+          {step === "artists" && (
+            <div className="artist-grid">
+              {catalog.data.artists
+                .filter((a) => a.name.toLowerCase().includes(query.toLowerCase()))
+                .map((a) => (
+                  <button
+                    key={a.id}
+                    className={`artist-card ${taste.artists.includes(a.id) ? "selected" : ""}`}
+                    aria-pressed={taste.artists.includes(a.id)}
+                    disabled={
+                      !taste.artists.includes(a.id) && taste.artists.length >= 5
+                    }
+                    onClick={() => toggle("artists", a.id, 5)}
+                  >
+                    <div className="artist-art">
+                      <Art art={a.art} artworkUrl={a.imageUrl} label={`${a.name} 아티스트 사진`} fallback={<span className="artist-monogram" aria-hidden="true">{a.name.slice(0, 1)}</span>} />
+                      <span className="selection-check">
+                        <Icon
+                          name={taste.artists.includes(a.id) ? "check" : "plus"}
+                          size={16}
+                        />
+                      </span>
+                    </div>
+                    <strong>{a.name}</strong>
+                    <span>{a.genre}</span>
+                  </button>
+                ))}
+            </div>
+          )}
+          {step === "tracks" && (
+            <div className="select-tracks">
+              {catalog.data.tracks
+                .filter((t) =>
+                  `${t.title} ${t.artist}`
+                    .toLowerCase()
+                    .includes(query.toLowerCase()),
+                )
+                .map((track, i) => (
+                  <SongRow
+                    key={track.id}
+                    track={track}
+                    index={i}
+                    selected={taste.tracks.includes(track.id)}
+                    disabled={
+                      !taste.tracks.includes(track.id) && taste.tracks.length >= 10
+                    }
+                    onSelect={() => toggle("tracks", track.id, 10)}
+                  />
+                ))}
+            </div>
+          )}
+          {step === "tracks" && query.trim() && !catalog.data.tracks.some(t => `${t.title} ${t.artist}`.toLowerCase().includes(query.toLowerCase())) && (
+            <div className="catalog-search-empty" role="status">
+              <p>TUNIT에 아직 없는 곡이에요.</p>
+              <a className="text-link" href={youtubeMusicSearch("", query)} target="_blank" rel="noopener noreferrer">YouTube Music에서 검색 <Icon name="external" size={17} /></a>
+              <p className="sample-note">검색 링크는 곡을 등록하거나 취향에 저장하지 않습니다.</p>
+            </div>
+          )}
+          {step !== "mood" && apiMode === "mock" && (
+            <details className="custom-entry">
+              <summary>찾는 음악이 없나요? 직접 추가하기</summary>
+              <form
+                className="inline-form"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setError(null);
+                  try {
+                    if (step === "artists") await api.addArtist(customName);
+                    else await api.addTrack(customName, customArtist);
+                    setCustomName("");
+                    setCustomArtist("");
+                    catalog.reload();
+                    setQuery("");
+                  } catch (e) {
+                    setError(e as Error);
+                  }
+                }}
+              >
+                <label>
+                  {step === "artists" ? "아티스트 이름" : "곡명"}
+                  <input
+                    name="custom-name"
+                    value={customName}
+                    onChange={(e) => setCustomName(e.target.value)}
+                    required
+                    maxLength={80}
+                  />
+                </label>
+                {step === "tracks" && (
+                  <label>
+                    아티스트
+                    <input
+                      name="custom-artist"
+                      value={customArtist}
+                      onChange={(e) => setCustomArtist(e.target.value)}
+                      required
+                      maxLength={80}
+                    />
+                  </label>
+                )}
+                <button className="button" type="submit">
+                  추가
+                  <Icon name="plus" size={16} />
+                </button>
+              </form>
+            </details>
+          )}
+          {step === "mood" && (
+            <div className="mood-picker">
+              <section>
+                <div className="picker-label">
+                  <h2>자주 머무는 장르</h2>
+                  <span>1~3개</span>
+                </div>
+                <div className="choice-chips">
+                  {(catalog.data.genres ?? genres).map((g) => (
+                    <button
+                      key={g}
+                      className={taste.genres.includes(g) ? "selected" : ""}
+                      aria-pressed={taste.genres.includes(g)}
+                      disabled={
+                        !taste.genres.includes(g) && taste.genres.length >= 3
+                      }
+                      onClick={() => toggle("genres", g, 3)}
+                    >
+                      {g}
+                      <Icon
+                        name={taste.genres.includes(g) ? "check" : "plus"}
+                        size={16}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <section>
+                <div className="picker-label">
+                  <h2>마음이 가는 분위기</h2>
+                  <span>1~3개</span>
+                </div>
+                <div className="choice-chips mood-chips">
+                  {(catalog.data.moods ?? moods).map((m) => (
+                    <button
+                      key={m}
+                      className={taste.moods.includes(m) ? "selected" : ""}
+                      aria-pressed={taste.moods.includes(m)}
+                      disabled={!taste.moods.includes(m) && taste.moods.length >= 3}
+                      onClick={() => toggle("moods", m, 3)}
+                    >
+                      {m}
+                      <Icon
+                        name={taste.moods.includes(m) ? "check" : "plus"}
+                        size={16}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <label className="privacy-option">
+                <span>
+                  <strong>내 취향 프로필 공개</strong>
+                  <small>
+                    공개한 취향만 Music Twin·친구 궁합에 사용합니다. 혼자 탐색은
+                    비공개로도 이용할 수 있어요.
+                  </small>
+                </span>
                 <input
-                  name="custom-artist"
-                  value={customArtist}
-                  onChange={(e) => setCustomArtist(e.target.value)}
-                  required
-                  maxLength={80}
+                  role="switch"
+                  type="checkbox"
+                  checked={taste.public}
+                  onChange={(e) =>
+                    setTaste((p) => ({ ...p, public: e.target.checked }))
+                  }
                 />
               </label>
-            )}
-            <button className="button" type="submit">
-              추가
-              <Icon name="plus" size={16} />
-            </button>
-          </form>
-        </details>
-      )}
-      {step === "mood" && (
-        <div className="mood-picker">
-          <section>
-            <div className="picker-label">
-              <h2>자주 머무는 장르</h2>
-              <span>1~3개</span>
             </div>
-            <div className="choice-chips">
-              {(catalog.data.genres ?? genres).map((g) => (
-                <button
-                  key={g}
-                  className={taste.genres.includes(g) ? "selected" : ""}
-                  aria-pressed={taste.genres.includes(g)}
-                  disabled={
-                    !taste.genres.includes(g) && taste.genres.length >= 3
-                  }
-                  onClick={() => toggle("genres", g, 3)}
-                >
-                  {g}
-                  <Icon
-                    name={taste.genres.includes(g) ? "check" : "plus"}
-                    size={16}
-                  />
-                </button>
-              ))}
-            </div>
-          </section>
-          <section>
-            <div className="picker-label">
-              <h2>마음이 가는 분위기</h2>
-              <span>1~3개</span>
-            </div>
-            <div className="choice-chips mood-chips">
-              {(catalog.data.moods ?? moods).map((m) => (
-                <button
-                  key={m}
-                  className={taste.moods.includes(m) ? "selected" : ""}
-                  aria-pressed={taste.moods.includes(m)}
-                  disabled={!taste.moods.includes(m) && taste.moods.length >= 3}
-                  onClick={() => toggle("moods", m, 3)}
-                >
-                  {m}
-                  <Icon
-                    name={taste.moods.includes(m) ? "check" : "plus"}
-                    size={16}
-                  />
-                </button>
-              ))}
-            </div>
-          </section>
-          <label className="privacy-option">
-            <span>
-              <strong>내 취향 프로필 공개</strong>
-              <small>
-                공개한 취향만 Music Twin·친구 궁합에 사용합니다. 혼자 탐색은
-                비공개로도 이용할 수 있어요.
-              </small>
-            </span>
-            <input
-              role="switch"
-              type="checkbox"
-              checked={taste.public}
-              onChange={(e) =>
-                setTaste((p) => ({ ...p, public: e.target.checked }))
-              }
-            />
-          </label>
+          )}
         </div>
-      )}
-      <div className="selection-footer">
-        <div>
-          <strong>
-            {step === "artists"
-              ? `${taste.artists.length} / 5`
-              : step === "tracks"
-                ? `${taste.tracks.length} / 10`
-                : `${taste.genres.length + taste.moods.length}개 선택`}
-          </strong>
-          <span id="selection-guidance" aria-live="polite">
-            {canNext ? "준비됐어요. 다음 단계로 이동해요." : step === "artists" ? `${5 - taste.artists.length}명을 더 고르면 다음으로 갈 수 있어요` : step === "tracks" ? `${10 - taste.tracks.length}곡을 더 고르면 다음으로 갈 수 있어요` : "장르와 분위기를 각각 1개 이상 골라주세요"}
-          </span>
-        </div>
-        <button
-          className="button"
-          disabled={!canNext || busy}
-          aria-describedby="selection-guidance"
-          onClick={() =>
-            void save(
-              step === "artists"
-                ? "tracks"
-                : step === "tracks"
-                  ? "mood"
-                  : "analyzing",
-            )
-          }
-        >
-          {busy
-            ? "저장 중…"
-            : step === "mood"
-              ? "나의 취향 완성하기"
-              : "다음으로"}
-          <Icon name="arrow" />
-        </button>
       </div>
     </>
   );

@@ -181,7 +181,7 @@ function splitSelectors(selector: string) {
 }
 
 function exportCss() {
-  const css = ["global", "flows", "editorial", "landing", "readability", "tokens", "figma", "orbit"].map((name) =>
+  const css = ["global", "flows", "editorial", "landing", "readability", "tokens", "figma", "orbit", "listening-club"].map((name) =>
     readFileSync(`${dir}../src/styles/${name}.css`, "utf8")).join("\n");
   const tree = postcss.parse(css);
   tree.walkAtRules("import", (rule) => { rule.remove(); });
@@ -300,7 +300,8 @@ test("export actual frontend screens as one static, self-contained design atlas"
       else {
         clone.querySelector(".landing-intro")?.remove();
         const introduction = view.key === "S01-C1" ? clone.querySelector(".landing-story-introduction") : null;
-        clone.querySelector(".landing-story-content")!.replaceChildren(selected!);
+        const chapters = view.focus === ".landing-hero" ? clone.querySelector(".rd-chapter-deck") : null;
+        clone.querySelector(".landing-story-content")!.replaceChildren(selected!, ...(chapters ? [chapters] : []));
         if (introduction) selected!.prepend(introduction);
         clone.querySelector(".landing-page")!.setAttribute("data-export-focus", view.focus);
       }

@@ -67,6 +67,13 @@ describe("editorial navigation and keyboard access", () => {
     const reel = await screen.findByRole("navigation", {
       name: "하단 내비게이션",
     });
+    const primary = screen.getByRole("navigation", { name: "주요 메뉴" });
+    expect(primary.closest(".rd-rail")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: "메뉴 열기" }));
+    expect(primary.closest("aside")).toHaveAttribute("inert");
+    expect(primary.closest("aside")).toHaveAttribute("aria-hidden", "true");
+    await user.keyboard("{Escape}");
+    expect(primary.closest("aside")).not.toHaveAttribute("inert");
     expect(within(reel).getAllByRole("link")).toHaveLength(5);
     expect(within(reel).getByRole("link", { name: /HOME/ })).toHaveAttribute(
       "aria-current",

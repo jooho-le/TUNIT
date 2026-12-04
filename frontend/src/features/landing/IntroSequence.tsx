@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "../../components/ui";
 import { INTRO_DURATION, SPLASH_SHOTS, type SplashShot } from "./content";
 import SplashScenes from "./SplashScenes";
+import { ListeningOrbit, ListeningWave } from "../../components/ListeningArt";
 
 export default function IntroSequence({
   onComplete,
@@ -41,12 +42,13 @@ export default function IntroSequence({
     <section
       ref={root}
       tabIndex={-1}
-      className="landing-intro app-splash"
+      className="landing-intro app-splash rd-splash"
       data-screen="S01-A"
       data-phase={shot}
       aria-label="TUNIT 스플래시"
       style={{ "--intro-duration": `${INTRO_DURATION}ms` } as CSSProperties}
     >
+      <div className="rd-splash-orbit"><ListeningOrbit /></div>
       <div className="splash-topline">
         <span>TUNIT <small>MUSIC CONNECTS US.</small></span>
         <button className="splash-skip" aria-label="스플래시 건너뛰기" onClick={onComplete}>
@@ -61,6 +63,7 @@ export default function IntroSequence({
           내 취향 찾기 <Icon name="arrow" size={20} />
         </Link>
       </div>
+      <div className="rd-splash-caption"><p className="eyebrow">THE LISTENING CLUB</p><ListeningWave /></div>
       <div className="splash-track" aria-hidden="true"><span /></div>
     </section>
   );

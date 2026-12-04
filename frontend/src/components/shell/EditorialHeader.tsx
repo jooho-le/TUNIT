@@ -14,10 +14,12 @@ const entries = [
 ];
 export default function EditorialHeader({
   landing,
+  workspace = false,
   open,
   onOpenChange,
 }: {
   landing: boolean;
+  workspace?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -85,7 +87,7 @@ export default function EditorialHeader({
           같은 취향에서, 새로운 연결로.
         </span>
         <div className="editorial-header-actions">
-          {!landing && profile?.complete && (
+          {!workspace && !landing && profile?.complete && (
             <nav className="editorial-quick-nav" aria-label="주요 메뉴">
               {appNavigation.map((item) => (
                 <Link

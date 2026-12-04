@@ -84,4 +84,20 @@ describe("product navigation and next-action UX", () => {
     expect(await screen.findByRole("heading", { name: /나의 다음 곡으로/ })).toBeVisible();
     expect(window.location.hash).toBe("#/music");
   });
+
+  it("shows the current listener's saved tracks on the new record shelf", async () => {
+    await signIn(false);
+    const catalog = await api.catalog();
+    const selected = catalog.tracks.slice(-10).map(track => track.id).reverse();
+    await api.saveTaste({ ...validTaste(false), tracks: selected });
+    open("/home");
+    const shelf = await screen.findByRole("region", { name: "지금, 당신의 플레이리스트." });
+    await waitFor(() => expect(within(shelf).getAllByRole("link")).toHaveLength(4));
+    const cards = shelf.querySelectorAll(".rd-record-card");
+    expect([...cards].map(card => card.querySelector("strong")?.textContent)).toEqual(
+      selected.slice(0, 3).map(id => catalog.tracks.find(track => track.id === id)!.title),
+    );
+    expect(cards[0]).toHaveAttribute("href", "#/my");
+    expect((await api.profile()).taste.public).toBe(false);
+  });
 });

@@ -1,6 +1,7 @@
 import { type CSSProperties, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../components/ui";
+import { ListeningWave } from "../../components/ListeningArt";
 import PaintSplash from "../../components/PaintSplash";
 import { scrollToLandingSection } from "./content";
 
@@ -39,6 +40,7 @@ export default function HeroSection({
       data-loop-scene
       aria-labelledby="landing-title"
     >
+      <div className="rd-issue-line"><span className="eyebrow">THE TUNIT LISTENING CLUB</span><span className="sample-note">VOL. 01 / SAME TASTE, NEW CONNECTION</span></div>
       <div className="landing-wordmark-stage">
         <h1 id="landing-title" aria-label="TUNIT — 취향이 맞는 사람을 발견하다">
           <span>Tunit</span>
@@ -91,6 +93,7 @@ export default function HeroSection({
           아티스트 5명과 좋아하는 곡 10개로 시작해요.
         </span>
       </div>
+      <div className="rd-hero-ticker"><ListeningWave /><span className="sample-note">좋아하는 음악이, 우리의 시작.</span><Link className="landing-text-link" to="/start">나의 리스닝 룸 <span>↗</span></Link></div>
     </section>
   );
 }
