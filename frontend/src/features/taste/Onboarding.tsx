@@ -11,6 +11,9 @@ import { useResource } from "../../hooks/useResource";
 import { Heading, Loading, ErrorNotice } from "../../components/Feedback";
 import { ActionButton, Art, Icon } from "../../components/ui";
 import { ListeningOrbit } from "../../components/ListeningArt";
+import { useCatalogSearch } from "../../hooks/useCatalogSearch";
+import { CatalogSearchFeedback } from "../../components/CatalogSearchFeedback";
+import type { Artist, Track } from "../../types";
 import { SongRow } from "../../components/SongRow";
 import { youtubeMusicSearch } from "../musicLinks";
 import { genres, moods } from "../../features/catalog";
@@ -31,6 +34,8 @@ export default function Onboarding() {
     [error, setError] = useState<Error | null>(null),
     [customName, setCustomName] = useState(""),
     [customArtist, setCustomArtist] = useState("");
+  const kind = step === "tracks" ? "tracks" : "artists";
+  const search = useCatalogSearch(kind, query, catalog.data?.[kind]);
   const [analysis, setAnalysis] = useState<"loading" | "fallback">("loading");
   const next = safeReturn(params.get("next"));
   const go = (target: string) =>
@@ -291,13 +296,14 @@ export default function Onboarding() {
                 placeholder="음악 또는 아티스트 찾기"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void search.requestExternal(); } }}
               />
             </label>
           )}
+          {step !== "mood" && <CatalogSearchFeedback search={search} kind={kind} selected={taste[kind]} full={taste[kind].length >= (kind === "artists" ? 5 : 10)} onChoose={item => toggle(kind, item.id, kind === "artists" ? 5 : 10)} />}
           {step === "artists" && (
             <div className="artist-grid">
-              {catalog.data.artists
-                .filter((a) => a.name.toLowerCase().includes(query.toLowerCase()))
+              {(search.items as Artist[])
                 .map((a) => (
                   <button
                     key={a.id}
@@ -325,12 +331,7 @@ export default function Onboarding() {
           )}
           {step === "tracks" && (
             <div className="select-tracks">
-              {catalog.data.tracks
-                .filter((t) =>
-                  `${t.title} ${t.artist}`
-                    .toLowerCase()
-                    .includes(query.toLowerCase()),
-                )
+              {(search.items as Track[])
                 .map((track, i) => (
                   <SongRow
                     key={track.id}
@@ -345,7 +346,7 @@ export default function Onboarding() {
                 ))}
             </div>
           )}
-          {step === "tracks" && query.trim() && !catalog.data.tracks.some(t => `${t.title} ${t.artist}`.toLowerCase().includes(query.toLowerCase())) && (
+          {step === "tracks" && query.trim() && !search.loading && !search.items.length && !search.candidates.length && (
             <div className="catalog-search-empty" role="status">
               <p>TUNIT에 아직 없는 곡이에요.</p>
               <a className="text-link" href={youtubeMusicSearch("", query)} target="_blank" rel="noopener noreferrer">YouTube Music에서 검색 <Icon name="external" size={17} /></a>

@@ -1,0 +1,15 @@
+# Review-only optional dedicated retention job; not activated by repository scripts.
+[Unit]
+Description=Maintain only TUNIT dedicated log retention
+[Service]
+Type=oneshot
+User=tunit
+Group=tunit
+UMask=0027
+ExecStart=/usr/bin/python3 /srv/tunit/deploy/log_maintenance.py /var/log/tunit
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/tunit
+StandardOutput=null
+StandardError=null

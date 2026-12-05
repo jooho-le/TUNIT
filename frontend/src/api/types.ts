@@ -18,6 +18,7 @@ export class ApiError extends Error {
     public code = "REQUEST_FAILED",
     public fieldErrors: { field: string; message: string }[] = [],
     public requestId?: string,
+    public retryAfterSeconds?: number,
   ) {
     super(message);
     this.name = "ApiError";
@@ -38,6 +39,9 @@ export interface TunitApi {
   updateSettings(settings: { isPublic?: boolean; comparisonConsent?: boolean }): Promise<void>;
   updateNickname(nickname: string): Promise<User>;
   catalog(): Promise<Catalog>;
+  catalogPage?(kind: "artists" | "tracks", query: string, page: number, signal?: AbortSignal): Promise<CatalogPage>;
+  searchExternal?(kind: "artists" | "tracks", query: string, signal?: AbortSignal, artist?: string): Promise<import("./generated").UnifiedCatalogSearchResponse>;
+  resolveCatalog?(kind: "artists" | "tracks", candidateToken: string): Promise<Artist | Track>;
   addArtist(name: string): Promise<Artist>;
   addTrack(title: string, artist: string): Promise<Track>;
   matches(): Promise<Match[]>;
@@ -56,6 +60,7 @@ export interface TunitApi {
   connections(): Promise<Connection[]>;
   disconnect(connectionId: string): Promise<void>;
 }
+export interface CatalogPage { items: (Artist | Track)[]; page: number; size: number; totalElements: number; }
 export type {
   Artist,
   Catalog,

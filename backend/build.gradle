@@ -35,3 +35,11 @@ tasks.named('test') {
     useJUnitPlatform()
     testLogging { events 'passed', 'skipped', 'failed' }
 }
+
+// Opt-in local verification only. Test fixtures are never part of the production JAR.
+tasks.register('verificationClasspath') {
+    dependsOn testClasses
+    doLast {
+        layout.buildDirectory.file('verification-classpath.txt').get().asFile.text = sourceSets.test.runtimeClasspath.asPath
+    }
+}

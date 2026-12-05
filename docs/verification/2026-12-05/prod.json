@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "missing-env-safe-failure": "PASS",
+    "db-authentication-safe-failure": "PASS",
+    "secure-cookie-safe-request-id-private-rolling-log-mode": "PASS"
+  },
+  "blocked": [
+    "Actual JCloud/TLS/systemd installation and nginx runtime unavailable; not deployed."
+  ],
+  "success": true,
+  "testProcessesStopped": true
+}

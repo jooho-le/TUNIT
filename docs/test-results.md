@@ -1,5 +1,20 @@
 # 검증 기록
 
+## Codex 개발 7개 항목 — 2026-12-05
+
+| 실행 | 실제 결과 | 범위 |
+| --- | --- | --- |
+| PostgreSQL 전체 백엔드 회귀·bootJar | **191 PASS, FAIL0/ERROR0/SKIP0·빌드 PASS** | 운영 env/로그·슬라이딩 예산·resolve Retry-After 추가, 기존 UUID/선호/인증/관계 회귀 |
+| 프론트 회귀·production build | **115 PASS/15파일·빌드 PASS** | 서버 검색·명시적 외부 조회·Abort/늦은 응답·복구·형식 검사, 기존 CSS 동일 |
+| 실제 Spring↔PG↔Vite↔Chrome | **10그룹 PASS·17캡처·JS오류0** | 임시DB·1440/390px·검색/resolve/PUT/새로고침·응답 유실·실제401/CSRF/CORS. 공급자는 fixture |
+| prod JAR·private env/로그 검사 | **3그룹 PASS + Python5 PASS** | 안전 실패·Secure/HttpOnly/Lax 속성·0750/0640·회전/보관/비노출, 실제 TLS 검사는 아님 |
+| 실제 HTTP 1/5/10 VU 전후 성능 | **모든 일반 API 기준 PASS·오류0·정합성 위반0** | 단계별10초 워밍업+60초, 10VU 후 p95최대38.15ms. 별도 pool 측정 peak10/active3 |
+| live fixture cache miss/hit·제한·503 cache | **각100표본 PASS** | 실공급자 요청0, cache hit 중 공급자 호출0 |
+| 독립 timeout 통계 | **BLOCKED, 4표본** | 회로 차단·공유 제한을 보존, 통계 최소100개 부족을 PASS로 표시하지 않음 |
+| Nginx/JCloud/TLS/systemd 실제 적용 | **BLOCKED/미실행** | Nginx 바이너리·실제 인프라/secret 없음. 템플릿/정적 검사까지 완료 |
+
+7개 Notion 정본별 결과·초기 실패와 수정·전후 p50/p95/p99·실제와 fixture 구분은 [운영 검증 상세](operations-verification.md), 재현/종료/로그 조회는 [실행·배포 안내](../deploy/README.md)에 있다. 테스트 프로세스와 임시 DB는 모두 종료했다. 기존 지속 DB/계정/이미지/설정과 원격 Git·Notion은 보존했다. 과거 기록은 아래에 당시 결과로 유지한다.
+
 ## P0 곡 표지 실제 표시 검수 — 2026-12-01
 
 | 실행 | 결과 | 실제/fixture 구분 |

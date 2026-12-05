@@ -97,7 +97,7 @@ export default function Auth() {
               );
             } catch (e) {
               setError(e as Error);
-              if (mode === "login" && apiMode === "http") setPassword("");
+              if (apiMode === "http") setPassword("");
             } finally {
               setBusy(false);
             }

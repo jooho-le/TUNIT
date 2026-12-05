@@ -18,7 +18,11 @@ import tools.jackson.databind.json.JsonMapper;
 /** A short-lived, non-web process. It exposes no administrator HTTP endpoint. */
 public final class CatalogImportCli {
     private CatalogImportCli() {}
+    private static void audit(String runId,boolean apply,int inserts,int updates,int reviews) {
+        org.slf4j.LoggerFactory.getLogger(CatalogImportCli.class).info("catalogImport runId={} action={} inserts={} updates={} reviewCount={}",runId,apply?"APPLY":"DRY_RUN",inserts,updates,reviews);
+    }
     public static int run(String[] args, PrintStream out, PrintStream error) {
+        String runId=UUID.randomUUID().toString();
         var json=JsonMapper.builder().enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
         try {
             if(args.length==0 || Arrays.asList(args).contains("--help")) {
@@ -64,7 +68,7 @@ public final class CatalogImportCli {
                     // CLI args override application.yml: dry-run must not migrate a database on startup.
                     // Only this separate CLI suppresses framework exception payloads; summaries/codes remain visible.
                     try(var context=app.run("--spring.main.web-application-type=none","--spring.flyway.enabled="+apply,"--spring.jpa.hibernate.ddl-auto=validate","--spring.main.banner-mode=off","--logging.level.root=OFF")) {
-                        if(input instanceof ReviewedArtworkManifest artwork){out.println(json.writeValueAsString(context.getBean(ArtworkEnrichmentService.class).execute(artwork,apply)));return 0;}
+                        if(input instanceof ReviewedArtworkManifest artwork){var result=context.getBean(ArtworkEnrichmentService.class).execute(artwork,apply);audit(runId,apply,result.inserts(),result.updates(),result.reviewCount());out.println(json.writeValueAsString(result));return 0;}
                         boolean providerFailure;java.util.List<CatalogImportService.Review> reviews;CatalogImportService.Report report;
                         if(input instanceof ImportManifest original) {
                             var service=context.getBean(CatalogImportService.class);var plan=service.prepare(original);
@@ -75,7 +79,8 @@ public final class CatalogImportCli {
                             providerFailure=plan.providerFailure();reviews=plan.reviews();
                             report=apply && providerFailure?null:context.getBean(CatalogWriter.class).execute(plan,apply);
                         }
-                        if(report==null){out.println(json.writeValueAsString(new CatalogImportService.Report(false,0,0,0,0,reviews.size(),reviews)));error.println("IMPORT_PROVIDER_FAILURE_NO_WRITES");return 2;}
+                        if(report==null){audit(runId,apply,0,0,reviews.size());out.println(json.writeValueAsString(new CatalogImportService.Report(false,0,0,0,0,reviews.size(),reviews)));error.println("IMPORT_PROVIDER_FAILURE_NO_WRITES");return 2;}
+                        audit(runId,apply,report.inserts(),report.updates(),report.reviewCount());
                         out.println(json.writeValueAsString(report));
                         return providerFailure?2:0;
                     }

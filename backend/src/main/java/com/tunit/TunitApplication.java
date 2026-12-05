@@ -11,6 +11,10 @@ public class TunitApplication {
             if (status != 0) System.exit(status);
             return;
         }
-        SpringApplication.run(TunitApplication.class, args);
+        var application=new SpringApplication(TunitApplication.class);
+        application.addInitializers(context -> com.tunit.config.ProductionEnvironment.validate(context.getEnvironment()));
+        application.addListeners((org.springframework.context.ApplicationListener<org.springframework.boot.context.event.ApplicationFailedEvent>) event ->
+            org.slf4j.LoggerFactory.getLogger(com.tunit.common.logging.LifecycleLog.class).error("lifecycle state=FAILED exceptionType={}",event.getException().getClass().getSimpleName()));
+        application.run(args);
     }
 }

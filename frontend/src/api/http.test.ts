@@ -51,6 +51,12 @@ function server() {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Spring wire DTO to frontend view model contract", () => {
+  it("rejects malformed JSON objects before catalog DTOs reach React rendering", async () => {
+    for (const body of [null, { items: null }, { items: [null], page: 0, size: 20, totalElements: 1 }]) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json(body)));
+      await expect(createHttpApi().catalogPage!("artists", "", 0)).rejects.toMatchObject({ code: "INVALID_RESPONSE" });
+    }
+  });
   it("maps nullable artist photos in catalog and nested matching DTOs", async () => {
     server();const original=fetch;const photo="https://covers.example.test/artist.jpg";
     vi.stubGlobal("fetch",vi.fn(async(input:string,options?:RequestInit)=>{

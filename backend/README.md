@@ -55,7 +55,13 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 
 GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자는 MOOD를 거절하고 조회는 활성 GENRE만 사용하지만 SQL 직접 입력까지 차단하지 못한다. ACCEPTED와 connection의 쌍 일치는 서비스 트랜잭션에서 보장하며 임의 외부 SQL에는 강제하지 않는다. 기존 데이터에 중복 PENDING이 있으면 V2는 실패하고 자동 삭제하지 않는다.
 
-추천/발견은 현재 등록 데이터를 메모리에서 계산하는 MVP이며 대규모 데이터의 쿼리 최적화·부하 검사는 후속이다. 온라인 공급자 대량 적재·일반 사용자 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·JCloud/HTTPS/프록시 운영 로그 보관·CI 백엔드 실행은 미구현/미검증이다.
+추천/발견은 등록 데이터를 메모리에서 계산하는 MVP다. 2026-12-05 임시 데이터/실제 HTTP에서 1/5/10 동시 사용자 기준은 통과했으며 대규모 데이터/JCloud 부하는 별도다. 온라인 공급자 대량 적재·일반 사용자 임의 등록·회원탈퇴/보존·초대 철회(P1)·AI·실제 JCloud/HTTPS/Nginx 적용·CI 백엔드 실행은 미구현/미검증이다.
+
+## 운영 env·검색 복구·검증 (2026-12-05)
+
+최신 백엔드 전체 회귀는 **191 PASS·FAIL0/ERROR0/SKIP0, bootJar PASS**다. 슬라이딩 검색 예산의 Retry-After 계산, resolve503 헤더, 안전 metadata 로그/관리자 집계, prod 환경변수 검증과 14일/10MiB rolling을 보완했다. 기존34개 API·UUID·인증·관리자 수집·추천식을 유지한다. 아래의185/169개는 당시 실행 이력이다.
+
+[격리 HTTP/브라우저·성능·7개 Notion 대조](../docs/operations-verification.md), [prod private env/systemd/Nginx 템플릿·로그 조회/종료](../deploy/README.md)를 확인한다. 운영 JAR에는 검증 fixture 클래스가 들어가지 않는다. Nginx/JCloud/TLS와 독립 timeout 표본100개 기준은 아직 미완료다.
 
 ## 아티스트 사진 추가 — 2026-11-30
 

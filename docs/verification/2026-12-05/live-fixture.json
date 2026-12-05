@@ -1,0 +1,46 @@
+{
+  "fixtureOnly": true,
+  "measurements": [
+    {
+      "scenario": "normalCacheMiss",
+      "samples": 100,
+      "p95Ms": 29.59,
+      "result": "PASS"
+    },
+    {
+      "scenario": "positiveCacheHit",
+      "samples": 100,
+      "p95Ms": 10.92,
+      "result": "PASS"
+    },
+    {
+      "scenario": "rateLimitCacheHit",
+      "samples": 100,
+      "p95Ms": 2.36,
+      "result": "PASS",
+      "actualProviderCallsDuringHits": 0
+    },
+    {
+      "scenario": "uncachedTimeout",
+      "samples": 4,
+      "maxObservedMs": 3024.87,
+      "referenceP95Ms": 3024.87,
+      "result": "BLOCKED",
+      "reason": "Independent timeout samples below 100. Preserve real circuit breaker/quotas; no statistical p95 pass claimed."
+    },
+    {
+      "scenario": "unavailableNegativeCacheHit",
+      "samples": 100,
+      "coldResponseMs": 57.36,
+      "p95Ms": 3.84,
+      "result": "PASS",
+      "actualProviderCallsDuringHits": 0
+    }
+  ],
+  "transportCalls": {
+    "normal": 104,
+    "rateLimited": 1,
+    "timeout": 4,
+    "unavailable": 2
+  }
+}

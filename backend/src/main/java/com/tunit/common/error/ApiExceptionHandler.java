@@ -33,6 +33,10 @@ public class ApiExceptionHandler {
     ResponseEntity<ApiErrorResponse> media(Exception exception, HttpServletRequest request) { return reply(ErrorCode.UNSUPPORTED_MEDIA_TYPE, request); }
     @ExceptionHandler(BusinessException.class)
     ResponseEntity<ApiErrorResponse> business(BusinessException exception, HttpServletRequest request) {
+        if(exception.retryAfterSeconds()!=null) {
+            request.setAttribute(com.tunit.common.api.ApiRequestLogFilter.ERROR_CODE,exception.code().name());
+            return ResponseEntity.status(exception.code().status()).header("Retry-After",exception.retryAfterSeconds().toString()).body(ApiErrorResponse.of(exception.code(),request.getRequestURI()));
+        }
         return reply(exception.code(), request);
     }
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -82,7 +86,7 @@ public class ApiExceptionHandler {
         return reply(ErrorCode.INTERNAL_ERROR, request);
     }
     private void safeLog(Exception exception, HttpServletRequest request) {
-        log.error("API failure method={} path={} exceptionType={}", request.getMethod(), ApiErrorResponse.safePath(request.getRequestURI()), exception.getClass().getSimpleName());
+        log.error("API failure path={} exceptionType={}", ApiErrorResponse.logPath(request.getRequestURI()), exception.getClass().getSimpleName());
     }
     private ResponseEntity<ApiErrorResponse> reply(ErrorCode code, HttpServletRequest request) {
         request.setAttribute(com.tunit.common.api.ApiRequestLogFilter.ERROR_CODE,code.name());
