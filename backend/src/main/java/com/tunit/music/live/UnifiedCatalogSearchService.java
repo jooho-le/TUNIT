@@ -18,7 +18,10 @@ public class UnifiedCatalogSearchService {
         if(!config.isEnabled()||!providers.enabled(Provider.MUSICBRAINZ)&&!providers.enabled(Provider.THEAUDIODB))return new SearchResponse(q,kind,found.items(),SearchStatus.LOCAL_ONLY,ExternalStatus.DISABLED,found.hasMore(),List.of(),null);
         int remaining=limit-found.items().size();
         Set<UUID> localIds=new HashSet<>();found.items().forEach(i->localIds.add(i.catalogId()));
-        if(!providers.cached(kind,q,a,remaining,c->usable(c,localIds))&&!users.take(user))return new SearchResponse(q,kind,found.items(),SearchStatus.RATE_LIMITED,ExternalStatus.RATE_LIMITED,found.hasMore(),List.of(),10);
+        if(!providers.cached(kind,q,a,remaining,c->usable(c,localIds))){
+            var permit=users.acquire(user);
+            if(!permit.allowed())return new SearchResponse(q,kind,found.items(),SearchStatus.RATE_LIMITED,ExternalStatus.RATE_LIMITED,found.hasMore(),List.of(),permit.retryAfterSeconds());
+        }
         long deadline=System.nanoTime()+config.getRequestBudgetMs()*1_000_000L;List<ProviderResult> replies=new ArrayList<>();
         var mb=providers.search(Provider.MUSICBRAINZ,kind,q,a,remaining,deadline);replies.add(mb);
         if(mb.status()!=ProviderStatus.OK||mb.candidates().stream().filter(c->usable(c,localIds)).count()<remaining){

@@ -17,14 +17,16 @@
 | P2 채팅·공동 목록·피드 | 경로·연결 확인·준비 안내만 제공                                 |
 | Spring·PostgreSQL | 14개 테이블·V1/V2/V3·34개 API. 실제 개발 DB/HTTP에서 사진6명·검색·5/10 저장 확인 |
 | 외부 음악 | 실제 개발 DB7명/50곡·사진6명 표시. 승인 커버0/50·태그0으로 전체 E2E는 미완료 |
-| JCloud                 | 프록시 예시만 준비, 미배포                                      |
-| 최신 검증 | 12/1 백엔드185 PASS·실제 Chrome 기존 기능8검사 PASS, 표지0/50으로 실표시 미완료. 추천은 태그0으로409 |
+| 검색·오류 복구 | 400ms 서버 검색·명시적 live/resolve·응답 유실 GET 확인·실제 세션/CSRF/CORS 검증 |
+| JCloud | prod env/systemd/로그/Nginx 템플릿 준비, 실제 인프라/TLS 적용 미완료 |
+| 최신 검증 | 12/5 백엔드191·프론트115 PASS·실제 Chrome10그룹 PASS(임시DB/공급자fixture). Nginx/JCloud·독립timeout 통계는 BLOCKED |
 
 ## 개발과 명세
 
 | 문서                                | 확인할 내용                                  |
 | ----------------------------------- | -------------------------------------------- |
 | [개발 가이드](development.md)       | 설치·명령·로컬 테스트 계정·환경변수·API 전환 |
+| [운영 검증 상세](operations-verification.md) | Notion Codex 개발7개·실제 HTTP/브라우저·성능 실측·미완료 범위 |
 | [브랜치 운영](git-workflow.md)      | 작업 브랜치 → dev → main 흐름                |
 | [화면 지도](screens.md)             | S01~S27 경로, 보호 화면, 랜딩 실제 동작      |
 | [아키텍처](architecture.md)         | 폴더 책임·어댑터·저장소·유사도·백엔드 경계   |
@@ -38,7 +40,7 @@
 | [DB 설계 초안](erd.md)              | 관계·제약의 제안, 실제 스키마와의 차이       |
 | [요구사항 원문](requirements.md)    | 현재 필터 26문서·기존 출처와 범위 해석          |
 | [백엔드 안내](../backend/README.md) | Spring P0·검증 명령·남은 범위       |
-| [배포 안내](../deploy/README.md)    | JCloud 구성 예시와 미확정 환경               |
+| [실행·배포·로그 안내](../deploy/README.md) | 격리 검증·private env·systemd/Nginx·보관·조회와 실제 적용 전제 |
 
 현재 26개 문서별 구현/보류 근거는 [Notion 대조](notion-p0-implementation-review.md)에 있다.
 

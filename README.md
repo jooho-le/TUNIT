@@ -6,6 +6,8 @@
 
 개발 흐름은 **작업 브랜치 → dev → main**이다. 현재 코드는 `dev`에 통합하고, `main`은 개발 완료 후 반영한다. 자세한 기준은 [브랜치 운영](docs/git-workflow.md)에 있다.
 
+2026-12-05 Codex 개발7개 항목의 서버 검색·오류 복구·운영 로그/환경변수와 실제 HTTP·브라우저·성능 결과는 [운영 검증](docs/operations-verification.md)에 있다. 격리 DB/별도 proxy target 실행·종료와 prod private env/systemd/Nginx·로그 조회는 [실행·배포 안내](deploy/README.md)를 따른다. 실제 JCloud/TLS/Nginx 적용은 미완료다.
+
 ## 시작
 
 Node 20.19 이상과 npm workspaces를 사용한다. 저장소 루트에서 실행한다.
@@ -53,7 +55,7 @@ npm run dev
 frontend/    React 앱·테스트·정적 자산
 backend/     Spring Boot·14개 JPA/Repository·Flyway·세션 인증·통합 테스트
 contracts/   OpenAPI 정본·타입 생성기·초기 계약 보존본
-deploy/      JCloud 역방향 프록시 예시
+deploy/      JCloud env·systemd·Nginx·로그 보관 템플릿/검사기
 docs/        개발·명세·디자인 참고·검증·작업 기록
 ```
 

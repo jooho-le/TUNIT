@@ -25,12 +25,13 @@ public class ApiRequestLogFilter extends OncePerRequestFilter {
         try { chain.doFilter(request,response); }
         finally {
             Object matched=request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
-            String path=matched instanceof String pattern ? pattern : ApiErrorResponse.safePath(request.getRequestURI());
+            String path=ApiErrorResponse.logPath(matched instanceof String pattern ? pattern : request.getRequestURI());
             path=path.replaceAll("[\\r\\n\\t]","_");
             if (path.length()>240) path=path.substring(0,240);
             long duration=(System.nanoTime()-started)/1_000_000;
             var event=response.getStatus()>=500 ? log.atError() : response.getStatus()>=400 ? log.atWarn() : log.atInfo();
-            event.log("requestId={} method={} path={} status={} durationMs={} errorCode={}", requestId, request.getMethod(),path,response.getStatus(),duration,request.getAttribute(ERROR_CODE));
+            String method=java.util.Set.of("GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS").contains(request.getMethod())?request.getMethod():"OTHER";
+            event.log("requestId={} method={} path={} status={} durationMs={} errorCode={}", requestId, method,path,response.getStatus(),duration,request.getAttribute(ERROR_CODE));
             if (previous==null) MDC.remove("requestId"); else MDC.put("requestId",previous);
         }
     }

@@ -17,3 +17,6 @@ frontend/coverage/
 # Figma design reference
 /design/
 /frontend/design/Design_Figma/
+
+# Local Python verification bytecode
+__pycache__/

@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "migrations-pagination-unicode-save": "PASS",
+    "fixture-search-get-no-write-resolve-uuid-idempotence": "PASS",
+    "fixture-recording-resolve-preference-put": "PASS",
+    "test-secret-process-log-scan": "PASS",
+    "served-module-build-secret-scan": "PASS"
+  },
+  "success": true,
+  "integrity": {
+    "duplicateConnections": 0,
+    "partialComplete": 0
+  },
+  "testProcessesStopped": true
+}

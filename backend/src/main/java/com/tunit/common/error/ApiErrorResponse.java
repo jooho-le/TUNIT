@@ -13,4 +13,14 @@ public record ApiErrorResponse(String code, String message, List<FieldErrorDetai
         String withoutQuery = path.split("\\?", 2)[0];
         return withoutQuery.replaceAll("(/invitations/)[^/]+", "$1{token}");
     }
+    /** Logs only known route templates; arbitrary URI segments may contain personal data. */
+    public static String logPath(String path) {
+        String value=safePath(path);
+        if(value.matches("/api/v1/auth/(csrf|me|signup|login|logout)") || value.matches("/api/v1/catalog/(artists|tracks|tags|(?:search|resolve)/(?:artists|tracks))") || value.matches("/api/v1/me/(taste|profile|profile/settings)") || value.matches("/api/v1/(matches|interests|connections|discover/tracks|interests/inbox|interests/sent)")) return value;
+        if(value.matches("/api/v1/invitations/\\{token}(?:/(?:complete|compare))?")) return value;
+        if(value.equals("/api/v1/invitations")) return value;
+        if(value.matches("/api/v1/(matches|connections)/[^/]+")) return value.substring(0,value.lastIndexOf('/'))+"/{id}";
+        if(value.matches("/api/v1/interests/[^/]+/(accept|reject|cancel)")) return "/api/v1/interests/{id}/"+value.substring(value.lastIndexOf('/')+1);
+        return "/api/unmatched";
+    }
 }

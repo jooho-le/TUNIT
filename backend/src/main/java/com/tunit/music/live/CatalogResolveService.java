@@ -15,7 +15,7 @@ public class CatalogResolveService {
     public TrackSummary track(TunitPrincipal principal,String token){var c=tokens.require(local.authenticate(principal),Kind.TRACK,token);var old=local.track(c);if(old!=null)return old;return registration.track(verify(c));}
     private Candidate verify(Candidate c){
         var result=providers.lookup(c,System.nanoTime()+config.getRequestBudgetMs()*1_000_000L);
-        if(result.status()!=ProviderStatus.OK)throw new BusinessException(ErrorCode.EXTERNAL_PROVIDER_UNAVAILABLE);
+        if(result.status()!=ProviderStatus.OK)throw new BusinessException(ErrorCode.EXTERNAL_PROVIDER_UNAVAILABLE,result.retryAfterSeconds());
         if(result.candidates().size()!=1)throw new BusinessException(ErrorCode.IDENTITY_REVIEW_REQUIRED);
         var actual=result.candidates().getFirst();
         if(!actual.id().equals(c.id())||!Objects.equals(c.name(),actual.name())||!Objects.equals(c.title(),actual.title())||!Objects.equals(c.albumId(),actual.albumId())||!Objects.equals(c.version(),actual.version())||!c.credits().equals(actual.credits()))throw new BusinessException(ErrorCode.IDENTITY_REVIEW_REQUIRED);

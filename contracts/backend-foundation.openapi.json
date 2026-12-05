@@ -2928,6 +2928,15 @@
                   "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Optional provider-directed delay in seconds. Manual retry only; never automatically repeat this POST.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
             }
           },
           "200": {
@@ -3162,6 +3171,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Optional provider-directed delay in seconds. Manual retry only; never automatically repeat this POST.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
                 }
               }
             }

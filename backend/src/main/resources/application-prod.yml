@@ -6,3 +6,5 @@ server:
 spring:
   jpa:
     show-sql: false
+server.forward-headers-strategy: none
+app.logging.directory: ${TUNIT_LOG_DIRECTORY:/var/log/tunit}
