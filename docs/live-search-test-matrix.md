@@ -1,5 +1,7 @@
 # LIVE/FALL 백엔드 검증 매핑 — 2026-12-01
 
+**2026-12-05 후속:** 실제 MusicBrainz 직접 Recording 검색→정확 조회→resolve/PG 저장·UUID 재사용이 PASS했다. MB/AudioDB 아티스트도 PASS, 실제 공급자7요청 모두200이다. AudioDB 단독 곡 크레딧은 보류 유지. [새 실제 증거/미검증 범위](work-log/2026-12-05-real-provider-connection.md). 아래169개 회귀/503 결과는 12월1일 당시 이력이다.
+
 최신 임시 PostgreSQL의 JUnit 총 **169 PASS / FAIL0 / ERROR0 / SKIP0**. 최초159개에 Recording/fallback 회귀10개를 추가했다. 기존 LIVE-20과 FALL-17은 같은 실제 HTTP 세션 검사를 공유한다. 아래37개 명세 ID의 검사를 모두 유지했다.
 
 **주의:** LIVE-20의 PASS는 실제 loopback Spring HTTP·PostgreSQL·외부 transport fixture의 결과다. 최신 실제 인터넷 검사는 **곡 교차 검증/등록 PASS, MusicBrainz 직접 Recording 검색은503으로 미완료**이며 전체 판정은 PARTIAL이다. 프론트/브라우저는 이번 범위 밖이다.

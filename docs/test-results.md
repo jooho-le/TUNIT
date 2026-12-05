@@ -1,5 +1,11 @@
 # 검증 기록
 
+## 실제 외부 음악 API 연결 — 2026-12-05 후속
+
+기준 dev `a35c309`, 기존 코드 그대로 bootJar PASS. **실제 공급자 요청7회(MB4/AudioDB3) 모두200**, fixture0. MusicBrainz의 직접 Recording 검색→정확 조회→resolve→임시 PG 저장/참여자/재선택 UUID 검증 PASS, MB/AudioDB 아티스트 검색→원본 조회→저장도 PASS다. 검색 GET 쓰기0·선호 관계0·미검수 이미지 가져오기0, 자체 PG/Spring 종료를 확인했다.
+
+TheAudioDB 곡은 실제 검색200/후보1이지만 **전체 참여자 근거 부족으로 CREDITS_REVIEW_REQUIRED/선택 불가를 유지**한다. Nginx는 사용자 요청대로 나중에 검증한다. 이번에 브라우저/실제 외부5명10곡 저장/장애 fallback/timeout 통계·기존 회귀 전체를 재실행한 것은 아니다. [작업 기록](work-log/2026-12-05-real-provider-connection.md) · [실제 증거 JSON](verification/2026-12-05/live-providers-actual.json).
+
 ## Codex 개발 7개 항목 — 2026-12-05
 
 | 실행 | 실제 결과 | 범위 |

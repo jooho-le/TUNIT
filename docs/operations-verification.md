@@ -2,6 +2,10 @@
 
 작업 트래커 37개 전체 행에서 `작업 구분 = Codex 개발`인 7개를 확인했다. 상태는 모두 진행중이었다. 각 페이지 맨 위 **2026-12-05 재검수 반영**을 정본으로 사용했다. 시작 `backend` HEAD와 최신 GitHub `dev`는 `210e9aa`로 같았고 미커밋 변경은 없었다. Notion 상태/본문과 원격 Git은 수정하지 않았다.
 
+## 후속 실제 공급자 확인
+
+2026-12-05 dev `a35c309`에서 실제 MB4/AudioDB3요청 모두200을 확인했다. MusicBrainz 직접 Recording/아티스트와 AudioDB 아티스트 검색→정확 조회→resolve→임시 PostgreSQL 저장·UUID 재사용 PASS. AudioDB 곡은 실제 검색200이지만 전체 참여자 증거 부족으로 선택 보류를 유지한다. [실제 검증 기록](work-log/2026-12-05-real-provider-connection.md). 아래 fixture 성능/브라우저 기록은 당시 결과로 구분한다. 사용자 요청에 따라 Nginx는 실제 실행 시 검증하며 이번에는 추가하지 않았다.
+
 ## 문서별 결과
 
 | Notion 정본 | 구현/검증 결과 | 남은 의존성 |
