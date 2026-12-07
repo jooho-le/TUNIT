@@ -184,7 +184,7 @@ def main():
             client.call('/catalog/artists?q='+('a'*256),expected=400);client.call('/catalog/tracks?page=2147483647&size=50',expected=400)
             assert client.call('/catalog/tracks?q='+urllib.parse.quote('%_'))['totalElements']==0
             assert client.call('/me/taste')['tasteStatus']=='COMPLETE'
-            assert sql("SELECT string_agg(version,',' ORDER BY installed_rank) FROM flyway_schema_history WHERE success;").strip()=='1,2,3'
+            assert sql("SELECT string_agg(version,',' ORDER BY installed_rank) FROM flyway_schema_history WHERE success;").strip()=='1,2,3,4'
             report['checks']['migrations-pagination-unicode-save']='PASS'
             before=sql('SELECT count(*) FROM artists;')
             external=client.call('/catalog/search/artists?q=remote-verification');token=next(i['candidateToken'] for i in external['items'] if i['selectable'] and i['origin']=='EXTERNAL')

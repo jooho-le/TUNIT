@@ -1,0 +1,124 @@
+{
+  "private-api-result": {
+    "transport": "SSH tunnel + verified private TLS; Secure cookies preserved",
+    "publicHttpLogin": "blocked by user choice",
+    "checks": [
+      "PASS: actual 7 artists/50 tracks/8 GENRE/8 MOOD; signup/login; CSRF missing403; PUT5/10/2 -> COMPLETE -> GET persistence -> profile analysis",
+      "PASS: two real COMPLETE/public users -> Music Twin recommendation and similarity1.0",
+      "PASS: invitation creation -> recipient completion -> comparison over private verified HTTPS",
+      "PASS: real interest create/duplicate409/accept -> both connection lists -> DELETE204 -> both empty",
+      "PASS: dedicated test users returned to private/no-consent; logout204 and unauthorized401"
+    ],
+    "success": true,
+    "counts": {
+      "artists": 7,
+      "tracks": 50,
+      "genres": 8,
+      "moods": 8,
+      "verifiedUsers": 2
+    },
+    "testAccounts": "retained private; no real personal data"
+  },
+  "public-browser": {
+    "apiRequests": [],
+    "errors": [],
+    "screens": [
+      1440,
+      390
+    ],
+    "success": true,
+    "login": "blocked locally before any credential/API request"
+  },
+  "restart-result": {
+    "success": true,
+    "verifiedUsers": 2,
+    "scope": "existing test accounts only after systemd restart"
+  },
+  "backup-verification": {
+    "backupRestore": "PASS",
+    "tablesCompared": 15,
+    "allDataAndUuidFingerprintsMatch": true,
+    "backup": "/var/backups/tunit/verified-20261207T111840.dump",
+    "disposableRestoreDatabaseRemoved": true
+  },
+  "redeploy-verification": {
+    "redeploymentDataAndUuidPreserved": "PASS",
+    "comparedTables": 15,
+    "comparison": "pre-redeploy backup vs current production DB",
+    "disposableRestoreDatabaseRemoved": true,
+    "dbSecretInFrontendOrLogs": false
+  },
+  "final-security": {
+    "verifiedTls": true,
+    "secureCookie": true,
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "serverGeneratedRequestId": true
+  },
+  "final-state": {
+    "success": true,
+    "canaryLogFilesChecked": [
+      "/var/log/tunit/nginx-access.log",
+      "/var/log/tunit/application.log",
+      "/var/log/tunit/nginx-access.log-20261207201514",
+      "/var/log/nginx/access.log",
+      "/var/log/nginx/error.log"
+    ],
+    "canaryLeaks": 0,
+    "release": "20261207-365d756-v4-http-view-r2",
+    "previous": "/srv/tunit/releases/20261207-365d756-v4-http-view",
+    "migrations": "1,2,3,4",
+    "counts": {
+      "artists": 7,
+      "tracks": 50,
+      "taste_tags": 16,
+      "artist_genres": 0,
+      "track_genres": 0,
+      "user_artists": 10,
+      "user_tracks": 20
+    },
+    "mode": "public-http-view-only; private-https-api-over-ssh"
+  },
+  "dateKst": "2026-12-07",
+  "baseCommit": "365d756c0390adbc70ce60c55f3142e172e0c92d",
+  "sourceOverrides": [
+    "V4__approved_initial_taste_tags.sql",
+    "frontend/src/api/client.ts HTTP transport guard"
+  ],
+  "publicUrl": "http://s.jedutools.io:23107/",
+  "mode": "HTTP view-only; authenticated API through SSH + private verified TLS",
+  "databaseCounts": {
+    "artists": 7,
+    "tracks": 50,
+    "artistPhotos": 6,
+    "trackArtworks": 0,
+    "genreTags": 8,
+    "moodTags": 8,
+    "artistGenres": 0,
+    "trackGenres": 0,
+    "syntheticPrivateTestUsers": 2
+  },
+  "backendTests": {
+    "tests": 193,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTests": 116,
+  "builds": {
+    "frontendOnServer": "PASS",
+    "backendOnServer": "PASS",
+    "nginxTest": "PASS",
+    "systemdActiveEnabled": [
+      "tunit",
+      "nginx",
+      "postgresql"
+    ]
+  },
+  "unverified": [
+    "Public HTTPS and authenticated browser E2E unavailable: no DNS/certificate control; public HTTP API intentionally blocked",
+    "Cross-schema application rollback not exercised",
+    "New GitHub dev-clone redeploy wrapper awaits committing/integrating this working tree; underlying installer exercised twice",
+    "Automatic periodic DB backup not configured"
+  ]
+}

@@ -17,6 +17,12 @@ export function retrySeconds(value: string | null): number | undefined {
   const seconds = /^\d+$/.test(value) ? Number(value) : Math.ceil((Date.parse(value) - Date.now()) / 1000);
   return Number.isSafeInteger(seconds) && seconds >= 0 && seconds <= 2147483647 ? seconds : undefined;
 }
+/** Public HTTP is a view-only deployment; never send personal API data over it. */
+export function allowsApiTransport(origin: string): boolean {
+  const url = new URL(origin);
+  return url.protocol === "https:" || url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+}
+
 export function createHttpClient(base = import.meta.env.VITE_API_BASE_URL || "/api/v1") {
   if (!/^\/api(?:\/[a-zA-Z0-9_-]+)+$/.test(base))
     throw new Error("API 주소는 같은 출처의 /api/ 경로를 사용해야 합니다.");
@@ -34,6 +40,8 @@ export function createHttpClient(base = import.meta.env.VITE_API_BASE_URL || "/a
     csrf = data;
   };
   async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+    if (typeof window !== "undefined" && !allowsApiTransport(window.location.origin))
+      throw new ApiError(403, "공개 HTTP 화면에서는 개인 API를 전송하지 않습니다. 로그인은 HTTPS 연결에서 이용해 주세요.", "HTTPS_REQUIRED");
     const method = (options.method || "GET").toUpperCase();
     const headers = new Headers(options.headers);
     if (options.body) headers.set("Content-Type", "application/json");

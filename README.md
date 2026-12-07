@@ -6,7 +6,11 @@
 
 개발 흐름은 **작업 브랜치 → dev → main**이다. 현재 코드는 `dev`에 통합하고, `main`은 개발 완료 후 반영한다. 자세한 기준은 [브랜치 운영](docs/git-workflow.md)에 있다.
 
-2026-12-05 Codex 개발7개 항목의 서버 검색·오류 복구·운영 로그/환경변수와 실제 HTTP·브라우저·성능 결과는 [운영 검증](docs/operations-verification.md)에 있다. 격리 DB/별도 proxy target 실행·종료와 prod private env/systemd/Nginx·로그 조회는 [실행·배포 안내](deploy/README.md)를 따른다. 실제 JCloud/TLS/Nginx 적용은 미완료다.
+2026-12-05 Codex 개발7개 항목의 서버 검색·오류 복구·운영 로그/환경변수와 실제 HTTP·브라우저·성능 결과는 [운영 검증](docs/operations-verification.md)에 있다. 격리 DB/별도 proxy target 실행·종료와 prod private env/systemd/Nginx·로그 조회는 [실행·배포 안내](deploy/README.md)를 따른다. 당시 미완료였던 JCloud/Nginx는 2026-12-07 아래 구성으로 적용했다. 공개 HTTPS는 인증서 준비 후 별도 진행한다.
+
+## JCloud 접속
+
+2026-12-07 현재 [공개 화면](http://s.jedutools.io:23107/)은 HTTP 화면 전용이다. 공개 HTTP 로그인/API는 차단하며 Secure 쿠키·CSRF를 유지한다. 인증·취향·추천은 SSH 내부 HTTPS로 검증했다. [운영·재배포·HTTPS 전환 안내](deploy/jcloud/README.md)를 확인한다.
 
 ## 시작
 

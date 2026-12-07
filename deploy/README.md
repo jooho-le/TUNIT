@@ -2,7 +2,9 @@
 
 [문서 안내](../docs/README.md) · [실제 검증 결과](../docs/operations-verification.md) · [백엔드 안내](../backend/README.md)
 
-Notion의 2026-12-05 정본에 맞춘 JCloud Linux 단일 VM 준비 자료다. systemd·Nginx 설정은 **미설치 예시**이며 실제 JCloud 배포·TLS·외부 접속은 검증하지 않았다. 현재 로컬에는 Nginx 실행 파일이 없어 `nginx -t`도 BLOCKED다.
+2026-12-07 실제 JCloud 구성은 [JCloud 운영·재배포 안내](jcloud/README.md)를 따른다. **HTTP 화면 공개·SSH 내부 HTTPS API·systemd 실행은 완료**, 공개 HTTPS/로그인은 아직 미완료다. 아래 준비 예시는 작성 당시 범위를 보존한다.
+
+아래는 Notion의 2026-12-05 정본에 맞춰 작성한 Linux 단일 VM 준비 자료와 당시 검증 범위다. 실제 적용 구성·결과는 위 JCloud 안내가 기준이다. 예시 설정을 현재 운영 서버에 그대로 덮어쓰지 않는다.
 
 ## 로컬 실행과 격리 검증
 

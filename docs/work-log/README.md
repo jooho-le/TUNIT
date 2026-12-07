@@ -4,6 +4,8 @@
 
 | 날짜       | 작업                                                     | 기록                                             |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-07 | JCloud HTTP 화면 공개·SSH 내부 HTTPS API·운영V4/태그8+8·193/116 PASS·실제 재배포/백업·공개로그인 차단 | [JCloud 배포·검증](2026-12-07-jcloud-http-view-deployment.md) |
+| 2026-12-05 | Notion37행 대조·13페이지 요약/속성·TUNIT 홈·완료30/진행4/보류3·원본 이력 보존 | [Notion 작업 현황 정리](2026-12-05-notion-progress-cleanup.md) |
 | 2026-12-05 | 실제 MB Recording/아티스트·AudioDB 아티스트 저장/UUID PASS·외부7요청 모두200·곡 크레딧 보류 유지 | [실제 외부 API 연결 확인](2026-12-05-real-provider-connection.md) |
 | 2026-12-05 | Notion Codex 개발7개·서버 검색/오류 복구·private env/로그·191/115 PASS·실제 HTTP/브라우저/성능·운영 BLOCKED 분리 | [운영 기반·7개 항목 검증](2026-12-05-codex-seven-operations.md) |
 | 2026-11-10 | Notion 기반 프론트·애니메이션 랜딩 초기 구성 및 Git 정리 | [초기 작업 정리](2026-11-10-initial-frontend.md) |

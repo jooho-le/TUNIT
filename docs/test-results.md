@@ -1,5 +1,11 @@
 # 검증 기록
 
+## JCloud 실제 HTTP 화면 배포·SSH 내부 API — 2026-12-07
+
+공개 화면 http://s.jedutools.io:23107/ **200**, 공개 API403·Chrome 합성 로그인 API 전송0. 사용자 선택에 따라 HTTP 화면만 공개하고 prod Secure/CSRF/권한은 유지했다. 공개 HTTPS/로그인은 미완료다.
+
+백엔드 **193 PASS**, 프론트 **116 PASS**/빌드 PASS. 실제 서버 Java/Node 빌드·Nginx/systemd active/enable·V1~V4·7명/50곡·자체태그8+8, SSH+검증된 private TLS를 통한 실제 COMPLETE/분석/추천1.0/초대/관심/연결 해제 PASS. 실제 재배포2회와15테이블 백업/복원·데이터/UUID 보존, 권한0640/0750·로그canary0을 확인했다. [상세 작업 기록](work-log/2026-12-07-jcloud-http-view-deployment.md) · [검증 JSON](verification/2026-12-07/jcloud-deployment.json).
+
 ## 실제 외부 음악 API 연결 — 2026-12-05 후속
 
 기준 dev `a35c309`, 기존 코드 그대로 bootJar PASS. **실제 공급자 요청7회(MB4/AudioDB3) 모두200**, fixture0. MusicBrainz의 직접 Recording 검색→정확 조회→resolve→임시 PG 저장/참여자/재선택 UUID 검증 PASS, MB/AudioDB 아티스트 검색→원본 조회→저장도 PASS다. 검색 GET 쓰기0·선호 관계0·미검수 이미지 가져오기0, 자체 PG/Spring 종료를 확인했다.

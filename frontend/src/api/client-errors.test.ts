@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { createHttpClient } from "./client";
+import { allowsApiTransport, createHttpClient } from "./client";
 afterEach(()=>vi.unstubAllGlobals());
 it("preserves user aborts instead of converting them into network alerts",async()=>{
  const error=new DOMException("cancelled","AbortError");vi.stubGlobal("fetch",vi.fn().mockRejectedValue(error));
@@ -19,4 +19,9 @@ it("reads server Retry-After without retrying the request automatically",async()
 it("rejects same-origin-looking bases containing path escapes or query fragments",()=>{
  for(const base of ["/api/../private","/api/v1?secret=test","/api/v1#x","/api//other","//api/v1"])
   expect(()=>createHttpClient(base)).toThrow();
+});
+
+it("allows private loopback or HTTPS API transport and blocks public plaintext HTTP",()=>{
+ for(const origin of ["http://s.jedutools.io:23107","http://example.test"])expect(allowsApiTransport(origin)).toBe(false);
+ for(const origin of ["https://localhost:18443","https://example.test","http://localhost:5173","http://127.0.0.1:5173","http://[::1]:5173"])expect(allowsApiTransport(origin)).toBe(true);
 });

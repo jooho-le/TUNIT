@@ -1,0 +1,33 @@
+[Unit]
+Description=TUNIT Spring API (private loopback)
+After=network.target postgresql.service
+Wants=postgresql.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+[Service]
+Type=simple
+User=tunit
+Group=tunit
+WorkingDirectory=/srv/tunit/current/backend
+EnvironmentFile=/etc/tunit/tunit.env
+ExecStart=/usr/bin/java -Xms128m -Xmx768m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -jar /srv/tunit/current/backend/tunit.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=90
+TimeoutStopSec=30
+UMask=0027
+MemoryMax=1536M
+TasksMax=256
+LogsDirectory=tunit
+LogsDirectoryMode=0750
+StateDirectory=tunit
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/tunit /var/lib/tunit
+StandardOutput=null
+StandardError=null
+[Install]
+WantedBy=multi-user.target
