@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, apiMode } from "../../api";
+import { assessmentHttpEnabled } from "../../api/client";
 import { useSession } from "../../app/Session";
 import { Heading, ErrorNotice } from "../../components/Feedback";
 import { ListeningOrbit } from "../../components/ListeningArt";
@@ -126,7 +127,7 @@ export default function Auth() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder={assessmentHttpEnabled() ? "grader@example.test" : "you@example.com"}
             />
           </label>
           <label>
@@ -171,7 +172,9 @@ export default function Auth() {
         <details className="auth-notice">
           <summary>이용 안내</summary>
           <p>
-            {apiMode === "mock"
+            {assessmentHttpEnabled()
+              ? "과제 채점 전용 HTTP 환경입니다. @example.test 가상 이메일과 다른 곳에서 사용하지 않는 테스트 비밀번호만 입력해 주세요. 실제 개인정보는 입력하지 마세요."
+              : apiMode === "mock"
               ? "로컬 데모 계정은 이 기기에만 존재합니다. 비밀번호 원문은 저장하지 않으며 브라우저용 단방향 값으로 확인합니다. 실제 Spring Security·HttpOnly 세션 인증과는 별개입니다. 실제 서비스에서 사용하는 비밀번호는 입력하지 마세요."
               : "계정 정보는 같은 출처의 Spring API로 전송하며, HttpOnly 세션 쿠키와 CSRF 보호를 사용합니다. 서버에 설정된 공개 범위 안에서만 취향을 비교합니다."}
           </p>

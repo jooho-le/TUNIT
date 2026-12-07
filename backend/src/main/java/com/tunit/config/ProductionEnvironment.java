@@ -8,6 +8,7 @@ import org.springframework.core.env.Environment;
 public final class ProductionEnvironment {
     private ProductionEnvironment() {}
     public static void validate(Environment env) {
+        AssessmentHttpPolicy.validateConfiguration(env, java.time.Clock.systemUTC());
         if(!Arrays.asList(env.getActiveProfiles()).contains("prod")) return;
         var invalid=new ArrayList<String>();
         for(String key:List.of("DB_URL","DB_USERNAME","DB_PASSWORD")) if(env.getProperty(key,"").isBlank()) invalid.add(key);

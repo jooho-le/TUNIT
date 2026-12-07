@@ -1,5 +1,11 @@
 # 검증 기록
 
+## 과제 채점용 HTTP — 2026-12-07 후속
+
+**백엔드202 PASS·FAIL0/ERROR0/SKIP0, 프론트118 PASS/15파일·서버/로컬 빌드 PASS.** 실제 외부 Chrome PC1440/모바일390에서 가상 회원가입→로그인→5명/10곡/태그→COMPLETE/분석→추천→관심/수락/연결 해제→초대 비교→로그아웃과 새로고침/재배포 후 유지·401/403/409 보호를 확인했다.
+
+별도 assessment-http/DB/세션에서만 Secure=false·HttpOnly/Lax/BCrypt/CSRF 유지. 기존 prod의 DB15테이블 지문·설정·PID·릴리스·Secure=true 동일. 설치기 성공2회·재적용0·임시 DB 복원15테이블 동일. 채점 종료 **2026-12-21 23:59:59 KST**, HTTP/공유호스트 위험은 남는다. [상세 기록](work-log/2026-12-07-assessment-http-deployment.md) · [실제 검증 JSON](verification/2026-12-07/assessment-http.json) · [실행/재배포](../deploy/jcloud/assessment/README.md).
+
 ## JCloud 실제 HTTP 화면 배포·SSH 내부 API — 2026-12-07
 
 공개 화면 http://s.jedutools.io:23107/ **200**, 공개 API403·Chrome 합성 로그인 API 전송0. 사용자 선택에 따라 HTTP 화면만 공개하고 prod Secure/CSRF/권한은 유지했다. 공개 HTTPS/로그인은 미완료다.

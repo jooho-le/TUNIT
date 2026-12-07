@@ -24,14 +24,11 @@ public class InvitationService {
     private final Clock clock;
     private final String base;
     public InvitationService(CurrentUser current, UserPairLocks pairs, InvitationRepository invitations, InvitationTokens tokens,
-                             TasteFeatureLoader features, MatchingService matching, Clock clock, @Value("${app.public-url}") String base) {
+                             TasteFeatureLoader features, MatchingService matching, Clock clock, @Value("${app.public-url}") String base, com.tunit.config.AssessmentHttpPolicy policy) {
         this.current=current; this.pairs=pairs; this.invitations=invitations; this.tokens=tokens;
         this.features=features; this.matching=matching; this.clock=clock;
-        URI url=URI.create(base);
-        boolean local=url.getHost()!=null && java.util.Set.of("localhost","127.0.0.1","[::1]").contains(url.getHost());
-        if (url.getHost()==null || url.getUserInfo()!=null || url.getFragment()!=null || url.getQuery()!=null
-            || !("https".equalsIgnoreCase(url.getScheme()) || local && "http".equalsIgnoreCase(url.getScheme())))
-            throw new IllegalArgumentException("APP_PUBLIC_URL requires HTTPS (local HTTP allowed)");
+        if (!policy.allowsPublicUrl(base))
+            throw new IllegalArgumentException("APP_PUBLIC_URL requires HTTPS or an explicitly enabled assessment origin");
         this.base=base.replaceAll("/+$", "");
     }
     @Transactional(isolation=Isolation.READ_COMMITTED)

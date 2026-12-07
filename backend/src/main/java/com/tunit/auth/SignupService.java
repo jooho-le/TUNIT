@@ -17,12 +17,14 @@ public class SignupService {
     private final TunitUserRepository users;
     private final PasswordEncoder passwords;
     private final TransactionTemplate transactions;
+    private final com.tunit.config.AssessmentHttpPolicy assessment;
     private static final Set<String> EMAIL_CONSTRAINTS = Set.of("users_email_key", "uq_users_email_lower");
 
-    public SignupService(TunitUserRepository users, PasswordEncoder passwords, PlatformTransactionManager manager) {
-        this.users = users; this.passwords = passwords; this.transactions = new TransactionTemplate(manager);
+    public SignupService(TunitUserRepository users, PasswordEncoder passwords, PlatformTransactionManager manager, com.tunit.config.AssessmentHttpPolicy assessment) {
+        this.assessment = assessment; this.users = users; this.passwords = passwords; this.transactions = new TransactionTemplate(manager);
     }
     public SignupResponse signup(SignupRequest input) {
+        assessment.requireSyntheticEmail(input.email());
         if (users.existsByEmailIgnoreCase(input.email())) throw new BusinessException(ErrorCode.EMAIL_ALREADY_EXISTS);
         var hash = passwords.encode(input.password());
         try {

@@ -10,7 +10,7 @@
 
 ## JCloud 접속
 
-2026-12-07 현재 [공개 화면](http://s.jedutools.io:23107/)은 HTTP 화면 전용이다. 공개 HTTP 로그인/API는 차단하며 Secure 쿠키·CSRF를 유지한다. 인증·취향·추천은 SSH 내부 HTTPS로 검증했다. [운영·재배포·HTTPS 전환 안내](deploy/jcloud/README.md)를 확인한다.
+2026-12-07 후속 승인으로 [과제 채점 환경](http://s.jedutools.io:23107/)을 별도 `assessment-http` 프로필·DB로 공개했다. `@example.test` 가상 이메일로 가입·로그인하며 실제 개인정보/재사용 비밀번호는 입력하지 않는다. 채점 환경만 Secure=false이며 BCrypt·세션·권한·CSRF를 유지한다. 기존 prod/운영 DB/Secure=true는 보존했다. 종료 시각은 **2026-12-21 23:59:59 KST**다. [채점 계정·실행·재배포 안내](deploy/jcloud/assessment/README.md)를 따른다. [이전 운영·HTTPS 전환 기록](deploy/jcloud/README.md)도 보존한다.
 
 ## 시작
 

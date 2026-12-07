@@ -4,6 +4,8 @@
 
 | 날짜       | 작업                                                     | 기록                                             |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-07 | assessment-http/전용DB·가상가입/계정·202/118 PASS·실제 외부 전체 흐름/재배포/복원·prod 보존 | [채점 HTTP 배포·검증](2026-12-07-assessment-http-deployment.md) |
+| 2026-12-07 | DuckDNS 중단·HTTP 차단/Secure 확인·채점 전용 분리안/위험 검토·서버 무변경 | [채점용 HTTP 검토](2026-12-07-http-assessment-review.md) |
 | 2026-12-07 | JCloud HTTP 화면 공개·SSH 내부 HTTPS API·운영V4/태그8+8·193/116 PASS·실제 재배포/백업·공개로그인 차단 | [JCloud 배포·검증](2026-12-07-jcloud-http-view-deployment.md) |
 | 2026-12-05 | Notion37행 대조·13페이지 요약/속성·TUNIT 홈·완료30/진행4/보류3·원본 이력 보존 | [Notion 작업 현황 정리](2026-12-05-notion-progress-cleanup.md) |
 | 2026-12-05 | 실제 MB Recording/아티스트·AudioDB 아티스트 저장/UUID PASS·외부7요청 모두200·곡 크레딧 보류 유지 | [실제 외부 API 연결 확인](2026-12-05-real-provider-connection.md) |

@@ -35,10 +35,12 @@ public class SecurityConfig {
         return new CompositeSessionAuthenticationStrategy(List.of(new ChangeSessionIdAuthenticationStrategy(), new CsrfAuthenticationStrategy(csrf)));
     }
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contexts,
-                                                CsrfTokenRepository csrf, ApiErrorWriter errors) throws Exception {
+                                                CsrfTokenRepository csrf, ApiErrorWriter errors, AssessmentHttpPolicy assessment,
+                                                @org.springframework.beans.factory.annotation.Value("${server.servlet.session.cookie.name:JSESSIONID}") String cookieName) throws Exception {
         http.formLogin(AbstractHttpConfigurer::disable).httpBasic(AbstractHttpConfigurer::disable);
         // Keep framework defaults for CSRF masking and session-backed expected tokens.
         http.csrf(config -> config.csrfTokenRepository(csrf));
+        http.addFilterBefore(new AssessmentHttpFilter(assessment, errors), CsrfFilter.class);
         http.securityContext(config -> config.securityContextRepository(contexts));
         http.sessionManagement(config -> config.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED));
         http.authorizeHttpRequests(config -> config
@@ -51,7 +53,7 @@ public class SecurityConfig {
             .authenticationEntryPoint((req, res, ex) -> errors.write(req, res, ErrorCode.UNAUTHORIZED))
             .accessDeniedHandler((req, res, ex) -> errors.write(req, res, ex instanceof CsrfException ? ErrorCode.CSRF_INVALID : ErrorCode.ACCESS_DENIED)));
         http.logout(config -> config.logoutUrl("/api/v1/auth/logout")
-            .invalidateHttpSession(true).clearAuthentication(true).deleteCookies("JSESSIONID")
+            .invalidateHttpSession(true).clearAuthentication(true).deleteCookies(cookieName)
             .logoutSuccessHandler((req, res, authentication) -> {
                 if (authentication == null || authentication instanceof AnonymousAuthenticationToken) errors.write(req, res, ErrorCode.UNAUTHORIZED);
                 else res.setStatus(204);

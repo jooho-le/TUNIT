@@ -1,6 +1,6 @@
 <configuration>
   <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
-  <springProfile name="!prod">
+  <springProfile name="!prod &amp; !assessment-http">
     <appender name="SAFE_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
       <filter class="com.tunit.common.logging.OperationalLogFilter"/>
       <encoder><pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSS'Z',UTC} %-5level %msg%n%nopex</pattern></encoder>
@@ -10,7 +10,7 @@
     <logger name="com.tunit.common.logging.LifecycleLog" level="INFO"/>
     <root level="WARN"><appender-ref ref="SAFE_CONSOLE"/></root>
   </springProfile>
-  <springProfile name="prod">
+  <springProfile name="prod | assessment-http">
     <springProperty scope="context" name="LOG_DIRECTORY" source="app.logging.directory" defaultValue="/var/log/tunit"/>
     <appender name="SAFE_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
       <filter class="com.tunit.common.logging.OperationalLogFilter"/>

@@ -1,0 +1,115 @@
+{
+  "dateKst": "2026-12-07",
+  "baseCommit": "799f5c278287c136472099b07cd897f2cc43979b",
+  "source": "dev baseline plus uncommitted assessment implementation; no commit/push/merge",
+  "publicUrl": "http://s.jedutools.io:23107",
+  "assessmentExpiresAt": "2026-12-21T14:59:59Z",
+  "release": "20261207-assessment-799f5c2-r3",
+  "backendTests": {
+    "tests": 202,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTests": 118,
+  "serverBuilds": {
+    "frontend": "PASS",
+    "backend": "PASS",
+    "css": "index-BJzr1yFe.css"
+  },
+  "externalBrowser": {
+    "success": true,
+    "actualChrome": true,
+    "mockedRoutes": 0,
+    "coreChecks": [
+      "PASS: real external browser signup with synthetic @example.test account",
+      "PASS: artist/track search -> select5/10 -> genre/mood -> actual DB COMPLETE -> rendered analysis",
+      "PASS: real session and selected UUIDs persist after browser refresh",
+      "PASS: actual recommendation cards and public profile/comparison data rendered",
+      "PASS: UI interest send/recipient accept -> both connection screens; wrong actor403 and duplicate409",
+      "PASS: UI confirmed disconnect removes both active connections",
+      "PASS: UI invitation consent/create -> external HTTP link -> recipient consent -> comparison",
+      "PASS: missing CSRF403, wrong password401, anonymous401 over actual public endpoint",
+      "PASS: actual desktop1440/mobile390 browser rendering without horizontal overflow",
+      "PASS: UI logout clears the assessment cookie and session"
+    ],
+    "additionalChecks": [
+      "PASS: mobile home finished loading, actual taste summary rendered; login rotated the session ID",
+      "PASS: mobile recommendation cards rendered",
+      "PASS: cross-port Origin403, wrong Host421, non-synthetic signup400, invalid CSRF403",
+      "PASS: external mobile UI logout204 sends past-Expires deletion cookie, removes old authenticated ID, then protected GET401"
+    ],
+    "logout": {
+      "success": true,
+      "logoutStatus": 204,
+      "expiredDeletionCookie": true,
+      "oldAuthenticatedCookieRemoved": true,
+      "postLogoutAuthStatus": 401,
+      "newAnonymousSessionPresent": true
+    },
+    "screens": [
+      "landing-desktop",
+      "artists-five",
+      "tracks-ten",
+      "analysis-result",
+      "recommendations",
+      "interest-sent",
+      "connection-both-sides",
+      "friend-comparison",
+      "home-mobile",
+      "landing-mobile",
+      "recommendations-mobile"
+    ],
+    "javascriptErrors": 0
+  },
+  "productionPreservation": {
+    "productionEnvironmentUnchanged": true,
+    "productionServiceFileUnchanged": true,
+    "productionPidUnchanged": true,
+    "productionReleaseUnchanged": true,
+    "productionDatabaseTablesPreserved": 15,
+    "productionSecureCookie": true
+  },
+  "assessmentRuntime": {
+    "counts": {
+      "artists": 7,
+      "tracks": 50,
+      "taste_tags": 16,
+      "users": 3,
+      "user_artists": 15,
+      "user_tracks": 30,
+      "artist_genres": 0,
+      "track_genres": 0
+    },
+    "flywayVersions": "1,2,3,4",
+    "assessmentRoleCannotConnectToProduction": true,
+    "fileModes": {
+      "/etc/tunit/assessment.env": "0o600",
+      "/etc/tunit/assessment-accounts.json": "0o600",
+      "/var/log/tunit-assessment": "0o750",
+      "/var/log/tunit-assessment/application.log": "0o640",
+      "/var/log/tunit-assessment/nginx-access.log": "0o640"
+    }
+  },
+  "redeployAndBackup": {
+    "redeployPreservedDataAndUuids": true,
+    "backupRestoreDataMatches": true,
+    "tablesCompared": 15,
+    "temporaryRestoreDatabaseRemoved": true,
+    "allAssessmentPasswordsBCrypt": true,
+    "backup": "/var/backups/tunit-assessment/before-20261207-assessment-799f5c2-r3.dump",
+    "rootOnlyBackupPermissionsPreserved": true
+  },
+  "security": {
+    "canaryAndPasswordsAbsentFromLogsAndFrontend": true,
+    "filesChecked": 3,
+    "publicCssMatchesProduction": true
+  },
+  "limits": [
+    "HTTP transport is intentionally unencrypted for synthetic assessment data only",
+    "Shared hostname cookies are not isolated by port",
+    "Assessment expires 2026-12-21 23:59:59 KST unless explicitly redeployed with another approved window",
+    "Existing live provider/AI defaults remain OFF; album artworks0/50 unchanged",
+    "Fresh GitHub dev-clone redeploy wrapper requires committing/integrating these local changes; underlying installer exercised successfully twice"
+  ]
+}

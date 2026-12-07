@@ -2,7 +2,7 @@
 
 [문서 안내](../docs/README.md) · [실제 검증 결과](../docs/operations-verification.md) · [백엔드 안내](../backend/README.md)
 
-2026-12-07 실제 JCloud 구성은 [JCloud 운영·재배포 안내](jcloud/README.md)를 따른다. **HTTP 화면 공개·SSH 내부 HTTPS API·systemd 실행은 완료**, 공개 HTTPS/로그인은 아직 미완료다. 아래 준비 예시는 작성 당시 범위를 보존한다.
+2026-12-07 최신 공개 구성은 [과제 채점용 HTTP 실행·재배포](jcloud/assessment/README.md)를 따른다. 별도 assessment-http/채점 DB에서 가입·로그인·취향·추천을 공개하며 기존 prod는 보존한다. [최초 화면 전용 배포 기록](jcloud/README.md)과 아래 준비 예시는 작성 당시 범위를 보존한다.
 
 아래는 Notion의 2026-12-05 정본에 맞춰 작성한 Linux 단일 VM 준비 자료와 당시 검증 범위다. 실제 적용 구성·결과는 위 JCloud 안내가 기준이다. 예시 설정을 현재 운영 서버에 그대로 덮어쓰지 않는다.
 

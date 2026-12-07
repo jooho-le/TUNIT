@@ -17,10 +17,13 @@ export function retrySeconds(value: string | null): number | undefined {
   const seconds = /^\d+$/.test(value) ? Number(value) : Math.ceil((Date.parse(value) - Date.now()) / 1000);
   return Number.isSafeInteger(seconds) && seconds >= 0 && seconds <= 2147483647 ? seconds : undefined;
 }
-/** Public HTTP is a view-only deployment; never send personal API data over it. */
+/** Only a dedicated, expiring assessment build may use the approved public HTTP origin. */
+export function assessmentHttpEnabled(): boolean { return import.meta.env.VITE_ASSESSMENT_HTTP_ENABLED === "true"; }
 export function allowsApiTransport(origin: string): boolean {
   const url = new URL(origin);
-  return url.protocol === "https:" || url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (url.protocol === "https:" || url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return true;
+  const expires = Date.parse(import.meta.env.VITE_ASSESSMENT_HTTP_EXPIRES_AT || "");
+  return assessmentHttpEnabled() && origin === "http://s.jedutools.io:23107" && Number.isFinite(expires) && Date.now() < expires;
 }
 
 export function createHttpClient(base = import.meta.env.VITE_API_BASE_URL || "/api/v1") {
