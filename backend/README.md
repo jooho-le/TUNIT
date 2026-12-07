@@ -2,7 +2,7 @@
 
 Java21·Spring Boot4.1.2·Security 세션/CSRF·JPA·PostgreSQL·Flyway. 2026-12-08 코드 기준 V1~V5·22개 테이블·55개 HTTP 작업이다. V5는 팔로우/채팅/공동 목록/피드8개 테이블을 추가하고 기존 UUID·선호를 유지한다. 최신 실행/검증은 [프로젝트 README](../README.md), [검증 관리](../docs/report-verification.md), [API 계약](../contracts/backend-foundation.openapi.json)을 따른다.
 
-공개 JCloud는 기존 핵심 버전이다. 이번 확장 개발은 별도 배포 승인 전까지 로컬 코드/격리 환경 검증이다. 아래 날짜가 있는 수치는 당시 기록이며 최신 통과 수가 아니다.
+공개 JCloud는06ce60d·V5/55개 API로 재배포했고 실제 외부 Chrome13그룹을 검증했다. 기존 채점/운영 데이터와 보안 경계를 보존했다. 아래 날짜가 있는 수치는 당시 기록이며 최신 통과 수가 아니다.
 
 ## 주요 구현
 
@@ -20,7 +20,7 @@ Java21·Spring Boot4.1.2·Security 세션/CSRF·JPA·PostgreSQL·Flyway. 2026-12
 
 기존 HttpOnly·SameSite=Lax·기본 Secure=true·cookie-only 세션을 유지한다. local과 별도 승인된 assessment-http 프로필만 HTTP의 Secure=false를 사용한다. prod는 HTTPS/Secure를 강제한다. 로그인 시 세션 ID·CSRF 교체, 로그아웃은 CSRF 확인 후 세션 무효화/204다. 카탈로그는 로그인 필수이며 CORS 와일드카드를 추가하지 않았다. 프록시와 같은 출처 `/api`를 사용한다.
 
-[.env.example](.env.example)은 이름 예시이며 Spring이 자동 로드하지 않는다. DB_URL/DB_USERNAME/DB_PASSWORD는 프로세스 환경에 주입한다. APP_PUBLIC_URL은 HTTPS(로컬만 HTTP)를 요구한다. CATALOG_EXTERNAL_HOSTS/CATALOG_ARTWORK_HOSTS는 권한을 검토한 HTTPS 정확한 호스트만 쉼표로 설정한다. 기본 빈 목록에서는 URL을 null로 반환하며 원격 파일을 수집하지 않는다. 실제 비밀값을 소스/채팅에 넣지 않는다.
+[.env.example](.env.example)은 이름 예시이며 Spring이 자동 로드하지 않는다. DB_URL/DB_USERNAME/DB_PASSWORD는 프로세스 환경에 주입한다. APP_PUBLIC_URL은 기본 HTTPS를 요구한다. local과 별도 승인된 assessment-http만 정해진 HTTP 주소를 허용한다. CATALOG_EXTERNAL_HOSTS/CATALOG_ARTWORK_HOSTS는 권한을 검토한 HTTPS 정확한 호스트만 쉼표로 설정한다. 기본 빈 목록에서는 URL을 null로 반환하며 원격 파일을 수집하지 않는다. 실제 비밀값을 소스/채팅에 넣지 않는다.
 
 ## 검증
 
@@ -38,7 +38,7 @@ backend/scripts/test-postgres.sh
 
 ## 관리자 외부 음악 수집
 
-최신 추가 사항은 [장애 진단·수동/TheAudioDB metadata 경로](catalog/resilience.md)를 따른다. 공통 writer·승인된 기존 UUID 재사용을 제공하고, 수동 경로는 외부 API 없이 동작한다. 생성물 번호 사본을 제외하도록 검사/적재 스크립트는 clean 후 빌드한다. **최신 임시 PostgreSQL123 PASS**와 실제50곡 시드/부족 수량은 [검증 기록](../docs/test-results.md)에 있다. 아래100개 결과는 최초 구현 당시 기록이다.
+최신 추가 사항은 [장애 진단·수동/TheAudioDB metadata 경로](catalog/resilience.md)를 따른다. 공통 writer·승인된 기존 UUID 재사용을 제공하고, 수동 경로는 외부 API 없이 동작한다. 생성물 번호 사본을 제외하도록 검사/적재 스크립트는 clean 후 빌드한다. **2026-11-30 당시 임시 PostgreSQL123 PASS**와 실제50곡 시드/부족 수량은 [검증 기록](../docs/test-results.md)에 있다. 아래100개 결과는 최초 구현 당시 기록이다.
 
 [카탈로그 안내](catalog/README.md)의 CLI를 사용한다. 기본 dry-run은 Flyway/DB 쓰기를 하지 않으며 `--apply`만 저장한다. MusicBrainz 정확한 MBID로 내부 UUID·선호 FK를 재사용하고, 기존 V1 UNIQUE와 트랜잭션 잠금을 이용한다. 공급자는 기본 OFF이며 표지/GENRE는 별도 검수 근거·기존 태그·호스트 허용을 요구한다. 웹 관리 API·스케줄러·일반 사용자 등록은 추가하지 않았다.
 
@@ -46,7 +46,7 @@ backend/scripts/test-postgres.sh
 
 ## 수동 실행과 남은 범위
 
-이번 작업에서는 상시 서버를 시작하지 않았다. 별도 개발 DB·검토한 음악/태그 데이터와 환경변수를 준비한 사용자가 직접 실행한다.
+로컬 실행은 별도 개발 DB·검토한 음악/태그 데이터와 환경변수를 준비한 사용자가 직접 진행한다. JCloud 채점 서비스는 배포를 완료했고 systemd로 실행 중이다.
 
 ```sh
 cd backend
@@ -55,13 +55,13 @@ SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
 
 GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자는 MOOD를 거절하고 조회는 활성 GENRE만 사용하지만 SQL 직접 입력까지 차단하지 못한다. ACCEPTED와 connection의 쌍 일치는 서비스 트랜잭션에서 보장하며 임의 외부 SQL에는 강제하지 않는다. 기존 데이터에 중복 PENDING이 있으면 V2는 실패하고 자동 삭제하지 않는다.
 
-추천/발견은 등록 데이터를 메모리에서 계산하는 MVP다. 2026-12-05 임시 데이터/실제 HTTP에서 1/5/10 동시 사용자 기준은 통과했으며 대규모 데이터/JCloud 부하는 별도다. 온라인 공급자 대량 적재·일반 사용자 임의 등록·회원탈퇴/보존·초대 철회(P1)·AI·실제 JCloud/HTTPS/Nginx 적용·CI 백엔드 실행은 미구현/미검증이다.
+추천/발견은 등록 데이터를 메모리에서 계산하는 MVP다. 2026-12-05 임시 데이터/실제 HTTP에서 1/5/10 동시 사용자 기준은 통과했으며 대규모 데이터/JCloud 부하는 별도다. 온라인 공급자 대량 적재·검증 없는 사용자 임의 음악 등록·회원탈퇴/보존·초대 철회(P1)·AI·공개 HTTPS·CI 백엔드 실행은 미구현/미검증이다. JCloud/Nginx 배포와 외부 핵심·확장 기능은 [최종 증거](../docs/verification/2026-12-08/jcloud-final-submission.json)로 확인했다.
 
 ## 운영 env·검색 복구·검증 (2026-12-05)
 
-최신 백엔드 전체 회귀는 **191 PASS·FAIL0/ERROR0/SKIP0, bootJar PASS**다. 슬라이딩 검색 예산의 Retry-After 계산, resolve503 헤더, 안전 metadata 로그/관리자 집계, prod 환경변수 검증과 14일/10MiB rolling을 보완했다. 기존34개 API·UUID·인증·관리자 수집·추천식을 유지한다. 아래의185/169개는 당시 실행 이력이다.
+2026-12-05 당시 백엔드 전체 회귀는 **191 PASS·FAIL0/ERROR0/SKIP0, bootJar PASS**였다. 현재 재검증은 **218 PASS·FAIL0/ERROR0/SKIP0, bootJar PASS**다. 슬라이딩 검색 예산의 Retry-After 계산, resolve503 헤더, 안전 metadata 로그/관리자 집계, prod 환경변수 검증과 14일/10MiB rolling을 보완했다. 기존34개 API·UUID·인증·관리자 수집·추천식을 유지한다. 아래의185/169개는 당시 실행 이력이다.
 
-[격리 HTTP/브라우저·성능·7개 Notion 대조](../docs/operations-verification.md), [prod private env/systemd/Nginx 템플릿·로그 조회/종료](../deploy/README.md)를 확인한다. 운영 JAR에는 검증 fixture 클래스가 들어가지 않는다. Nginx/JCloud/TLS와 독립 timeout 표본100개 기준은 아직 미완료다.
+[격리 HTTP/브라우저·성능·7개 Notion 대조](../docs/operations-verification.md), [prod private env/systemd/Nginx 템플릿·로그 조회/종료](../deploy/README.md)를 확인한다. 운영 JAR에는 검증 fixture 클래스가 들어가지 않는다. 당시 미완료였던 Nginx/JCloud는 현재 배포·검증을 완료했다. 공개 TLS와 독립 timeout 표본100개 기준은 미완료다.
 
 ## 아티스트 사진 추가 — 2026-11-30
 
@@ -75,8 +75,8 @@ GENRE 복합 FK/DB 직접 쓰기 강화는 별도 설계 결정이다. 생성자
 
 웹은 짧은 timeout·무재시도, 캐시·후보 토큰·single-flight·호출 제한·회로 차단을 사용한다. 기존 CLI도 동일 호스트의 budget과 Retry-After를 공유한다. 기존 catalog GET과 개인 취향 규칙은 유지한다. 선택 가능한 후보가 부족할 때도 대체 검색한다. TheAudioDB 곡 자체는 보류하며, 명시된 MBID3종을 정확 Recording/전체 artist-credit/발매 그룹으로 교차 확인한 경우에만 별도 MusicBrainz 후보를 제공한다.
 
-Recording 후속 검토 당시 백엔드 회귀 **169 PASS**, 실제 대체 경로의 곡 resolve/DB 저장·재선택 UUID 유지 **PASS**. MusicBrainz 직접 Recording 검색은 실제503이어서 **미완료**다. 정상 응답을 fixture로 위장하지 않았다. [LIVE/FALL 및 실측](../docs/live-search-test-matrix.md), [opt-in 실공급자 검증 실행](catalog/live-search.md#실제-recording-검증-실행)을 확인한다.
+Recording 후속 검토 당시 백엔드 회귀 **169 PASS**, 실제 대체 경로의 곡 resolve/DB 저장·재선택 UUID 유지 **PASS**. 당시 MusicBrainz 직접 Recording 검색은 실제503이어서 **미완료**였다. 이후12/5 실제 공급자7요청200과 Recording 전체 흐름을 확인했다. 이번 재배포에서는 공급자를 재호출하지 않았다. 정상 응답을 fixture로 위장하지 않았다. [LIVE/FALL 및 실측](../docs/live-search-test-matrix.md), [opt-in 실공급자 검증 실행](catalog/live-search.md#실제-recording-검증-실행)을 확인한다.
 
 ## P0 곡 앨범 표지 검수 (2026-12-01)
 
-기존 행의 artwork_url만 갱신하는 별도 관리자 manifest/CLI와 검수 파일을 공유하는 검색·resolve 경로를 추가했다. 최신 백엔드 회귀는 **185 PASS**다. 실제 공급자 후보는6그룹/7개 URL이지만 개별 표시권 승인0/7·곡0/50으로, **실제 표지 표시는 미완료**다. 실제 개발 DB dry-run 업데이트0·데이터 지문 동일, 실제 Chrome1440/390px에서도 표지0을 확인했다. [검수·ART/FALL 판정](../docs/artwork-source-review.md), [안전한 실행 절차](catalog/README.md#곡-표지-전용-안전-백필)를 따른다.
+기존 행의 artwork_url만 갱신하는 별도 관리자 manifest/CLI와 검수 파일을 공유하는 검색·resolve 경로를 추가했다. 당시 백엔드 회귀는 **185 PASS**였다. 실제 공급자 후보는6그룹/7개 URL이지만 개별 표시권 승인0/7·곡0/50으로, **실제 표지 표시는 미완료**다. 실제 개발 DB dry-run 업데이트0·데이터 지문 동일, 실제 Chrome1440/390px에서도 표지0을 확인했다. [검수·ART/FALL 판정](../docs/artwork-source-review.md), [안전한 실행 절차](catalog/README.md#곡-표지-전용-안전-백필)를 따른다.

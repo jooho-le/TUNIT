@@ -31,7 +31,7 @@
   <a href="http://s.jedutools.io:23107/"><strong>채점용 서비스 ↗</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="docs/report.pdf">최종 보고서 PDF ↗</a>
-  <br /><sub>공개 주소는 기존 핵심 기능 버전입니다. 가상 계정만 사용하는 과제용 HTTP 환경입니다.</sub>
+  <br /><sub>최신 핵심·확장 기능이 배포된 과제용 HTTP 환경입니다. 가상 계정만 사용합니다.</sub>
 </p>
 
 ---
@@ -59,20 +59,20 @@
 
 ## 화면 미리보기
 
-<strong>현재 서비스의 실제 화면입니다.</strong> 첫 화면은 기존 공개 채점 환경, 나머지는 최신 코드의 실제 Spring·PostgreSQL·Chrome 검증 화면입니다.
+<strong>현재 서비스의 실제 화면입니다.</strong> 최신 코드를 배포한 공개 JCloud에서 실제 Spring·PostgreSQL·외부 Chrome으로 확인했습니다.
 
 <table width="100%">
   <tr>
-    <td width="50%" valign="top"><strong>01 · My Taste</strong><br /><sub>내 취향과 선택한 음악 · 기존 공개 버전</sub><br /><br /><a href="docs/report-assets/public-my-taste.png"><img src="docs/report-assets/public-my-taste.png" alt="공개 채점 환경의 내 취향 화면. 아티스트 5명, 곡 10곡과 장르를 표시합니다." width="100%" /></a></td>
-    <td width="50%" valign="top"><strong>02 · Music Feed</strong><br /><sub>공개·팔로잉 피드와 반응 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-feed.png"><img src="docs/report-assets/local-feed.png" alt="실제 HTTP 모드의 음악 피드. 글과 좋아요·댓글·수정·삭제 버튼을 표시합니다." width="100%" /></a></td>
+    <td width="50%" valign="top"><strong>01 · My Taste</strong><br /><sub>내 취향과 선택한 음악 · 최신 공개 버전</sub><br /><br /><a href="docs/report-assets/deployed-my-taste.png"><img src="docs/report-assets/deployed-my-taste.png" alt="최신 공개 JCloud의 내 취향 화면. 아티스트 5명, 곡 10곡과 장르를 표시합니다." width="100%" /></a></td>
+    <td width="50%" valign="top"><strong>02 · Music Feed</strong><br /><sub>공개·팔로잉 피드와 반응 · 최신 공개 검증</sub><br /><br /><a href="docs/report-assets/deployed-feed.png"><img src="docs/report-assets/deployed-feed.png" alt="실제 HTTP 모드의 음악 피드. 글과 좋아요·댓글·수정·삭제 버튼을 표시합니다." width="100%" /></a></td>
   </tr>
   <tr>
-    <td valign="top"><strong>03 · Music Conversation</strong><br /><sub>연결된 두 사람의 대화 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-chat.png"><img src="docs/report-assets/local-chat.png" alt="실제 두 검증 계정의 메시지가 표시된 음악 대화 화면." width="100%" /></a></td>
-    <td valign="top"><strong>04 · Shared Playlist</strong><br /><sub>둘이 채워가는 공동 목록 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-playlist.png"><img src="docs/report-assets/local-playlist.png" alt="제목 변경과 곡 추가·제거를 제공하는 실제 공동 플레이리스트 화면." width="100%" /></a></td>
+    <td valign="top"><strong>03 · Music Conversation</strong><br /><sub>연결된 두 사람의 대화 · 최신 공개 검증</sub><br /><br /><a href="docs/report-assets/deployed-chat.png"><img src="docs/report-assets/deployed-chat.png" alt="실제 두 검증 계정의 메시지가 표시된 음악 대화 화면." width="100%" /></a></td>
+    <td valign="top"><strong>04 · Shared Playlist</strong><br /><sub>둘이 채워가는 공동 목록 · 최신 공개 검증</sub><br /><br /><a href="docs/report-assets/deployed-playlist.png"><img src="docs/report-assets/deployed-playlist.png" alt="제목 변경과 곡 추가·제거를 제공하는 실제 공동 플레이리스트 화면." width="100%" /></a></td>
   </tr>
 </table>
 
-<sub>이미지를 누르면 원본 크기로 볼 수 있습니다. 화면의 계정은 합성 검증 데이터입니다. [모바일 피드](docs/report-assets/local-feed-mobile.png) · [화면 경로 전체](docs/screens.md) · [실제 브라우저 검증](docs/verification/2026-12-08/social-browser.json)</sub>
+<sub>이미지를 누르면 원본 크기로 볼 수 있습니다. 화면의 계정은 합성 검증 데이터입니다. [모바일 피드](docs/report-assets/deployed-feed-mobile.png) · [화면 경로 전체](docs/screens.md) · [실제 브라우저 검증](docs/verification/2026-12-08/jcloud-final-submission.json)</sub>
 
 ## 취향에서 연결까지
 
@@ -106,7 +106,7 @@
   <a href="docs/assets/readme/architecture.svg"><img src="docs/assets/readme/architecture.svg" alt="TUNIT 현재 코드 아키텍처. React → Vite 또는 Nginx → Spring Security → Spring Boot/JPA → PostgreSQL. 기본 OFF 외부 검색과 관리자 적재·Flyway를 분리합니다." width="100%" /></a>
 </p>
 
-<strong>화면은 같은 출처의 `/api/v1`을 호출하고, 서버가 세션·권한·공개 범위와 업무 상태를 검사한 뒤 DB에 반영합니다.</strong> 개발에서는 Vite 프록시, 배포에서는 Nginx를 거칩니다. 위 그림은 최신 코드 구조이며 공개 배포 범위와는 구분합니다.
+<strong>화면은 같은 출처의 `/api/v1`을 호출하고, 서버가 세션·권한·공개 범위와 업무 상태를 검사한 뒤 DB에 반영합니다.</strong> 개발에서는 Vite 프록시, 배포에서는 Nginx를 거칩니다. 위 그림의 V5·55개 API를 공개 채점 환경에 배포했습니다.
 
 | 설계 포인트 | 구현 방식 |
 | --- | --- |
@@ -135,13 +135,13 @@
 
 | 최신 코드 | 자동 검사 | 실제 브라우저 |
 | :---: | :---: | :---: |
-| <strong>55개 API · 22개 테이블</strong> | <strong>백엔드 218 · 프론트 128 PASS</strong> | <strong>8개 그룹 PASS</strong> |
-| Flyway V1~V5 · HTTP 확장 기능 | 2026-12-08 검증 기록 | 임시 Spring + PostgreSQL + Chrome |
+| <strong>55개 API · 22개 테이블</strong> | <strong>백엔드 218 · 프론트 128 PASS</strong> | <strong>외부13개 그룹 PASS</strong> |
+| Flyway V1~V5 · HTTP 확장 기능 | 2026-12-08 검증 기록 | 공개 JCloud + Spring + PostgreSQL + Chrome |
 
 가입·기존 취향 저장·관심 수락부터 팔로우, 양측 대화, 공동 목록, 글/댓글/좋아요까지 확인했습니다. 작성자 권한·비공개 전환·CSRF·연결 해제 후 차단과 새로고침 유지도 포함합니다. [검증 기록](docs/test-results.md)과 [준비·행동·기대·실제 추적표](docs/report-verification.md)에 환경과 결과를 구분했습니다.
 
 > [!NOTE]
-> 공개 채점 환경은 <strong>기존 핵심 기능 34개 API·V1~V4</strong> 버전입니다. 최신 `dev`의 팔로우·대화·공동 목록·피드 확장은 로컬 실제 HTTP 환경에서 검증했으며 아직 재배포하지 않았습니다.
+> <strong>2026-12-08 최종 배포:</strong> 코드 `06ce60d`의 V5·22테이블·55개 API를 공개했습니다. 외부 브라우저13그룹 PASS와 기존 채점/운영 데이터 보존을 확인했습니다. 현재 남은 것은 본인 설명 영상·최종 문서 게시·LMS 제출입니다.
 
 ### 데이터·외부 API·현재 제한
 
@@ -245,7 +245,7 @@ DB 검사는 <strong>자체 임시 PostgreSQL</strong>만 생성·초기화·종
 
 <strong>[http://s.jedutools.io:23107/](http://s.jedutools.io:23107/)</strong>
 
-별도 `assessment-http` 프로필·DB로 운영합니다. 현재 공개 버전은 `f7f7363`에 대응하는 기존 핵심 기능이며, 최신 확장은 위 로컬 HTTP 모드에서 확인합니다.
+별도 `assessment-http` 프로필·DB로 운영합니다. 현재 공개 코드 기준은 `06ce60d8b38d79a211ee52103f014aafbf476089`이며 핵심 기능과 팔로우·대화·공동 목록·피드를 함께 사용할 수 있습니다.
 
 ### 채점 계정·사용 순서·운영 범위
 
@@ -274,6 +274,7 @@ docs/           설계 · 검증 근거 · 보고서 · AI 활용 · 작업 기�
 
 | 찾는 내용 | 문서 |
 | --- | --- |
+| 영상·제출·코드/DB 설명 | [제출 준비](docs/submission/README.md) · [촬영 대본](docs/submission/video-script.md) · [읽기 전용 DB 조회](docs/submission/demo-db.sql) |
 | 프로젝트 전체 보고서 | [최종 PDF](docs/report.pdf) · [편집 가능한 HTML](docs/report.html) |
 | 설계와 검증을 함께 확인 | [요구사항·검증 관리](docs/report-verification.md) · [검증 기록](docs/test-results.md) |
 | 서버·데이터·상태 | [아키텍처](docs/architecture.md) · [ERD](docs/erd.md) · [상태 전이](docs/state-transitions.md) · [API 계약](docs/api-spec.md) |
@@ -281,7 +282,7 @@ docs/           설계 · 검증 근거 · 보고서 · AI 활용 · 작업 기�
 | 화면·디자인·이미지 | [화면 지도](docs/screens.md) · [Figma 반영](docs/design/figma-implementation-review.md) · [카탈로그 적재](backend/catalog/README.md) |
 | AI·외부 자료·변경 이력 | [AI 활용](docs/ai-usage.md) · [작업 기록](docs/work-log/README.md) · [문서 전체](docs/README.md) |
 
-단독 프로젝트로 진행했으며 AI와 외부 자료를 활용한 범위·검증 근거를 공개합니다. 시연 영상·LMS 제출·최종 Git 게시·채점 기간 확인은 별도 후속 작업입니다.
+단독 프로젝트로 진행했으며 AI·외부 자료 활용과 검증 근거를 공개합니다. [촬영·제출 준비](docs/submission/README.md) · [3분 촬영 대본](docs/submission/video-script.md)을 참고해 영상과 LMS 제출을 마무리합니다. 채점 기간 확인과 최종 문서 커밋·푸시는 후속 단계입니다.
 
 ---
 

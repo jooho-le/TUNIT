@@ -15,7 +15,7 @@
 | 세션 쿠키 | TUNIT_ASSESSMENT_SESSION·Secure=false | 기존 Secure=true |
 | 공통 보호 | HttpOnly·SameSite=Lax·BCrypt·세션/권한/CSRF 유지 | 변경 없음 |
 
-2026-12-08 확장 코드(V5·22테이블·55개 API)는 로컬 검증까지 진행했고 아직 재배포하지 않았다. 아래 기존 배포 기록은 V4·14테이블·34개 API 기준이다. 다음 재배포에는 새 JAR로 V5를 적용하고 두 계정의 확장 권한도 외부 브라우저에서 재검증한다.
+2026-12-08 코드 `06ce60d8b38d79a211ee52103f014aafbf476089`를 재배포했다. 현재 V1~V5·22테이블·55개 API이며 실제 외부 Chrome13그룹을 검증했다. 릴리스는 `20261207T205517-assessment-06ce60d`(릴리스 ID 시각은UTC)다. 기존 채점14개 테이블의 원래 모든 행·prod 데이터/환경/PID/릴리스/Secure 쿠키·Nginx와 종료 시각을 보존했다. [최종 증거](../../../docs/verification/2026-12-08/jcloud-final-submission.json)를 따른다.
 
 최초 채점 종료 시각은 **2026-12-21 23:59:59 KST(2026-12-21T14:59:59Z)** 이다. 프론트와 서버가 매 요청 시 유효 기간을 확인하며 만료 후 API 이용을 차단한다. 별도 기간 연장은 운영자가 종료 시각을 정해 명시적으로 재배포한다. 한 번에31일을 넘는 창은 허용하지 않는다. 자동 연장·추가 동기화 작업은 없다.
 
@@ -52,7 +52,7 @@ sudo systemctl restart tunit-assessment
 
 ## 재배포
 
-이번 구현은 로컬 dev799f5c2 위의 작업본으로 배포했다. 자동 커밋/푸시는 하지 않는다. 수정분을 작업 브랜치에서 커밋하고 dev에 통합·푸시한 뒤 아래 수동 명령을 사용한다.
+현재 설치한 코드는 원격 dev06ce60d다. 이후 최종 문서 수정은 별도 커밋·푸시가 필요하며 자동으로 수행하지 않는다. 수정분을 작업 브랜치에서 커밋하고 dev에 통합·푸시한 뒤 아래 수동 명령을 사용한다.
 
 ```sh
 cd /Users/leejooho/Developer/TUNIT
@@ -97,4 +97,4 @@ sudo python3 deploy/jcloud/assessment/seed_accounts.py
 
 ## 검증 범위
 
-로컬 회귀: 백엔드202 PASS·프론트118 PASS/빌드 PASS. 실제 서버/브라우저 결과와 남은 제한은 [작업 기록](../../../docs/work-log/2026-12-07-assessment-http-deployment.md)에 기록한다. HTTP 전송 보안과 실제 곡 표지 권리는 기능 테스트 성공과 구별한다.
+최종 회귀: 백엔드218 PASS·프론트128 PASS/빌드 PASS. 실제 외부 브라우저13그룹과 DB 보존 PASS. 현재 결과는 [최종 배포 증거](../../../docs/verification/2026-12-08/jcloud-final-submission.json), 이전 초기 구축은 [12/7 기록](../../../docs/work-log/2026-12-07-assessment-http-deployment.md)에 보존한다. 영상 촬영과 제출은 [준비 문서](../../../docs/submission/README.md)를 따른다. HTTP 전송 보안과 실제 곡 표지 권리는 기능 테스트 성공과 구별한다.

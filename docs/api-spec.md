@@ -2,7 +2,7 @@
 
 [문서 안내](README.md) · [상태 규칙](state-transitions.md) · [Notion 대조](notion-p0-implementation-review.md)
 
-2026-12-08 코드 기준 Spring에 구현된 **55개 HTTP 작업**이다. 기존34개와 확장21개이며 공개 JCloud는 아직 기존34개 버전이다. 실제 경로는 `/api/v1`을 앞에 붙인다. 정본은 [OpenAPI](../contracts/backend-foundation.openapi.json)이며, Java 경로·공개 DTO 및 [생성한 TypeScript 타입](../frontend/src/api/generated.ts)을 자동 검사한다. `contracts/openapi.yaml`은 초기 프론트 제안의 보존본이며 현재 서버 계약이 아니다.
+2026-12-08 코드 기준 Spring에 구현된 **55개 HTTP 작업**이다. 기존34개와 확장21개이며 공개 JCloud에도 최신55개 작업을 배포하고 외부 검증했다. 실제 경로는 `/api/v1`을 앞에 붙인다. 정본은 [OpenAPI](../contracts/backend-foundation.openapi.json)이며, Java 경로·공개 DTO 및 [생성한 TypeScript 타입](../frontend/src/api/generated.ts)을 자동 검사한다. `contracts/openapi.yaml`은 초기 프론트 제안의 보존본이며 현재 서버 계약이 아니다.
 
 ## 인증과 요청
 

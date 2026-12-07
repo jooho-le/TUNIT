@@ -38,3 +38,7 @@
 - [PostgreSQL 제약조건](https://www.postgresql.org/docs/16/ddl-constraints.html)
 
 실행 증거는 [검증 기록](test-results.md), 변경/실패/수정은 [작업 기록](work-log/README.md), 제출용 설명은 최종 보고서에 모은다. 실제 비밀번호·SSH 키·API 토큰·전체 대화는 보고서/저장소에 넣지 않는다.
+
+## 최종 공개 배포 검증 보조
+
+2026-12-08 최신 dev 코드 `06ce60d`의 공개 JCloud 배포·DB 백업/보존 대조·외부 Chrome13그룹 검증과 보고서 갱신을 보조했다. 새 합성 계정2개만 사용했고 원래 사용자 행과 prod 설정/데이터를 보존했다. [실제 배포 증거](verification/2026-12-08/jcloud-final-submission.json)와 [촬영 대본](submission/video-script.md)을 구분한다. 외부 음악 공급자를 이번에 재호출하지 않았고 영상 촬영·본인의 이해도·LMS 제출은 자동 완료했다고 표시하지 않는다.

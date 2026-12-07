@@ -1,6 +1,6 @@
 # 현재 아키텍처와 책임
 
-2026-12-08 코드 기준. 공개 JCloud는 이전 핵심 기능 버전이며 이번 확장 코드의 배포 완료를 의미하지 않는다.
+2026-12-08 코드 기준. 공개 JCloud도 dev06ce60d·V5/55개 API로 재배포했다. 실제 외부13그룹과 기존 데이터 보존은 [최종 배포 증거](verification/2026-12-08/jcloud-final-submission.json)를 따른다.
 
 ```mermaid
 flowchart LR

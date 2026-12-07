@@ -1,6 +1,6 @@
 # DB 스키마와 관계
 
-2026-12-08 코드: **V1~V5·22개 테이블·22개 JPA Entity**. V1~V4/14개 테이블은 기존 핵심 기능, V5/8개는 승인된 확장이다. 공개 JCloud는 V1~V4이며 이번 V5는 아직 미배포다. 실제 SQL은 [migration 디렉터리](../backend/src/main/resources/db/migration/), 재실행/업그레이드 검증은 [검증 관리](report-verification.md)를 따른다.
+2026-12-08 코드: **V1~V5·22개 테이블·22개 JPA Entity**. V1~V4/14개 테이블은 기존 핵심 기능, V5/8개는 승인된 확장이다. 공개 JCloud도 V1~V5·22테이블로 업그레이드했고 기존14개 테이블의 원래 모든 행을 보존했다. 실제 SQL은 [migration 디렉터리](../backend/src/main/resources/db/migration/), 재실행/업그레이드 검증은 [검증 관리](report-verification.md)를 따른다.
 
 ## 핵심 ERD
 

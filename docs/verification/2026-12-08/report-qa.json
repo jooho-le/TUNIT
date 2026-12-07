@@ -1,13 +1,16 @@
 {
   "dateKst": "2026-12-08",
   "pages": 12,
-  "sha256": "efe1c756c2ebc452d7f41b5b34983be17f8c874d04361bec0b116bb38dcbeec2",
-  "sizeBytes": 1735931,
+  "sha256": "bdc909cbed1e94a83f167213e9488ceec1d7c4df3097e779c4b73d0071f3642d",
+  "sizeBytes": 1842982,
   "generator": "editable HTML printed with Chrome",
-  "renderCheck": "All 12 pages rendered with PDFKit; all inspected, changed diagram pages reinspected",
+  "renderCheck": "All 12 final PDF pages rendered with native PDFKit and individually visually inspected",
   "layoutBounds": "PASS",
   "koreanGlyphs": "PASS",
   "images": "PASS",
-  "source": "report.html + scripts/build-report.py + report-assets",
-  "publication": "local files only"
+  "source": "report.html + scripts/build-report.py + report-assets/deployed-*",
+  "verifiedCodeCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "publicBrowserGroups": 13,
+  "reportPublication": "local updated files; no new Git commit or push",
+  "codeDeployment": "JCloud assessment release 20261207T205517-assessment-06ce60d"
 }

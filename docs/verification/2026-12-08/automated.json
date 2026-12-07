@@ -24,5 +24,7 @@
     "초기 테스트 컴파일 오류 수정",
     "방/공동 목록 사용자 외래키 보완",
     "실제 비동기 로그 정리 완료 후 상한 검증"
-  ]
+  ],
+  "verifiedSourceCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "verificationRun": "final submission rerun, 2026-12-08 KST"
 }
