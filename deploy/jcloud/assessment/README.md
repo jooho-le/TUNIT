@@ -15,6 +15,8 @@
 | 세션 쿠키 | TUNIT_ASSESSMENT_SESSION·Secure=false | 기존 Secure=true |
 | 공통 보호 | HttpOnly·SameSite=Lax·BCrypt·세션/권한/CSRF 유지 | 변경 없음 |
 
+2026-12-08 확장 코드(V5·22테이블·55개 API)는 로컬 검증까지 진행했고 아직 재배포하지 않았다. 아래 기존 배포 기록은 V4·14테이블·34개 API 기준이다. 다음 재배포에는 새 JAR로 V5를 적용하고 두 계정의 확장 권한도 외부 브라우저에서 재검증한다.
+
 최초 채점 종료 시각은 **2026-12-21 23:59:59 KST(2026-12-21T14:59:59Z)** 이다. 프론트와 서버가 매 요청 시 유효 기간을 확인하며 만료 후 API 이용을 차단한다. 별도 기간 연장은 운영자가 종료 시각을 정해 명시적으로 재배포한다. 한 번에31일을 넘는 창은 허용하지 않는다. 자동 연장·추가 동기화 작업은 없다.
 
 assessment-http 프로필·명시적 활성 플래그·정확한 주소·전용 DB/계정·종료 시각이 필요하며 prod와 동시에 활성화하면 기동하지 않는다. 일반 프론트 빌드는 외부 HTTP 차단을 유지한다. 프론트의 허용 플래그는 보안 비밀값이 아니며 서버도 Host/Origin·기간·인증/권한/CSRF를 검증한다.
@@ -67,7 +69,7 @@ bash deploy/jcloud/assessment/redeploy.sh
 
 1. 서버 새 staging에 dev clone→npm ci→채점 전용 프론트 빌드→Java21/Gradle9.5.1 bootJar.
 2. root 설치기가 전용 DB/비특권 역할·환경 파일을 새 환경에 생성하거나 기존 값을 보존한다. 기존 prod 파일/DB/릴리스 링크는 건드리지 않는다.
-3. 채점 DB 사전 pg_dump→Flyway V1~V4→검수 음악7명/50곡→기존 승인 사진6명→재적용 삽입/갱신0 확인. 근거 없는 곡 표지·장르 관계는 만들지 않는다.
+3. 채점 DB 사전 pg_dump→최신 JAR의 Flyway V1~V5→검수 음악7명/50곡→기존 승인 사진6명→재적용 삽입/갱신0 확인. 근거 없는 곡 표지·장르 관계는 만들지 않는다.
 4. /srv/tunit/assessment/releases의 새 불변 릴리스와 current/previous 링크를 구성하고 tunit-assessment만 재시작한다.
 5. 정확한 Host의 실제 readiness를 확인한 후 Nginx 설정 백업·nginx -t·reload. 기존 prod 내부HTTPS는 보존한다.
 6. 합성 계정 적재 또는 기존 계정 로그인 확인. 기존 사용자/취향/UUID를 초기화하지 않는다.

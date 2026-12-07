@@ -1,0 +1,483 @@
+{
+  "baseline": "f7f73631043f4d0cc56928b7cfa40295d47bff55",
+  "branch": "dev",
+  "committed": false,
+  "deployed": false,
+  "files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/README.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/common/error/ApiErrorResponse.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/common/error/ErrorCode.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/config/AssessmentHttpPolicy.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/config/SecurityConfig.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/interest/InterestRequestRepository.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/interest/InterestResponse.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/interest/InterestService.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/ChatMessage.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/ChatMessageRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/ChatRoom.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/ChatRoomRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/FeedPost.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/FeedPostRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/Follow.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/FollowRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PlaylistTrack.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PlaylistTrackRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PostComment.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PostCommentRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PostLike.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/PostLikeRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/SharedPlaylist.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/SharedPlaylistRepository.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/SocialController.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/SocialDtos.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/java/com/tunit/social/SocialService.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__social_collaboration.sql",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/AssessmentHttpSecurityTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/DatabaseFoundationTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/LiveCatalogTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/OperationalLoggingTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/P0WorkflowTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/SecurityFoundationTest.java",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/SocialMigrationContractTest.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "backend/src/test/java/com/tunit/foundation/SocialWorkflowTest.java",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "contracts/backend-foundation.openapi.json",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "deploy/jcloud/assessment/README.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "deploy/jcloud/install_release.py",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/README.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/ai-usage.md",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/api-spec.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/architecture.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/development.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/erd.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/README.md",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/architecture.svg",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/erd-identity.svg",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/erd-music.svg",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/erd-social.svg",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/interest-state.svg",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/local-chat.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/local-feed-mobile.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/local-feed.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/local-playlist.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/public-home-mobile.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-assets/public-my-taste.png",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report-verification.md",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report.html",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/report.pdf",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/screens.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/state-transitions.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/test-results.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/automated.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/changed-files.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/report-qa.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/social-browser-initial-failure.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/social-browser.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/social-db.json",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/verification/2026-12-08/term-project-audit.json",
+      "status": "new",
+      "scope": "preserved prior audit"
+    },
+    {
+      "path": "docs/work-log/2026-12-08-report-and-social-completion.md",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "docs/work-log/2026-12-08-term-project-readiness-audit.md",
+      "status": "new",
+      "scope": "preserved prior audit"
+    },
+    {
+      "path": "docs/work-log/README.md",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/generated.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/http.test.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/http.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/index.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/mock.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/social.test.ts",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/social.ts",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/api/types.ts",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/app/App.tsx",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/components/shell/EditorialHeader.tsx",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/features/interests/Interests.tsx",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/features/social/Collaborative.test.tsx",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/features/social/Collaborative.tsx",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/features/social/Social.tsx",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "frontend/src/features/social/social.css",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "scripts/build-report.cjs",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "scripts/build-report.py",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "scripts/verification/operations.py",
+      "status": "modified",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "scripts/verify-social-browser.cjs",
+      "status": "new",
+      "scope": "report and social implementation"
+    },
+    {
+      "path": "scripts/verify-social-browser.py",
+      "status": "new",
+      "scope": "report and social implementation"
+    }
+  ]
+}

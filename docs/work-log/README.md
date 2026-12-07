@@ -4,6 +4,8 @@
 
 | 날짜       | 작업                                                     | 기록                                             |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-08 | 확장21API·V5·실제 Chrome8그룹·218/128 PASS·최종PDF12쪽·README/AI/설계검증 정리 | [보고서·확장 구현](2026-12-08-report-and-social-completion.md) |
+| 2026-12-08 | 과제 안내문8쪽·현재 코드/배포/외부 화면 대조·보고서/영상/빈main/문서/운영기간 부족 구분 | [Term Project 제출 점검](2026-12-08-term-project-readiness-audit.md) |
 | 2026-12-07 | assessment-http/전용DB·가상가입/계정·202/118 PASS·실제 외부 전체 흐름/재배포/복원·prod 보존 | [채점 HTTP 배포·검증](2026-12-07-assessment-http-deployment.md) |
 | 2026-12-07 | DuckDNS 중단·HTTP 차단/Secure 확인·채점 전용 분리안/위험 검토·서버 무변경 | [채점용 HTTP 검토](2026-12-07-http-assessment-review.md) |
 | 2026-12-07 | JCloud HTTP 화면 공개·SSH 내부 HTTPS API·운영V4/태그8+8·193/116 PASS·실제 재배포/백업·공개로그인 차단 | [JCloud 배포·검증](2026-12-07-jcloud-http-view-deployment.md) |

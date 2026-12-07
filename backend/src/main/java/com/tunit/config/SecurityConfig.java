@@ -42,6 +42,7 @@ public class SecurityConfig {
         http.csrf(config -> config.csrfTokenRepository(csrf));
         http.addFilterBefore(new AssessmentHttpFilter(assessment, errors), CsrfFilter.class);
         http.securityContext(config -> config.securityContextRepository(contexts));
+        http.requestCache(AbstractHttpConfigurer::disable);
         http.sessionManagement(config -> config.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED));
         http.authorizeHttpRequests(config -> config
             .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()

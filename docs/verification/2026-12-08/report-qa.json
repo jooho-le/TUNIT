@@ -1,0 +1,13 @@
+{
+  "dateKst": "2026-12-08",
+  "pages": 12,
+  "sha256": "efe1c756c2ebc452d7f41b5b34983be17f8c874d04361bec0b116bb38dcbeec2",
+  "sizeBytes": 1735931,
+  "generator": "editable HTML printed with Chrome",
+  "renderCheck": "All 12 pages rendered with PDFKit; all inspected, changed diagram pages reinspected",
+  "layoutBounds": "PASS",
+  "koreanGlyphs": "PASS",
+  "images": "PASS",
+  "source": "report.html + scripts/build-report.py + report-assets",
+  "publication": "local files only"
+}

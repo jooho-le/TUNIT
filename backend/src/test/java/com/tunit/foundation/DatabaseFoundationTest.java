@@ -28,13 +28,13 @@ class DatabaseFoundationTest extends FoundationIntegrationTest {
     @Autowired EntityManagerFactory factory;
     @PersistenceContext EntityManager entityManager;
 
-    @Test void flywayCreatesFourteenTablesAndReapplicationIsANoop() {
-        assertThat(jdbc.queryForObject("select count(*) from information_schema.tables where table_schema='public' and table_name <> 'flyway_schema_history'", Integer.class)).isEqualTo(14);
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("4");
+    @Test void flywayCreatesTwentyTwoTablesAndReapplicationIsANoop() {
+        assertThat(jdbc.queryForObject("select count(*) from information_schema.tables where table_schema='public' and table_name <> 'flyway_schema_history'", Integer.class)).isEqualTo(22);
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("5");
         flyway.validate();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         assertThat(jdbc.queryForObject("select count(*) from flyway_schema_history where version='1' and success", Integer.class)).isEqualTo(1);
-        assertThat(factory.getMetamodel().getEntities()).hasSize(14);
+        assertThat(factory.getMetamodel().getEntities()).hasSize(22);
     }
 
     @SuppressWarnings("unchecked")

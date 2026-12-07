@@ -46,7 +46,7 @@ def main():
   assert reports[name+'Repeat']['inserts']==0 and reports[name+'Repeat']['updates']==0
  counts={table:int(db_scalar('SELECT count(*) FROM '+table)) for table in ['artists','tracks','taste_tags','artist_genres','track_genres','user_artists','user_tracks']}
  versions=db_scalar('SELECT string_agg(version,\',\' ORDER BY installed_rank) FROM flyway_schema_history')
- assert versions=='1,2,3,4'
+ assert versions=='1,2,3,4,5'
  current=ROOT/'current';previous=str(current.resolve()) if current.is_symlink() else None
  if current.exists() and not current.is_symlink():raise RuntimeError('Refuse replacing a non-symlink current directory')
  staging=ROOT/('current-next-'+args.release);staging.symlink_to(release);os.replace(staging,current)

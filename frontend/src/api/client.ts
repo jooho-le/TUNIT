@@ -3,15 +3,17 @@ import { ApiError } from "./types";
 export function isAbortError(error: unknown) {
   return !!error && typeof error === "object" && "name" in error && error.name === "AbortError";
 }
-const safeCodes = new Set(["INVALID_INPUT", "INVALID_UUID", "INVALID_TASTE_INPUT", "INVALID_TAG_TYPE", "SELF_REQUEST", "INVALID_CREDENTIALS", "UNAUTHORIZED", "ACCESS_DENIED", "CSRF_INVALID", "RESOURCE_NOT_FOUND", "CATALOG_ITEM_NOT_FOUND", "INVITATION_NOT_FOUND", "METHOD_NOT_ALLOWED", "UNSUPPORTED_MEDIA_TYPE", "EMAIL_ALREADY_EXISTS", "REQUEST_ALREADY_EXISTS", "ALREADY_CONNECTED", "INVALID_STATE", "TASTE_INCOMPLETE", "CANDIDATE_EXPIRED", "IDENTITY_REVIEW_REQUIRED", "CREDITS_REVIEW_REQUIRED", "CONCURRENT_MODIFICATION", "INVITATION_ALREADY_USED"]);
+const safeCodes = new Set(["PLAYLIST_FULL", "ASSESSMENT_EMAIL_REQUIRED", "INVALID_INPUT", "INVALID_UUID", "INVALID_TASTE_INPUT", "INVALID_TAG_TYPE", "SELF_REQUEST", "INVALID_CREDENTIALS", "UNAUTHORIZED", "ACCESS_DENIED", "CSRF_INVALID", "RESOURCE_NOT_FOUND", "CATALOG_ITEM_NOT_FOUND", "INVITATION_NOT_FOUND", "METHOD_NOT_ALLOWED", "UNSUPPORTED_MEDIA_TYPE", "EMAIL_ALREADY_EXISTS", "REQUEST_ALREADY_EXISTS", "ALREADY_CONNECTED", "INVALID_STATE", "TASTE_INCOMPLETE", "CANDIDATE_EXPIRED", "IDENTITY_REVIEW_REQUIRED", "CREDITS_REVIEW_REQUIRED", "CONCURRENT_MODIFICATION", "INVITATION_ALREADY_USED"]);
 const publicMessages: Record<string, string> = {
+  PLAYLIST_FULL: "공동 목록은 최대 100곡까지 담을 수 있습니다.",
+  ASSESSMENT_EMAIL_REQUIRED: "채점 환경에서는 @example.test 가상 이메일만 사용할 수 있습니다.",
   INVALID_INPUT: "입력한 내용을 확인해 주세요.", INVALID_UUID: "잘못된 요청입니다.", INVALID_TASTE_INPUT: "선택한 음악 정보를 확인해 주세요.", INVALID_TAG_TYPE: "장르 정보를 확인해 주세요.", SELF_REQUEST: "본인에게는 요청할 수 없습니다.",
   INVALID_CREDENTIALS: "이메일 또는 비밀번호가 올바르지 않습니다.", UNAUTHORIZED: "로그인 후 이용할 수 있습니다.", ACCESS_DENIED: "해당 작업을 수행할 권한이 없습니다.", CSRF_INVALID: "페이지를 새로고침한 후 다시 시도해 주세요.",
   RESOURCE_NOT_FOUND: "요청한 정보를 찾을 수 없습니다.", CATALOG_ITEM_NOT_FOUND: "선택한 음악 정보가 존재하지 않습니다.", INVITATION_NOT_FOUND: "유효한 초대 링크가 아닙니다.", METHOD_NOT_ALLOWED: "허용되지 않은 요청 방식입니다.", UNSUPPORTED_MEDIA_TYPE: "JSON 형식으로 요청해 주세요.",
   EMAIL_ALREADY_EXISTS: "이미 사용 중인 이메일입니다.", REQUEST_ALREADY_EXISTS: "이미 대기 중인 관심 요청이 있습니다.", ALREADY_CONNECTED: "이미 연결된 사용자입니다.", INVALID_STATE: "이미 처리된 요청입니다.", TASTE_INCOMPLETE: "취향 입력을 완료해 주세요.",
   CANDIDATE_EXPIRED: "검색 후보가 만료되었습니다. 다시 검색해 주세요.", IDENTITY_REVIEW_REQUIRED: "음악 원본 정보를 확인할 수 없습니다. 다시 검색해 주세요.", CREDITS_REVIEW_REQUIRED: "참여 아티스트 정보를 확인해야 선택할 수 있습니다.", CONCURRENT_MODIFICATION: "상태가 변경되었습니다. 새로고침해 주세요.", INVITATION_ALREADY_USED: "이미 완료된 초대입니다.",
 };
-const fields = new Set(["email", "nickname", "password", "artistIds", "trackIds", "tagIds", "recipientId", "candidateToken", "q", "page", "size", "limit", "artist", "isPublic", "comparisonConsent"]);
+const fields = new Set(["body", "title", "clientMessageId", "trackId", "email", "nickname", "password", "artistIds", "trackIds", "tagIds", "recipientId", "candidateToken", "q", "page", "size", "limit", "artist", "isPublic", "comparisonConsent"]);
 export function retrySeconds(value: string | null): number | undefined {
   if (!value) return undefined;
   const seconds = /^\d+$/.test(value) ? Number(value) : Math.ceil((Date.parse(value) - Date.now()) / 1000);

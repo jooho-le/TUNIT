@@ -120,6 +120,22 @@ describe("Spring wire DTO to frontend view model contract", () => {
     expect(calls.find(c=>c.path === "/invitations" && c.method === "POST")?.body).toBeUndefined();
     expect((await api.compareInvitation(invite.token)).score).toBe(40);
   });
+  it("uses server nicknames in sent/inbox histories and retains compatibility with old responses", async () => {
+    server();const original=fetch;
+    vi.stubGlobal("fetch",vi.fn(async(input:string,options?:RequestInit)=>{
+      const response=await original(input,options);
+      if(input.includes("/interests")){
+        const body=await response.json();
+        if(body.items)for(const item of body.items){item.senderNickname="현재 발신자";item.recipientNickname="친구의 새 이름";}
+        else {body.senderNickname="현재 발신자";body.recipientNickname="친구의 새 이름";}
+        return json(body,response.status);
+      }
+      return response;
+    }));
+    const api=createHttpApi();expect((await api.interests("sent"))[0].recipientName).toBe("친구의 새 이름");
+    expect((await api.sendInterest(id(2),"" )).recipientName).toBe("친구의 새 이름");
+    const previous=server();expect((await previous.api.interests("sent"))[0].recipientName).toBe("상대");
+  });
   it("posts recipientId only and understands action responses and paged histories", async () => {
     const { api, calls } = server(); const sent = await api.sendInterest(id(2),"");
     expect(calls.find(c=>c.path === "/interests")!.body).toEqual({ recipientId: id(2) });

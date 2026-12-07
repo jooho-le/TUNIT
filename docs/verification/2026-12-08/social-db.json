@@ -1,0 +1,22 @@
+{
+  "environment": "disposable PostgreSQL, not JCloud",
+  "counts": {
+    "users": 2,
+    "artists": 7,
+    "tracks": 50,
+    "messages": 2,
+    "posts": 0,
+    "post_likes": 0,
+    "post_comments": 0,
+    "follows": 2,
+    "playlists": 1,
+    "playlist_tracks": 1
+  },
+  "migrations": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ]
+}

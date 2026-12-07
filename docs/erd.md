@@ -1,8 +1,29 @@
-# DB 스키마와 구현 경계
+# DB 스키마와 관계
 
-[설계 비교](backend-design-review.md) · [백엔드 안내](../backend/README.md) · [V1 SQL](../backend/src/main/resources/db/migration/V1__initial_schema.sql)
+2026-12-08 코드: **V1~V5·22개 테이블·22개 JPA Entity**. V1~V4/14개 테이블은 기존 핵심 기능, V5/8개는 승인된 확장이다. 공개 JCloud는 V1~V4이며 이번 V5는 아직 미배포다. 실제 SQL은 [migration 디렉터리](../backend/src/main/resources/db/migration/), 재실행/업그레이드 검증은 [검증 관리](report-verification.md)를 따른다.
 
-2026-11-27 기준 [Notion 필드 정의](https://app.notion.com/p/bc6d062130a98224984081f41d45a5a4) 15절 V1을 임시 PostgreSQL 16에 적용하고 14개 테이블·Entity/Repository와 Hibernate validate를 확인했다. V2의 같은/역방향 PENDING 부분 UNIQUE도 적용·검증했다. 업무 테이블은 여전히 14개이며 운영/개발 DB에 상시 적용한 상태는 아니다.
+## 핵심 ERD
+
+```mermaid
+erDiagram
+ users ||--o| taste_profiles : owns
+ users ||--o{ user_artists : selects
+ artists ||--o{ user_artists : selected
+ users ||--o{ user_tracks : selects
+ tracks ||--o{ user_tracks : selected
+ users ||--o{ user_taste_tags : selects
+ taste_tags ||--o{ user_taste_tags : selected
+ artists ||--o{ track_artists : credited
+ tracks ||--o{ track_artists : credits
+ artists ||--o{ artist_genres : categorized
+ taste_tags ||--o{ artist_genres : genre
+ tracks ||--o{ track_genres : categorized
+ taste_tags ||--o{ track_genres : genre
+ users ||--o{ invitations : invites_or_accepts
+ users ||--o{ interest_requests : sends_or_receives
+ interest_requests ||--o| connections : accepted_into
+ users ||--o{ connections : participates
+```
 
 | 테이블 | PK·관계와 주요 제약 |
 | --- | --- |
@@ -32,3 +53,37 @@
 - users.visibility, match_snapshots, 관심 note 등 과거 프론트 초안의 필드/테이블은 추가하지 않았다.
 
 현재 검사 결과를 전체 업무 무결성 완성으로 표시하지 않는다. [검증 기록](test-results.md)을 함께 확인한다.
+
+## 승인된 확장 ERD
+
+```mermaid
+erDiagram
+ users ||--o{ follows : follows_or_followed
+ users ||--o{ chat_rooms : participates
+ chat_rooms ||--o{ messages : retains
+ users ||--o{ messages : sends
+ users ||--o{ playlists : participates
+ playlists ||--o{ playlist_tracks : contains
+ tracks ||--o{ playlist_tracks : references
+ users ||--o{ posts : authors
+ tracks o|--o{ posts : optional_music
+ posts ||--o{ post_likes : reactions
+ users ||--o{ post_likes : likes
+ posts ||--o{ post_comments : comments
+ users ||--o{ post_comments : authors
+```
+
+| V5 테이블 | 제약·수명 |
+| --- | --- |
+| follows | follower/followed 사용자 FK·쌍 UNIQUE·자기 팔로우 CHECK 금지 |
+| chat_rooms | 사용자 두 명 FK·순서 CHECK·connection_key UNIQUE |
+| messages | room/sender FK·본문2000·room/sender/clientMessageId UNIQUE |
+| playlists | 사용자 두 명 FK·connection_key UNIQUE·제목100 |
+| playlist_tracks | playlist/track/addedBy FK·playlist/track UNIQUE·서비스100곡 상한 |
+| posts | author FK·선택적 track FK·본문1000 |
+| post_likes | post/user FK·쌍 UNIQUE |
+| post_comments | post/author FK·본문500 |
+
+room/playlist의 connection_key에는 현재 connections FK를 두지 않는다. 연결 해제는 current row를 삭제하지만 기록은 보존해야 하기 때문이다. 대신 두 사용자 FK와 변경 불가능한 연결 키를 보존하고 **모든 접근에서 현재 연결과 당사자를 서버가 재검사**한다. 새 연결 UUID는 이전 이력을 자동 승계하지 않는다. 메시지에는 별도 chat_members를 두지 않고 이미 정해진 2인 연결을 사용한다.
+
+글 삭제만 좋아요/댓글을 CASCADE 삭제한다. 사용자·음악·대화 이력의 임의 연쇄 삭제는 제공하지 않는다. 사용자 탈퇴/보존 기간, 초대 철회, MOOD를 GENRE 관계에 직접 SQL로 넣는 것을 막을 복합 FK는 여전히 별도 정책/설계 과제다. 채팅 메시지 수정/삭제·임의 방 생성·그룹 채팅은 이번 승인 범위에 없다.

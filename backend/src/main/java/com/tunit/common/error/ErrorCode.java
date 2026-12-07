@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 
 public enum ErrorCode {
     INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력한 내용을 확인해 주세요."),
+    ASSESSMENT_EMAIL_REQUIRED(HttpStatus.BAD_REQUEST, "채점 환경에서는 @example.test 가상 이메일만 사용할 수 있습니다."),
     INVALID_UUID(HttpStatus.BAD_REQUEST, "잘못된 요청입니다."),
     INVALID_TASTE_INPUT(HttpStatus.BAD_REQUEST, "선택한 음악 정보를 확인해 주세요."),
     INVALID_TAG_TYPE(HttpStatus.BAD_REQUEST, "장르 정보를 확인해 주세요."),
@@ -21,6 +22,7 @@ public enum ErrorCode {
     REQUEST_ALREADY_EXISTS(HttpStatus.CONFLICT, "이미 대기 중인 관심 요청이 있습니다."),
     ALREADY_CONNECTED(HttpStatus.CONFLICT, "이미 연결된 사용자입니다."),
     INVALID_STATE(HttpStatus.CONFLICT, "이미 처리된 요청입니다."),
+    PLAYLIST_FULL(HttpStatus.CONFLICT, "공동 목록은 최대 100곡까지 담을 수 있습니다."),
     TASTE_INCOMPLETE(HttpStatus.CONFLICT, "취향 입력을 완료해 주세요."),
     CANDIDATE_EXPIRED(HttpStatus.CONFLICT, "검색 후보가 만료되었습니다. 다시 검색해 주세요."),
     IDENTITY_REVIEW_REQUIRED(HttpStatus.CONFLICT, "음악 원본 정보를 확인할 수 없습니다. 다시 검색해 주세요."),

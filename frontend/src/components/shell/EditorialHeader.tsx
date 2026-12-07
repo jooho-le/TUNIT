@@ -10,6 +10,7 @@ const entries = [
   { to: "/discover", name: "Music twin", label: "닮은 취향 발견" },
   { to: "/music", name: "New favorites", label: "새로운 음악" },
   { to: "/connections", name: "Connections", label: "내 연결·관심 요청" },
+  { to: "/feed", name: "Music stories", label: "음악 피드·팔로우" },
   { to: "/my", name: "My taste", label: "내 취향 관리" },
 ];
 export default function EditorialHeader({

@@ -1,3 +1,4 @@
+import { unavailableSocial } from "./social";
 /** Browser-only adapter for front-end verification. No sample people are seeded. */
 import {
   catalogArtists,
@@ -223,6 +224,7 @@ export function createMockApi(
     };
   };
   return {
+    social: unavailableSocial,
     async me() {
       try {
         return publicUser(active());

@@ -1,5 +1,15 @@
 # 검증 기록
 
+## 최종 보고서·확장 구현 — 2026-12-08
+
+**백엔드218 PASS·FAIL0/ERROR0/SKIP0, 프론트128 PASS/17파일, bootJar·TypeScript/Vite 빌드·생성 타입·diff 검사 PASS.** 임시 PostgreSQL의 V1~V5·22테이블·JPA validate·재적용0을 확인했다. V4→V5에서 기존 계정 UUID/해시/선호를 유지한다.
+
+실제 Chrome + Spring + Vite + 전용 임시 PostgreSQL의 **8그룹 PASS**: 실제 가입/로그인·기존 취향 PUT·관심 수락·팔로우 유지·양측 메시지·공동 목록·글/좋아요/댓글·작성자403·비공개404·390px·CSRF403·해제 후 양측 차단·글 삭제/기존 추천 유지. 최종 DB: users2/음악7명50곡/messages2/playlist1곡/posts·likes·comments0(글 삭제로 정리). 이번 검증에 실제 외부 공급자 호출/새 JCloud 배포는 없다.
+
+실패 수정: 테스트 이름 충돌/필수 resolved_at, 방·목록 사용자 FK 누락, 비동기 로그 정리 완료 시점, 편집 중 변하는 본문 선택자와 textarea 접근성 이름. 첫 브라우저 실패 기록을 보존했고 수정 후 전체 흐름을 다시 확인했다.
+
+[설계·검증 관리](report-verification.md) · [자동 검사](verification/2026-12-08/automated.json) · [실제 브라우저](verification/2026-12-08/social-browser.json) · [최종 DB](verification/2026-12-08/social-db.json). 공개 JCloud의12/8 읽기 점검은 [별도 기록](verification/2026-12-08/term-project-audit.json)이며 확장 배포 성공으로 혼동하지 않는다. **이하 날짜별 수치는 과거 기록이다.**
+
 ## 과제 채점용 HTTP — 2026-12-07 후속
 
 **백엔드202 PASS·FAIL0/ERROR0/SKIP0, 프론트118 PASS/15파일·서버/로컬 빌드 PASS.** 실제 외부 Chrome PC1440/모바일390에서 가상 회원가입→로그인→5명/10곡/태그→COMPLETE/분석→추천→관심/수락/연결 해제→초대 비교→로그아웃과 새로고침/재배포 후 유지·401/403/409 보호를 확인했다.

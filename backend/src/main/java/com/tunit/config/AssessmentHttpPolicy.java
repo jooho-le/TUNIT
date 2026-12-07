@@ -58,6 +58,6 @@ public final class AssessmentHttpPolicy {
     }
     public void requireSyntheticEmail(String email) {
         if (active && (email == null || !email.toLowerCase(Locale.ROOT).endsWith("@example.test")))
-            throw new BusinessException(ErrorCode.INVALID_INPUT);
+            throw new BusinessException(ErrorCode.ASSESSMENT_EMAIL_REQUIRED);
     }
 }

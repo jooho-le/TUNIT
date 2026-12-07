@@ -68,5 +68,5 @@ public class InterestService {
         requests.flush();
         return new InterestActionResponse(request.getId(),request.getStatus(),connectionId,request.getResolvedAt());
     }
-    private static InterestResponse response(InterestRequest r) { return new InterestResponse(r.getId(),r.getSender().getId(),r.getRecipient().getId(),r.getStatus(),r.getCreatedAt(),r.getResolvedAt()); }
+    private static InterestResponse response(InterestRequest r) { return new InterestResponse(r.getId(),r.getSender().getId(),r.getRecipient().getId(),r.getStatus(),r.getCreatedAt(),r.getResolvedAt(),r.getSender().getNickname(),r.getRecipient().getNickname()); }
 }

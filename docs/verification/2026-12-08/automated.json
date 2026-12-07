@@ -1,0 +1,28 @@
+{
+  "environment": "disposable PostgreSQL / Vitest DOM, not JCloud",
+  "backend": {
+    "tests": 218,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 128,
+    "failures": 0
+  },
+  "flyway": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "tables": 22,
+  "bootJar": "PASS",
+  "frontendBuild": "PASS",
+  "notes": [
+    "초기 테스트 컴파일 오류 수정",
+    "방/공동 목록 사용자 외래키 보완",
+    "실제 비동기 로그 정리 완료 후 상한 검증"
+  ]
+}

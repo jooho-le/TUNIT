@@ -1,0 +1,21 @@
+/* Reuse the existing palette, type scale, corners and form language. */
+.social-form { display: grid; gap: 16px; padding-block: 24px; }
+.social-form label, .social-track-picker label { display: grid; gap: 10px; }
+.social-form :is(input:not([type="checkbox"]),textarea,select) { width: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; }
+.social-form textarea { min-height: 110px; resize: vertical; }
+.social-form .consent { display: flex; }
+.social-form .button { justify-self: start; }
+.social-track-picker { display: grid; gap: 16px; }
+.social-panel { margin-block: 24px; padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
+.social-panel header, .social-playlist-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.social-panel time, .social-messages time { font-size: 14px; color: var(--muted); }
+.social-panel :is(ul,ol), .social-messages { list-style: none; padding: 0; }
+.social-body, .social-messages p, .social-comments p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.social-body { margin-block: 24px; line-height: 1.8; }
+.social-track-note { padding: 16px; border-left: 2px solid var(--purple); background: var(--panel-purple); }
+.social-messages { display: flex; flex-direction: column; gap: 18px; margin-block: 24px; }
+.social-messages li { max-width: min(85%,680px); padding: 18px 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.social-messages li.is-own { align-self: flex-end; border-color: var(--yellow); background: var(--panel-yellow); }
+.social-comments { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.social-comments li, .social-playlist-row { padding-block: 18px; border-bottom: 1px solid var(--border); }
+@media(max-width:640px) { .social-panel { padding: 18px; } .social-panel header,.social-playlist-row { flex-wrap: wrap; } .social-messages li { max-width: 95%; } }

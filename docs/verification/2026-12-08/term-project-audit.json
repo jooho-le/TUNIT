@@ -1,0 +1,266 @@
+{
+  "dateKst": "2026-12-08",
+  "pdf": {
+    "name": "Term_Project_안내문.pdf",
+    "pages": 8,
+    "deadlineKst": "2026-12-18 23:59",
+    "readMethod": "PDFKit text extraction and all8 rendered pages inspected"
+  },
+  "git": {
+    "branch": "dev",
+    "head": "f7f73631043f4d0cc56928b7cfa40295d47bff55",
+    "remoteDevMatches": true,
+    "repositoryPublic": true,
+    "defaultBranch": "main",
+    "mainTrackedFiles": 0,
+    "assessmentDeploymentBase": "799f5c278287c136472099b07cd897f2cc43979b",
+    "deployedSourceMatchesCurrentBackendFrontendBuild": true,
+    "sourceFingerprints": {
+      "backend": {
+        "files": 166,
+        "sha256": "d8c5bb4d9d9739df8a9f55027d4af2e8cdfe95025bf54726af83a128f1b73fe4"
+      },
+      "frontend": {
+        "files": 101,
+        "sha256": "084eacae0cc3cecc49c285fca3c2b649548209730222d37abe07d663233f9de9"
+      },
+      "build": {
+        "files": 7,
+        "sha256": "e23cb0f6df17adb6bf29c6f6f1194aab51e91ce5cd233c7a8320e2132f30e923"
+      }
+    }
+  },
+  "publicService": {
+    "url": "http://s.jedutools.io:23107",
+    "activeServices": [
+      "tunit",
+      "tunit-assessment",
+      "nginx",
+      "postgresql"
+    ],
+    "assessmentExpiresAt": "2026-12-21T14:59:59Z",
+    "users": 3,
+    "artists": 7,
+    "tracks": 50,
+    "tags": 16,
+    "flyway": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "externalLiveSearch": false,
+    "ai": false
+  },
+  "currentReadOnlyBrowserAudit": {
+    "success": true,
+    "pageErrors": [],
+    "apiHosts": [
+      "http://s.jedutools.io:23107"
+    ],
+    "views": [
+      {
+        "route": "home",
+        "status": "rendered"
+      },
+      {
+        "route": "my",
+        "status": "rendered"
+      },
+      {
+        "route": "discover",
+        "status": "rendered"
+      },
+      {
+        "route": "music",
+        "status": "rendered"
+      },
+      {
+        "route": "interests/sent",
+        "status": "rendered"
+      },
+      {
+        "route": "interests/inbox",
+        "status": "rendered"
+      },
+      {
+        "route": "connections",
+        "status": "rendered"
+      },
+      {
+        "route": "people/{otherUser}",
+        "status": "rendered"
+      },
+      {
+        "route": "matches/{otherUser}",
+        "status": "rendered"
+      },
+      {
+        "route": "follow/{otherUser}",
+        "bodyExcerpt": "KEEP THIS FREQUENCY CLOSE / P1\n\n채점 B님의\n다음 취향도 궁금하다면.\n\n팔로우는 관심 요청과 별개입니다. 서로 연결되는 기능은 아닙니다.\n\n팔로우\n\nP1 프론트 UI입니다. 로컬 모드에서만 저장하며, 실제 팔로우 API 계약은 추후 연결합니다.\n\n프로필로 돌아가기\n© TUNIT · 이미지 출처\nSAME TASTE. NEW CONNECTION. ↗\n[ GOOD MUSIC. BETTER PEOPLE. ]"
+      },
+      {
+        "route": "feed",
+        "bodyExcerpt": "NEXT FREQUENCY / P2\n\n누군가의 오늘을 듣다.\n\n음악 피드는 P2 확장 범위입니다. 가짜 게시물을 생성하지 않습니다.\n\n다음 단계에서 만나요.\n\n현재는 취향 탐색·친구 비교·관심 요청의 핵심 흐름에 집중합니다.\n\n음악 발견으로\nHOME으로\n© TUNIT · 이미지 출처\nSAME TASTE. NEW CONNECTION. ↗\n[ GOOD MUSIC. BETTER PEOPLE. ]"
+      }
+    ],
+    "api": [
+      {
+        "path": "/me/taste",
+        "status": 200,
+        "tasteStatus": "COMPLETE",
+        "artists": 5,
+        "tracks": 10,
+        "tags": 2
+      },
+      {
+        "path": "/me/profile",
+        "status": 200
+      },
+      {
+        "path": "/me/profile/settings",
+        "status": 200
+      },
+      {
+        "path": "/matches?page=0&size=20",
+        "status": 200,
+        "total": 2
+      },
+      {
+        "path": "/interests/sent?page=0&size=20",
+        "status": 200,
+        "total": 0
+      },
+      {
+        "path": "/interests/inbox?page=0&size=20",
+        "status": 200,
+        "total": 0
+      },
+      {
+        "path": "/connections?page=0&size=20",
+        "status": 200,
+        "total": 0
+      },
+      {
+        "path": "/catalog/artists?page=0&size=50",
+        "status": 200,
+        "total": 7,
+        "images": 6
+      },
+      {
+        "path": "/catalog/tracks?page=0&size=50",
+        "status": 200,
+        "total": 50,
+        "images": 0
+      }
+    ],
+    "writes": "login/logout only; no business data writes",
+    "cookie": {
+      "name": "TUNIT_ASSESSMENT_SESSION",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "csrf": {
+      "status": 403,
+      "code": "CSRF_INVALID"
+    },
+    "mobile": "rendered, no horizontal overflow"
+  },
+  "historicalTests": {
+    "dateKst": "2026-12-07",
+    "backend": 202,
+    "frontend": 118,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "backendSkipped": 0,
+    "entireSuiteRerunToday": false,
+    "businessWriteE2ERerunToday": false
+  },
+  "gaps": [
+    {
+      "id": "SUB-01",
+      "priority": "P0",
+      "finding": "Required docs/report.pdf missing from current repository",
+      "pdfPages": [
+        7
+      ]
+    },
+    {
+      "id": "SUB-02",
+      "priority": "P0",
+      "finding": "No1-3min video file/link found in repo/docs; external video/LMS status unverified",
+      "pdfPages": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "SUB-03",
+      "priority": "P0",
+      "finding": "Repository default main contains no files; submit explicit dev URL/final SHA or finish approved integration",
+      "pdfPages": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "OPS-01",
+      "priority": "P1",
+      "finding": "Service automatically expires Dec21; actual grading end date not supplied by guide",
+      "pdfPages": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "DOC-01",
+      "priority": "P1",
+      "finding": "README/current-status/architecture/backend/ERD documents contain stale and conflicting deployment/tag/migration facts",
+      "pdfPages": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "DOC-02",
+      "priority": "P1",
+      "finding": "ERD/state-transition tables exist; report-ready ERD/state diagrams not located in current repo docs",
+      "pdfPages": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "DOC-03",
+      "priority": "P1",
+      "finding": "Testing/source/AI materials exist across worklogs but no final four-column test matrix and personal contribution synthesis in required report",
+      "pdfPages": [
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "UX-01",
+      "priority": "P2",
+      "finding": "HTTP interest lists use generic partner name instead of actual nickname; existing functionality retained",
+      "pdfPages": [
+        2
+      ]
+    },
+    {
+      "id": "VERIFY-01",
+      "priority": "unverified",
+      "finding": "LMS submission, student/team fields, submitted SHA/PDF/video permissions, and human code understanding cannot be confirmed from repo",
+      "pdfPages": [
+        7,
+        8
+      ]
+    }
+  ],
+  "changes": "Audit documentation/index/evidence only. No feature/config/DB/deploy/Git publication changes."
+}

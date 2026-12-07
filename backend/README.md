@@ -1,14 +1,14 @@
-# TUNIT Spring P0 백엔드
+# TUNIT 백엔드
 
-[Notion 26문서 대조](../docs/notion-p0-implementation-review.md) · [API 계약](../docs/api-spec.md) · [검증 기록](../docs/test-results.md)
+Java21·Spring Boot4.1.2·Security 세션/CSRF·JPA·PostgreSQL·Flyway. 2026-12-08 코드 기준 V1~V5·22개 테이블·55개 HTTP 작업이다. V5는 팔로우/채팅/공동 목록/피드8개 테이블을 추가하고 기존 UUID·선호를 유지한다. 최신 실행/검증은 [프로젝트 README](../README.md), [검증 관리](../docs/report-verification.md), [API 계약](../contracts/backend-foundation.openapi.json)을 따른다.
 
-Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyway·PostgreSQL이다. V1의 14개 테이블을 유지하고 V2에 같은/역방향 PENDING 중복 방지 인덱스, V3에 nullable artists.image_url TEXT를 추가했다. 인증·가입·취향·공개/동의 설정에 검색·프로필·추천·초대·관심·연결 해제를 더해 **34개 HTTP 작업**을 제공한다.
+공개 JCloud는 기존 핵심 버전이다. 이번 확장 개발은 별도 배포 승인 전까지 로컬 코드/격리 환경 검증이다. 아래 날짜가 있는 수치는 당시 기록이며 최신 통과 수가 아니다.
 
 ## 주요 구현
 
 - Controller→Service→Repository, Entity와 공개 DTO 분리, 직접 DTO/페이지/공통 오류 응답.
 - 취향 COMPLETE: 아티스트 5명·곡 10곡·GENRE/MOOD 각각 1~3개. 회원가입은 Unicode 8자 이상/UTF-8 72바이트 이하 비밀번호, 닉네임 공백 정리 후 Unicode 1~50자, 별도 로그인.
-- 사용자 카탈로그 API는 등록 DB만 검색하며 이름/제목→UUID 순서, 기본20/최대50. 활성 GENRE·실제 참여 아티스트·곡/아티스트 장르 교집합을 반환한다. 기본 계정·음악·태그 자동 생성이나 사용자 요청에 의한 외부 공급자 호출은 없다.
+- 사용자 카탈로그 API는 등록 DB만 검색하며 이름/제목→UUID 순서, 기본20/최대50. 활성 GENRE·실제 참여 아티스트·곡/아티스트 장르 교집합을 반환한다. 기본 계정·음악·태그 자동 생성이나 기본 카탈로그 조회는 외부 호출이 없고, 명시적 search/resolve는 live 플래그와 공급자 조건을 충족한 경우에만 외부 호출한다.
 - 개인 분석은 직접 선택·아티스트·곡 출처별 장르 분포를 정규화해 결합한다. 추천은 아티스트 Jaccard 30%·곡 Jaccard 30%·장르 cosine 40% 초기 가설이며 누락 특징은 null/가중치 재정규화한다. AI/임베딩·점수 영속 캐시가 없다.
 - 초대는 24시간·난수 토큰 SHA-256 저장·한 상대·완료 중복 금지. 익명 GET은 개인정보 없이 상태만 제공하고 매 비교마다 양측 공개/완료/동의/기한을 검사한다.
 - 관심 요청은 역할·PENDING 상태를 검사하고 수락과 연결 생성을 하나의 트랜잭션으로 처리한다. 사용자 쌍 잠금·부분 UNIQUE·@Version을 사용한다. 연결 해제는 현재 관계만 삭제하고 ACCEPTED 이력을 보존한다.
@@ -18,7 +18,7 @@ Java 21·Spring Boot 4.1.2·Spring Security 서버 세션·Spring Data JPA·Flyw
 
 ## 보안과 환경
 
-기존 HttpOnly·SameSite=Lax·기본 Secure=true·cookie-only 세션을 유지한다. local 프로필만 HTTP의 Secure=false를 사용한다. 로그인 시 세션 ID·CSRF 교체, 로그아웃은 CSRF 확인 후 세션 무효화/204다. 카탈로그는 로그인 필수이며 CORS 와일드카드를 추가하지 않았다. 프록시와 같은 출처 `/api`를 사용한다.
+기존 HttpOnly·SameSite=Lax·기본 Secure=true·cookie-only 세션을 유지한다. local과 별도 승인된 assessment-http 프로필만 HTTP의 Secure=false를 사용한다. prod는 HTTPS/Secure를 강제한다. 로그인 시 세션 ID·CSRF 교체, 로그아웃은 CSRF 확인 후 세션 무효화/204다. 카탈로그는 로그인 필수이며 CORS 와일드카드를 추가하지 않았다. 프록시와 같은 출처 `/api`를 사용한다.
 
 [.env.example](.env.example)은 이름 예시이며 Spring이 자동 로드하지 않는다. DB_URL/DB_USERNAME/DB_PASSWORD는 프로세스 환경에 주입한다. APP_PUBLIC_URL은 HTTPS(로컬만 HTTP)를 요구한다. CATALOG_EXTERNAL_HOSTS/CATALOG_ARTWORK_HOSTS는 권한을 검토한 HTTPS 정확한 호스트만 쉼표로 설정한다. 기본 빈 목록에서는 URL을 null로 반환하며 원격 파일을 수집하지 않는다. 실제 비밀값을 소스/채팅에 넣지 않는다.
 

@@ -40,6 +40,12 @@ class SecurityFoundationTest extends FoundationIntegrationTest {
         return csrf(browser.session());
     }
 
+    @Test void anonymousProtectedReadsDoNotCreateAnUnusedSessionOrCachePrivateUrls() throws Exception {
+        var result=mvc.perform(get("/api/v1/auth/me").queryParam("private","test-only"))
+            .andExpect(status().isUnauthorized()).andReturn();
+        assertThat(result.getRequest().getSession(false)).isNull();
+        assertThat(result.getResponse().getHeader("Set-Cookie")).isNull();
+    }
     @Test void unauthenticatedRequestsHaveAJson401AndNoRedirect() throws Exception {
         mvc.perform(get("/api/v1/auth/me").queryParam("private", "must-not-appear"))
             .andExpect(status().isUnauthorized()).andExpect(header().doesNotExist("Location"))

@@ -296,8 +296,9 @@ export function Connections() {
                 <Icon name="arrow" />
               </Link>
               <Link className="text-link" to={`/chat/${c.id}`}>
-                음악 대화 <span className="phase-tag">P2 준비중</span>
+                음악 대화
               </Link>
+              <Link className="text-link" to={`/playlist/${c.id}`}>공동 플레이리스트</Link>
               <button className="text-link" disabled={busy} aria-expanded={confirm === c.id}
                 onClick={() => { setConfirm(c.id); setError(null); }}>연결 해제</button>
               {confirm === c.id && <div className="flow-notice" role="alertdialog" aria-label="친구 연결 해제 확인"

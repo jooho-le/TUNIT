@@ -2,7 +2,7 @@
 
 [문서 안내](README.md) · [상태 규칙](state-transitions.md) · [Notion 대조](notion-p0-implementation-review.md)
 
-2026-11-27 기준 Spring에 구현된 **30개 HTTP 작업**이다. 실제 경로는 `/api/v1`을 앞에 붙인다. 정본은 [OpenAPI](../contracts/backend-foundation.openapi.json)이며, Java 경로·공개 DTO 및 [생성한 TypeScript 타입](../frontend/src/api/generated.ts)을 자동 검사한다. `contracts/openapi.yaml`은 초기 프론트 제안의 보존본이며 현재 서버 계약이 아니다.
+2026-12-08 코드 기준 Spring에 구현된 **55개 HTTP 작업**이다. 기존34개와 확장21개이며 공개 JCloud는 아직 기존34개 버전이다. 실제 경로는 `/api/v1`을 앞에 붙인다. 정본은 [OpenAPI](../contracts/backend-foundation.openapi.json)이며, Java 경로·공개 DTO 및 [생성한 TypeScript 타입](../frontend/src/api/generated.ts)을 자동 검사한다. `contracts/openapi.yaml`은 초기 프론트 제안의 보존본이며 현재 서버 계약이 아니다.
 
 ## 인증과 요청
 
@@ -84,3 +84,22 @@
 ## 2026-12-01 신규 실시간 검색4개 API
 
 기존30개+신규4개=34개 작업이다. `/catalog/search/artists`, `/catalog/search/tracks` GET과 `/catalog/resolve/artists`, `/catalog/resolve/tracks` POST를 추가했다. GET은DB 무쓰기, POST는원본재검증/토큰/멱등등록만하며기존PUT으로UUID를저장한다. 전체요청/응답/상태/제한/프론트연결은 [실시간 검색 계약](../backend/catalog/live-search.md), 타입은 [OpenAPI 정본](../contracts/backend-foundation.openapi.json)을 따른다.
+
+## 확장 API (2026-12-08)
+
+모두 세션 필수이며 변경은 CSRF 필수. 아래 경로에도 `/api/v1`을 붙인다. GET 목록은 기본20/최대50·안정적인 시각/UUID 순서다. 공개 DTO에 이메일/해시/방 내부 식별 정보는 넣지 않는다.
+
+| Method | 경로 | 조건/결과 |
+| --- | --- | --- |
+| GET | `/follows` | 현재 공개인 내 팔로우 페이지 |
+| GET, PUT, DELETE | `/follows/{userId}` | 상태/팔로우/해제, 본인 불가·공개 상대·멱등 |
+| GET, POST | `/connections/{connectionId}/messages` | 당사자 최신순 페이지·본문/clientMessageId 전송 |
+| GET, PATCH | `/connections/{connectionId}/playlist` | 당사자 목록 조회·제목 변경 |
+| PUT, DELETE | `/connections/{connectionId}/playlist/tracks/{trackId}` | 곡 추가/제거·중복 방지·100곡 상한 |
+| GET, POST | `/posts` | 공개/자신의 피드, `following=true` 필터·글 생성 |
+| GET, PATCH, DELETE | `/posts/{postId}` | 공개 조회·작성자 수정/삭제 |
+| PUT, DELETE | `/posts/{postId}/likes` | 공개 글 좋아요/취소·멱등 |
+| GET, POST | `/posts/{postId}/comments` | 공개 글 댓글 페이지·등록 |
+| PATCH, DELETE | `/posts/{postId}/comments/{commentId}` | 댓글 작성자 수정/삭제·부모 일치 검사 |
+
+메시지 `{clientMessageId,body}`, 글 `{body,trackId?}`, 댓글 `{body}`, 제목 `{title}`. 발신자/작성자는 세션에서만 결정한다. 메시지 생성201은 같은 본문/키 재시도에도 동일 ID를 반환한다. 메시지 키 재사용/상이 본문409, 목록 초과409 PLAYLIST_FULL, 권한403·비공개/사라진 자원404다. 기록이 보존되어도 현재 연결이 없으면 협업 API는404다.

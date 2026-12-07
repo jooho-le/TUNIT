@@ -1,0 +1,49 @@
+{
+  "dateKst": "2026-12-08",
+  "environment": "disposable loopback HTTP Spring/PostgreSQL, not JCloud",
+  "groups": [
+    {
+      "id": "B01",
+      "scenario": "실제 가입·로그인·취향 PUT·수락·팔로우·새로고침",
+      "result": "PASS"
+    },
+    {
+      "id": "B02",
+      "scenario": "양측 화면 메시지 송수신·명시적 최신 조회",
+      "result": "PASS"
+    },
+    {
+      "id": "B03",
+      "scenario": "공동 목록 제목·곡 추가·상대 삭제·DB 연결",
+      "result": "PASS"
+    },
+    {
+      "id": "B04",
+      "scenario": "글 작성/수정·좋아요·댓글·새로고침·작성자 권한403",
+      "result": "PASS"
+    },
+    {
+      "id": "B05",
+      "scenario": "비공개 전환 즉시404/숨김·팔로잉 필터",
+      "result": "PASS"
+    },
+    {
+      "id": "B06",
+      "scenario": "390px 실제 모바일 레이아웃/가로 넘침 없음",
+      "result": "PASS"
+    },
+    {
+      "id": "B07",
+      "scenario": "CSRF403·연결 해제 후 양측 접근404/화면 차단",
+      "result": "PASS"
+    },
+    {
+      "id": "B08",
+      "scenario": "글 삭제 UI·댓글/좋아요 정리·기존 취향/추천 유지",
+      "result": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "success": true
+}

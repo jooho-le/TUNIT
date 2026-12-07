@@ -162,6 +162,18 @@ class P0WorkflowTest extends FoundationIntegrationTest {
             .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
         assertThat(count("interest_requests")).isZero();
     }
+    @Test void interestHistoriesIncludeCurrentNicknamesButNoCredentialsOrOtherUsersRows() throws Exception {
+        var id=interest(a,b);
+        var sent=json(get("/api/v1/interests/sent"),a,200).get("items").get(0);
+        assertThat(sent.get("senderNickname").asText()).isEqualTo("A");
+        assertThat(sent.get("recipientNickname").asText()).isEqualTo("B");
+        assertThat(sent.toString()).doesNotContain(a.getEmail(),b.getEmail(),"password");
+        jdbc.update("update users set nickname='새 이름' where id=?",b.getId());
+        var inbox=json(get("/api/v1/interests/inbox"),b,200).get("items").get(0);
+        assertThat(inbox.get("recipientNickname").asText()).isEqualTo("새 이름");
+        assertThat(inbox.get("id").asText()).isEqualTo(id.toString());
+        assertThat(json(get("/api/v1/interests/inbox"),c,200).get("items")).isEmpty();
+    }
     @Test void sentInboxAndPendingUniquenessIncludeReverseDirection() throws Exception {
         var id=interest(a,b);
         json(post("/api/v1/interests").contentType("application/json").content("{\"recipientId\":\""+a.getId()+"\"}"),b,409);

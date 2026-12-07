@@ -25,6 +25,7 @@ export class ApiError extends Error {
   }
 }
 export interface TunitApi {
+  social: import("./social").SocialApi;
   me(): Promise<User | null>;
   signup(input: {
     email: string;

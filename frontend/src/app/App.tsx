@@ -33,7 +33,8 @@ import {
   InterestList,
   Connections,
 } from "../features/interests/Interests";
-import { Follow, Share, Roadmap } from "../features/social/Social";
+import { Share } from "../features/social/Social";
+import { Follow, Chat, Playlist, Feed } from "../features/social/Collaborative";
 
 function Protected({ requireTaste = true }: { requireTaste?: boolean }) {
   const session = useSession(),
@@ -213,13 +214,13 @@ export default function App() {
                 <Route path="share/:userId" element={<Share />} />
                 <Route
                   path="chat/:connectionId"
-                  element={<Roadmap kind="chat" />}
+                  element={<Chat />}
                 />
                 <Route
                   path="playlist/:connectionId"
-                  element={<Roadmap kind="playlist" />}
+                  element={<Playlist />}
                 />
-                <Route path="feed" element={<Roadmap kind="feed" />} />
+                <Route path="feed" element={<Feed />} />
               </Route>
               <Route path="*" element={<Navigate to="/landing" replace />} />
             </Route>

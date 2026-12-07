@@ -1,98 +1,43 @@
-# 개발 가이드
+# 개발·검증 가이드
 
-[문서 안내](README.md) · [아키텍처](architecture.md) · [API 계약](api-spec.md)
+[루트 README](../README.md)에 Java21·Node20.19+·PostgreSQL16 설치 전제와 실제 실행 명령을 모았다. 현재 위치와 무관하게 저장소 루트를 기준으로 실행한다. 실제 비밀값은 환경변수/보호 파일에 주입한다.
 
-## 설치와 명령
+## 모드와 계정
 
-Node 20.19 이상과 npm을 사용하며 모든 명령은 저장소 루트에서 실행한다.
+- 기본 `npm run dev`는 디자인용 mock. mock의 계정/선호는 브라우저 로컬 데이터다.
+- 실제 기능은 `VITE_API_MODE=http`와 local Spring/전용 DB를 사용한다. 가입 후 별도 로그인이다.
+- 가상 `@example.test` 이메일과 전용 비밀번호로 두 계정을 만든다. 각각5명·10곡·GENRE/MOOD1~3개를 저장하고 공개로 전환한다.
+- 추천 → 관심 → 상대 수락 → 연결 → 채팅/공동 목록, 공개 프로필 팔로우 → 피드/좋아요/댓글 순서로 확인한다.
+- 공개 JCloud는 별도 `assessment-http` 프로필과 테스트 계정이다. 이번 로컬 확장을 아직 반영하지 않았다.
+
+## 자동 검사
 
 ```sh
-npm ci
+bash backend/scripts/test-postgres.sh
 npm test
 npm run build
+node contracts/generate-types.mjs --check
 ```
 
-`npm test`는 Vitest를 한 번 실행하고 종료한다. `npm run build`는 TypeScript 검사 후 `frontend/dist/`에 정적 산출물을 만든다. 둘 다 개발 서버를 상시 실행하지 않는다. GitHub Actions의 프론트 검사도 이 명령을 사용한다.
+백엔드 스크립트는 기존 환경의 DB_URL을 사용하지 않고 자체 임시 SCRAM PostgreSQL을 생성한다. 테스트 fixture 초기화·실패 주입은 이 DB에서만 수행한다. 작업 끝에 자신이 시작한 클러스터만 제거한다.
 
-화면을 실행하기로 한 사용자가 직접 개발 서버를 시작한다.
+검증 대상은 입력/권한/개인정보·상태 경합·FK/UNIQUE·트랜잭션 롤백·Flyway 재적용·API/타입 계약이다. 테스트 성공을 외부 공급자나 브라우저 성공으로 대신하지 않는다.
+
+## 실제 브라우저 통합 검사
+
+`scripts/verify-social-browser.py`는 **검증 전용** PostgreSQL·Spring·Vite를 임의 loopback 포트로 띄워 검수 카탈로그를 적재하고 Playwright로 화면과 API를 연결한다. 기존 개발 DB/5173/8080/JCloud를 재시작하지 않는다. 자신이 시작한 프로세스는 finally에서 종료한다. JDK21·PostgreSQL 개발 도구·빌드된 JAR·Chrome·Playwright가 필요하다.
 
 ```sh
-npm run dev
+# 선택: 설치된 Playwright 모듈 경로를 지정하거나 Node에 playwright를 준비
+# export TUNIT_PLAYWRIGHT_MODULE=/absolute/path/to/playwright
+# export TUNIT_CHROME_PATH=/absolute/path/to/chrome
+python3 scripts/verify-social-browser.py
 ```
 
-접속 주소는 Vite 출력으로 확인한다. 브라우저 루트는 `/#/landing`으로 이어지고, `/#/home`은 로그인·취향 완료가 필요하다.
+증거는 `docs/verification/2026-12-08/`와 `docs/report-assets/`의 설명된 캡처에 기록한다. 실제 사용자 데이터는 넣지 않는다. 프론트 오류가 보이거나 API와 DB 상태가 다르면 PASS로 기록하지 않는다.
 
-## 번호 사본 재발 검사
+## 수정과 배포
 
-같은 폴더에 Git이 관리하는 원본과 `Controller 2.java`·`V1__schema 2.sql` 같은 번호 사본이 생기면 아래 명령으로 확인한다. 파일 내용/해시는 읽지 않고 이름과 원본 존재 여부만 검사한다. 파일을 삭제·이동·수정하거나 Git에 추가하지 않는다.
+OpenAPI를 바꾸면 `node contracts/generate-types.mjs`로 타입을 생성한다. V1~V4를 고치지 않고 새 변경은 V5 이후 migration으로 더한다. 이번 V5는 기존 UUID·계정·선호를 수정하지 않는다.
 
-```sh
-npm run check:copies
-npm run check:copies -- --json
-npm run test:copies
-```
-
-검사 종료 코드는 정상0·사본 후보 발견1·Git/폴더 조회 오류2다. 번호 없는 원본이 Git에 등록돼 있고 실제로 존재하는 소스/설정/문서 파일을 대상으로 한다. `Scene2.tsx`나 원본이 없는 번호 파일·이미지 변형 파일을 일괄 금지하지 않는다. node_modules/build/.preview를 전체 탐색하지 않는다.
-
-프론트 `dev`·`test`·`build`의 npm 사전 단계에서 자동 실행한다. 루트 명령과 frontend 폴더에서 직접 실행하는 명령 모두 해당한다. 사본이 남아 있으면 Vite/Vitest/TypeScript 실행 전에 멈춰 경로를 알려준다. 초기163개 사본은 사용자 승인 후 .preview/numbered-copies-2026-11-27-mkthkxfm의 files/로 분리했다. 원본 경로/대응 파일/이전 비교 결과는 같은 폴더의 manifest.json·prior-comparison.json에 보존한다. 백업은 기존 .preview/ 제외 규칙으로 Git에 포함하지 않는다. 정리 후 검사0/개발 테스트·빌드가 통과했으며, 재발하면 다시 종료1로 중단한다. 전체를 무작정 삭제하거나 `.gitignore`로 감추지 말고 내용 비교/백업 후 정리한다. 검사기는 무시된 소스 사본도 찾는다.
-
-GitHub Actions는 검사기 자체 테스트와 기존 npm test/build를 통해 이를 검사한다. 로컬 Git 훅·상시 감시·자동 삭제·동기화·개발 서버를 설치/실행하지 않는다. Git GUI 커밋 자체를 차단하는 훅은 아니므로 커밋 전에도 `npm run check:copies`를 실행한다. 백엔드만 직접 실행할 때도 저장소 루트에서 이 명령을 먼저 사용할 수 있다. Gradle 실행에 Node 의존성을 강제로 추가하지 않았다.
-
-사본을 생성한 프로그램 자체는 확인되지 않았다. 바탕화면에서 파일 동기화 관리 메타데이터가 확인됐지만 특정 서비스가 원인이라는 증거는 아니다. [Apple의 Desktop/Documents 동기화 안내](https://support.apple.com/en-us/109344)처럼 바탕화면 동기화를 사용하는 환경이라면 추후 동기화 범위/작업 경로를 검토할 수 있다. 이번에는 사용자 선택에 따라 프로젝트 위치와 계정/동기화 설정을 유지한다.
-
-## 로그인해서 화면 확인
-
-1. VS Code 터미널에서 프로젝트 루트로 이동한 뒤 `npm run dev`를 실행한다.
-2. 터미널에 출력된 `Local:` 주소를 연다. 다른 프로젝트가 기본 포트를 사용 중일 수 있으므로 출력된 실제 주소를 사용한다.
-3. 상단 로그인 또는 시작하기를 누른다. 처음 사용하는 경우 회원가입 탭에서 닉네임·테스트용 이메일·8자 이상 비밀번호를 입력하고 로컬 체험 안내를 확인한다.
-4. 아티스트 5개·곡 10개·장르와 무드를 선택하면 개인 Home과 나머지 화면을 볼 수 있다.
-
-미리 제공된 공용 로그인 계정은 없다. 기본 mock 모드에서는 프론트만 실행하면 가입·로그인할 수 있으며, 별도 백엔드·DB 실행이나 실제 이메일 인증은 필요하지 않다. 실행한 서버는 터미널의 `Ctrl+C`로 종료한다. 의존성 누락 오류가 나면 루트에서 `npm ci`를 한 번 실행한 후 다시 시작한다.
-
-## 기본 로컬 모드
-
-기본값은 `VITE_API_MODE=mock`이다. 계정·취향·초대·요청은 같은 출처의 브라우저 저장소에만 존재한다. 초기 추천 사용자는 없고, 음악 선택용 예시 메타데이터만 있다. 음악이 없으면 직접 추가할 수 있다.
-
-| 저장 위치      | 키                           | 용도                              |
-| -------------- | ---------------------------- | --------------------------------- |
-| localStorage   | `tunit-browser-demo-v1`      | 계정·카탈로그·취향·초대·관심·연결 |
-| sessionStorage | `tunit-browser-demo-session` | 탭별 로컬 로그인 상태             |
-| sessionStorage | `tunit-brand-intro-v2`       | 이전 인트로 표시 보존; 현재 스플래시는 사용하지 않음        |
-| localStorage   | `tunit-follow-{userId}`      | P1 계정별 로컬 팔로우             |
-
-기존 `tunit-profile`과 이전 `tunit-brand-intro-v1` 표시는 덮어쓰거나 삭제하지 않는다. 체험용 비밀번호는 PBKDF2 단방향 값으로 보관하지만 브라우저 데이터는 서버 인증 경계가 아니다. 실제 서비스의 비밀번호는 입력하지 않는다.
-
-앱을 열거나 새로고침하면 약3초4컷 스플래시가 재생되며 내부 페이지 이동에는 반복하지 않는다. 기존 세션 저장 표시는 재생 여부에 사용하지 않는다. 건너뛰기/Escape/바로 시작하기와 OS 동작 줄이기를 지원한다.
-
-## 두 계정으로 흐름 확인
-
-1. 계정 A로 가입하고 아티스트·곡·장르·무드를 입력한다. 혼자 탐색은 비공개로도 가능하다.
-2. 친구 비교를 체험하려면 취향 공개를 켜고 초대 화면에서 비교에 동의한 뒤 링크를 복사한다.
-3. My Taste에서 로그아웃하고 같은 브라우저에서 계정 B를 가입한다. B도 취향 입력·공개 설정을 마친다.
-4. 초대 링크로 돌아가 비교에 동의하면 두 계정의 궁합을 확인할 수 있다.
-5. 상대 공개 프로필에서 관심을 보내고, 보낸 계정에서는 취소, 받은 계정에서는 수락·거절을 확인한다.
-6. 취향 수정·삭제·비공개 후 다시 조회해 추천·비교 반영을 확인한다.
-
-한 명만 가입한 상태에서 후보 0명은 정상이다. 다른 탭에서 변경한 내용은 상태 확인 버튼이나 재진입으로 갱신한다. 탭을 복제하면 로그인 상태가 복사될 수 있으므로 어느 계정인지 먼저 확인한다.
-
-다른 기기·시크릿 창·브라우저·포트는 저장소를 공유하지 않는다. 로컬 초대가 다른 기기에서 동작하는 것으로 검증하지 않는다. 외부 듣기는 음악 검색을 새 탭으로 열며 앱 안에서 음원을 재생하지 않는다.
-
-## 환경변수와 Spring HTTP 모드
-
-예시는 [frontend/.env.example](../frontend/.env.example)에 있다. Spring P0 API와 어댑터가 구현됐다. 사용자가 별도 DB/카탈로그를 준비한 뒤 개인 `frontend/.env.local`에 다음 공개값을 설정한다.
-
-```dotenv
-VITE_API_MODE=http
-VITE_API_BASE_URL=/api/v1
-VITE_APP_NAME=TUNIT
-```
-
-`VITE_` 값은 브라우저에서 보이므로 키·DB 비밀번호를 넣지 않는다. 실제 `.env*`는 Git에서 제외하고 `.env.example`만 공유한다.
-
-로컬 `/api` 프록시는 `127.0.0.1:8080`을 향한다. 운영 환경도 같은 출처 `/api`를 Spring으로 전달하는 구성을 전제로 한다. HTTP 실패를 mock 성공으로 바꾸지 않으며 서버가 없으면 연결 오류를 표시한다. 세션·CSRF 요청 규격은 [API 계약](api-spec.md)에 있다.
-
-HTTP 모드는 가입 후 별도 로그인하고, 사용자 음악 직접 추가·관심 한마디를 제공하지 않는다. DB에 음악/태그가 없으면 실제 빈 목록을 표시한다. 공급자·시드·데모 계정을 자동 생성하지 않는다. 기본 mock 설정과 실제 환경 파일은 이번 작업에서 바꾸지 않았다. 서버 실행과 개발 DB 반영은 사용자가 선택해 수행한다.
-
-## 보존과 복구 범위
-
-기존 앱과 중단된 구현은 로컬 `.preview/`에 보존되어 있으며 Git에 포함하지 않는다. 따라서 새로 clone한 환경에는 이 백업이 없다. 디자인 참고 원본과 현재 정적 자산은 저장소에 포함한다.
+커밋/푸시/병합/배포는 별도 승인 범위다. 채점 재배포 절차는 [운영 안내](../deploy/jcloud/assessment/README.md), 브랜치는 [Git 흐름](git-workflow.md)을 따른다.

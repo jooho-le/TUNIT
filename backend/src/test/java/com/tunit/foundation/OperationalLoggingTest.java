@@ -25,7 +25,12 @@ class OperationalLoggingTest {
         for(int i=0;i<500;i++)logger.info("requestId=00000000-0000-4000-8000-000000000001 method=GET path=/api/unmatched status=200 durationMs={} errorCode=null",i);
         logger.error("API failure exceptionType=RuntimeException",new IllegalStateException("PRIVATE_EXCEPTION_CANARY"));
         Thread.sleep(700);
-        appender.stop();rolling.stop();context.stop();
+        appender.stop();rolling.stop();
+        // Compression and retention are asynchronous. Check the cap after the real
+        // retention pass completes, not after an arbitrary sleep racing its last archive.
+        rolling.getTimeBasedFileNamingAndTriggeringPolicy().getArchiveRemover()
+            .cleanAsynchronously(Instant.now()).get(5,java.util.concurrent.TimeUnit.SECONDS);
+        context.stop();
         long archived;
         try(var paths=Files.list(directory)){archived=paths.filter(p->p.toString().endsWith(".gz")).mapToLong(p->{try{return Files.size(p);}catch(Exception e){throw new RuntimeException(e);}}).sum();}
         assertThat(archived).isLessThanOrEqualTo(4096);

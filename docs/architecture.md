@@ -1,57 +1,41 @@
-# 아키텍처와 구현 범위
+# 현재 아키텍처와 책임
 
-[문서 안내](README.md) · [개발 가이드](development.md) · [API 계약](api-spec.md)
+2026-12-08 코드 기준. 공개 JCloud는 이전 핵심 기능 버전이며 이번 확장 코드의 배포 완료를 의미하지 않는다.
 
-## 전체 구성
+```mermaid
+flowchart LR
+ B[React / TypeScript] -->|같은 출처 쿠키 + CSRF| V[Vite 개발 프록시 또는 Nginx]
+ V --> S[Spring Security 세션 인증]
+ S --> C[Controller / DTO 검증]
+ C --> T[Service / 권한·정책·트랜잭션]
+ T --> J[JPA / Repository / EntityManager]
+ J --> P[(PostgreSQL)]
+ F[Flyway V1~V5] --> P
+ T --> L[제한된 외부 검색 / 후보 캐시 / resolve]
+ A[명시적 관리자 CLI / 검수 manifest] --> P
+```
 
-React는 기본 로컬 mock과 같은 출처 Spring HTTP 어댑터를 제공한다. 2026-11-27 기준 Spring·PostgreSQL에 인증/취향 및 검색·분석·추천·초대·관심·연결 해제까지 30개 HTTP 작업을 구현했다. API 계약/DOM과 실제 Spring+임시 DB를 각각 검증했으며 브라우저→HTTP→DB 전체 실행·JCloud 배포는 미검증이다. [Notion 26문서 대조](notion-p0-implementation-review.md)를 기준으로 한다.
+- `frontend/src/app`: 라우트·세션·보호 화면. UI 차단과 별도로 서버가 모든 권한을 재검사한다.
+- `frontend/src/api`: OpenAPI 생성 wire 타입 → HTTP 어댑터 → 화면 모델. mock은 디자인 체험용 별도 저장소. 확장 기능은 실제 서버만 사용한다.
+- `backend/.../auth,config`: BCrypt·세션 고정 방어·CSRF·환경 정책. 불필요한 익명 request cache는 사용하지 않는다.
+- `taste,match,invitation,interest,connection`: 취향5/10/태그, 규칙 기반 추천, 초대/관심 상태 전이.
+- `social`: 공개 팔로우, 연결 기반 채팅/공동 목록, 공개 피드/좋아요/댓글. 스칼라 UUID 모델을 사용하고 SQL FK로 참조 무결성을 유지한다. Entity를 API로 직렬화하지 않는다.
+- `music,catalog`: 기존 UUID를 재사용하는 검수 적재·안전한 이미지 링크·공급자 장애 격리. 표시권이 없는 표지는 null이다.
+- `contracts`: 55개 작업의 OpenAPI 정본과 TypeScript 생성기. Controller 경로·공개 DTO 계약을 검사한다.
+- `deploy`: 운영/채점 환경·systemd/Nginx·재배포/백업. 개발 서버와 운영 DB를 테스트 대상으로 사용하지 않는다.
 
-| 경로                                 | 책임                                                               |
-| ------------------------------------ | ------------------------------------------------------------------ |
-| `frontend/src/app/`                  | 앱 시작·HashRouter·세션 표시·보호 경로                             |
-| `frontend/src/pages/`                | 로그인 후 Home                                                     |
-| `frontend/src/features/`             | landing·auth·taste·matching·discovery·invitations·interests·social |
-| `frontend/src/api/`                  | 공통 뷰 모델·OpenAPI 생성 타입·mock/HTTP·오류 처리                               |
-| `frontend/src/components/`, `hooks/` | 공통 UI·데이터 로딩·스크롤 모션                                    |
-| `frontend/src/styles/`               | 공통 토큰·기능 화면·랜딩 스타일                                    |
-| `backend/`                           | Spring Boot·14개 Entity/Repository·V1/V2/V3·P0 서비스·세션/CSRF·DB 검사 |
-| `contracts/`                         | 현재 OpenAPI·TypeScript 생성기·초기 계약 보존본                                                       |
-| `deploy/`                            | JCloud 프록시 예시                                                 |
+## 일관성과 확장 정책
 
-## 데이터와 요청
+관심 수락은 요청 ACCEPTED와 연결 INSERT가 같은 트랜잭션이다. 사용자 쌍을 PostgreSQL UUID 순서로 잠그고 요청을 잠가 교착과 중복을 줄인다. 채팅 전송·공동 목록 변경도 같은 순서로 잠근 뒤 현재 연결을 다시 확인한다. 연결 해제 후 보존된 room/playlist는 접근 권한의 근거가 될 수 없다.
 
-[공통 인터페이스](../frontend/src/api/types.ts)를 [mock](../frontend/src/api/mock.ts)과 [HTTP](../frontend/src/api/http.ts)가 구현한다. 기능 화면은 이 인터페이스로 데이터를 다룬다. P1 팔로우는 계정별 로컬 저장을 직접 처리하며 HTTP 모드에서는 미연동 상태다.
+연결 키는 메시지/공동 목록에 보존하되 `connections` 삭제에 연쇄 삭제되지 않는다. 재연결은 새 UUID이므로 과거 대화를 자동 공개하지 않는다. 메시지는 `(room,sender,clientMessageId)` UNIQUE로 응답 유실 재전송을 멱등 처리한다. 다른 본문으로 같은 키를 쓰면409다.
 
-기본 모드에는 예시 사용자·요청·연결이 없다. 직접 가입하고 저장한 취향만 비교한다. 예시 카탈로그는 선택 UI용 제목·아티스트·추상 아트이며 음원이나 실제 앨범 이미지를 수집하지 않는다. 저장 키와 체험 방법은 [개발 가이드](development.md)에 모았다.
+피드는 작성자 자신의 글 또는 활성·공개 프로필의 글만 보여준다. 글/댓글 수정·삭제는 작성자만 가능하고 좋아요는 사용자·글 쌍 UNIQUE다. 글 삭제는 해당 좋아요·댓글만 함께 삭제한다. 공개 설정 변경은 다음 조회부터 적용된다. 연결/피드 쓰기는 상대/작성자 사용자 잠금 후 수행해 공개 설정 변경과 순서를 맞춘다.
 
-취향 입력을 바꾸면 이후 조회에서 추천·공개 비교를 다시 계산한다. 다른 탭의 화면을 지속적으로 동기화하는 작업은 없다. HTTP 모드는 매칭·비교 때 서버가 완료/공개/동의를 재확인한다. 추천 결과를 영속 캐시하지 않는다. 선택용 카탈로그만 어댑터 메모리에 두며 로그인/로그아웃 때 비운다. 목록 로딩은 최초 응답 기준 최대 200페이지로 제한한다.
+## 보안과 운영 경계
 
-## 로컬 디자인 체험 정책
+prod는 HTTPS와 Secure 쿠키를 강제한다. 승인된 채점 HTTP 환경만 별도 DB/포트/쿠키/종료 시각과 가상 이메일 제한을 둔다. BCrypt·세션·CSRF·소유권 검사는 양쪽에서 유지한다. 공개 HTTP의 전송 기밀성은 제공하지 못한다. DB와 Spring은 loopback이며 공개 접근은 Nginx를 거친다.
 
-| 항목        | 기준                                          |
-| ----------- | --------------------------------------------- |
-| 취향 완성   | 아티스트 5개·곡 10개·장르/무드 각각 1개 이상  |
-| 장르·무드   | 각각 최대 3개, 입력 단계별 부분 저장 허용     |
-| 공개        | 기본 false, 혼자 탐색은 비공개로 이용 가능    |
-| 기본 유사도 | 아티스트 Jaccard 40% + 곡 30% + 장르·무드 30% |
-| AI          | 호출·임베딩 미구현, 기본 규칙 프로필 사용     |
+검색·추천은 기존 카탈로그/선호를 유지한다. 유사도는 아티스트 Jaccard30%·곡 Jaccard30%·장르 cosine40%, 누락 특징은 가중치 재정규화한다. AI 호출·성공 확률이 아니다. 대규모 추천 최적화, 실시간 푸시, 이미지 권리 자동 취득은 제공하지 않는다. 대화는 명시적 새로고침과 페이지 조회이며 상시 작업을 추가하지 않았다.
 
-선택 개수는 서버에서도 승인됐다. 위 추천식은 기존 mock 체험 기준이다. **Spring은 아티스트30%·곡30%·장르40%** 초기 가설을 사용하고 누락 특징은 재정규화한다. 초대24시간·재신청 허용 등 승인한 서버 정책은 [상태 규칙](state-transitions.md)을 따른다. 분석 로딩은 UI 연출이며 실제 서버 AI 작업이 아니다.
-
-## 라우팅과 랜딩
-
-정적 호스팅에서도 경로에 직접 진입할 수 있도록 HashRouter를 사용한다. 화면 URL은 `/#/home` 형식이고 API 주소는 hash와 무관한 `/api/v1`이다. 앱 메뉴는 Home·Discover·Music·My Taste이며 공통 상단 메뉴와 데스크톱·모바일 공통 하단 릴을 제공한다. 랜딩의 릴은 스크롤 챕터, 로그인 후에는 앱 경로에 연결된다.
-
-앱 시작/새로고침은 약3초4컷 전체 화면 스플래시를 먼저 표시하고 원래 경로로 이어진다. 내부 이동에는 반복하지 않으며 OS 동작 줄이기에서는 생략한다. 기존 계정·세션 저장값은 지우지 않는다. 공개 랜딩은 세션 조회와 독립적으로 표시한다. 시작 CTA만 `/start`에서 인증·취향 상태를 확인한다. 컴포넌트 분리와 실제 인트로 범위는 [화면 지도](screens.md#s01-랜딩), 시각 기준은 [DESIGN.md](../DESIGN.md)에 있다.
-
-공통 스크롤 모션은 늦게 마운트된 장면도 등록하고 스크롤·크기 변경 시 RAF로 CSS 변수를 갱신한다. 랜딩 반복 모션은 viewport/탭 상태에 따라 멈추며, 정리 시 observer·이벤트·예약 프레임을 해제한다. 새 애니메이션 라이브러리·오디오 자동 재생·장기 타이머는 추가하지 않았다.
-
-## 백엔드와 배포 경계
-
-백엔드는 Java21·Spring Boot4.1.2·Gradle9.5.1, PostgreSQL16이다. DDL은 Flyway V1/V2/V3, Hibernate는 validate다. 취향 쓰기는 사용자 행 잠금, 관심/연결/초대 쓰기는 정렬한 사용자 쌍 잠금 후 업무 행 잠금을 사용한다. 수락 상태와 연결 INSERT는 같은 트랜잭션이며 실제 DB 오류로 롤백을 검사했다. 조회는 DTO를 반환하고 DB를 변경하지 않는다.
-
-등록 DB만 검색하고 개인 장르는 선택/아티스트/곡 출처별 정규화로 계산한다. 추천·발견은 현재 소규모 등록 데이터를 메모리에서 계산하므로 대규모 부하·N+1 최적화는 후속이다. 외부 링크는 검토한 HTTPS 호스트 허용 목록만 반환하며 기본은 null이다. 외부 공급자 호출·AI·시드 데이터·백그라운드 동기화가 없다.
-
-현재 HTTP 어댑터는 UUID/페이지/취향 세 배열/설정 PATCH 및 초대 complete 계약에 맞춰 변환한다. 실제 개발 DB와 카탈로그 준비, 브라우저 쿠키·HTTPS·Nginx/JCloud 전체 동작은 별도 검증이 필요하다. [백엔드 안내](../backend/README.md)·[배포 안내](../deploy/README.md)를 참고한다. 이번 임시 테스트 DB는 종료·삭제했고 상시 서버는 시작하지 않았다.
-
-외부 음악의 관리자 CLI·오프라인50곡 시드·별도 사진6명 manifest는 opt-in이다. 사용자 GET은 계속 DB만 조회한다. V3 artist image_url과 사진 출처 페이지의 상세는 [사진 구현 대조](artist-photo-implementation-review.md)를 따른다. 기존 본문의 ‘외부 공급자/시드 없음’은 자동 동작 없음의 의미이며 수동 관리자 도구까지 없다는 뜻은 아니다.
+원본 디자인/3색·글자 크기·기존 API 기능은 보존하고 확장 화면에 기존 토큰과 스타일을 재사용한다.

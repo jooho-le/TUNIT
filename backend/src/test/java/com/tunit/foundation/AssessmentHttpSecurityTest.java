@@ -47,7 +47,7 @@ class AssessmentHttpSecurityTest extends FoundationIntegrationTest {
         mvc.perform(post("/api/v1/auth/signup").session((MockHttpSession) token.getRequest().getSession(false)).header("Host", "s.jedutools.io:23107")
             .header(csrf.get("headerName").asText(), csrf.get("token").asText()).contentType("application/json")
             .content(mapper.writeValueAsString(Map.of("email",email,"password","Assessment-test-password","nickname","가상"))))
-            .andExpect(status().isBadRequest());
+            .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("ASSESSMENT_EMAIL_REQUIRED"));
         assertThat(users.existsByEmailIgnoreCase(email)).isFalse();
     }
 }

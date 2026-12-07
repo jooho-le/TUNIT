@@ -1,3 +1,4 @@
+import { createSocialApi } from "./social";
 import { createHttpClient } from "./client";
 import { ApiError, type TunitApi } from "./types";
 import type { Artist, Track, Match, Profile, Taste, Invitation, User } from "../types";
@@ -76,6 +77,7 @@ export function createHttpApi(): TunitApi {
   const uncertain = (error: unknown) => error instanceof ApiError && (error.status === 0 || error.status >= 500 || error.status === 409);
   const sameIds = (a: string[], b: string[]) => a.length === b.length && new Set(a).size === a.length && a.every(id => b.includes(id));
   return {
+    social: createSocialApi(request),
     me,
     signup: async input => { const result = await post<Wire.SignupResponse>("/auth/signup", input); resetCsrf(); return result; },
     login: async input => { const user = await post<Wire.AuthUserResponse>("/auth/login", input); resetCsrf(); catalogPromise = null; return user; },
@@ -154,11 +156,11 @@ export function createHttpApi(): TunitApi {
       if (note) throw new ApiError(400, "현재 관심 요청은 한마디 없이 전송됩니다.", "INVALID_INPUT");
       const user = await own();
       const result = await post<Wire.InterestResponse>("/interests", { recipientId });
-      return { ...result, senderName: user.nickname, recipientName: "상대", note: "" };
+      return { ...result, senderName: result.senderNickname || user.nickname, recipientName: result.recipientNickname || "상대", note: "" };
     },
     interests: async kind => {
       const [user, rows] = await Promise.all([own(), all<Wire.InterestResponse>(`/interests/${kind}`)]);
-      return rows.map(row => ({ ...row, senderName: row.senderId === user.id ? user.nickname : "상대", recipientName: row.recipientId === user.id ? user.nickname : "상대", note: "" }));
+      return rows.map(row => ({ ...row, senderName: row.senderId === user.id ? user.nickname : row.senderNickname || "상대", recipientName: row.recipientId === user.id ? user.nickname : row.recipientNickname || "상대", note: "" }));
     },
     actOnInterest: async (id, action) => {
       try { return await post<Wire.InterestActionResponse>(`/interests/${encodeURIComponent(id)}/${action}`); }

@@ -21,6 +21,12 @@ public record ApiErrorResponse(String code, String message, List<FieldErrorDetai
         if(value.equals("/api/v1/invitations")) return value;
         if(value.matches("/api/v1/(matches|connections)/[^/]+")) return value.substring(0,value.lastIndexOf('/'))+"/{id}";
         if(value.matches("/api/v1/interests/[^/]+/(accept|reject|cancel)")) return "/api/v1/interests/{id}/"+value.substring(value.lastIndexOf('/')+1);
+        if(value.matches("/api/v1/(follows|posts)")) return value;
+        if(value.matches("/api/v1/follows/[^/]+")) return "/api/v1/follows/{id}";
+        if(value.matches("/api/v1/connections/[^/]+/(messages|playlist)(?:/tracks/[^/]+)?"))
+            return value.endsWith("/messages") ? "/api/v1/connections/{id}/messages" : value.contains("/tracks/") ? "/api/v1/connections/{id}/playlist/tracks/{id}" : "/api/v1/connections/{id}/playlist";
+        if(value.matches("/api/v1/posts/[^/]+(?:/(likes|comments)(?:/[^/]+)?)?"))
+            return value.contains("/comments/") ? "/api/v1/posts/{id}/comments/{id}" : value.endsWith("/comments") ? "/api/v1/posts/{id}/comments" : value.endsWith("/likes") ? "/api/v1/posts/{id}/likes" : "/api/v1/posts/{id}";
         return "/api/unmatched";
     }
 }
