@@ -1,33 +1,189 @@
-# TUNIT
+<p align="center">
+  <img src="docs/assets/readme/cover.svg" alt="TUNIT — 같은 취향에서, 새로운 연결로." width="100%" />
+</p>
 
-음악 취향으로 사람을 발견하고 연결하는 **1인 웹서비스 프로젝트**. React + TypeScript + Vite, Java 21 + Spring Boot + Spring Security + JPA, PostgreSQL + Flyway를 사용합니다.
+<h3 align="center">좋아하는 음악을 고르면, 닮은 취향의 사람과 이어집니다.</h3>
 
-**2026-12-08 코드 상태:** 인증·취향·추천·초대·관심·연결과 팔로우·음악 대화·공동 플레이리스트·피드/좋아요/댓글. 서버 55개 HTTP 작업, Flyway V1~V5·22개 테이블입니다. 확장 기능은 실제 HTTP 모드를 사용하며 브라우저 mock에는 서버 저장을 흉내 내지 않습니다. 최신 결과와 환경 구분은 [검증 기록](docs/test-results.md)을 확인합니다.
+<p align="center">
+  나를 닮은 음악을 모으고, 공통된 취향을 발견하고, 함께 들을 이야기를 나눕니다.<br />
+  <strong>음악 취향 기반 소셜 웹서비스 · TUNIT</strong>
+</p>
 
-## 공개 채점 환경
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-171717?style=flat-square&amp;logo=react&amp;logoColor=FFF21A" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-171717?style=flat-square&amp;logo=typescript&amp;logoColor=A66BFF" alt="TypeScript 5.7" />
+  <img src="https://img.shields.io/badge/Vite-6-171717?style=flat-square&amp;logo=vite&amp;logoColor=FFF21A" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Java-21-171717?style=flat-square" alt="Java 21" />
+  <img src="https://img.shields.io/badge/Spring_Boot-4.1.2-171717?style=flat-square&amp;logo=springboot&amp;logoColor=A66BFF" alt="Spring Boot 4.1.2" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-171717?style=flat-square&amp;logo=postgresql&amp;logoColor=FFF21A" alt="PostgreSQL 16" />
+</p>
 
-- **접속:** http://s.jedutools.io:23107/ (별도 `assessment-http` 프로필·DB)
-- **공개된 버전:** `f7f7363`에 대응하는 기존 핵심 기능. 이번 12/8 확장 변경은 아직 배포하지 않았습니다.
-- **계정:** `grader-a@example.test`, `grader-b@example.test`. 비밀번호는 GitHub/보고서에 싣지 않고 별도 채점 전달 경로를 사용합니다. 서버의 보호 파일은 `/etc/tunit/assessment-accounts.json`입니다.
-- 가입은 `@example.test` 가상 이메일만 허용합니다. 실제 개인정보·재사용 비밀번호를 입력하지 않습니다.
-- 확인 순서: 가입/로그인 → 아티스트5·곡10·장르/무드 각1~3 → 취향 완료·공개 → 추천/상대 프로필 → 관심 요청 → 다른 계정의 수락 → 내 연결. 두 계정은 별도 브라우저 컨텍스트로 확인합니다.
-- 종료: **2026-12-21 23:59:59 KST**. 채점 일정 변경 시 명시적으로 연장해야 합니다.
-- HTTP는 암호화되지 않습니다. 이 환경에서만 Secure=false이며 BCrypt·세션·접근 권한·CSRF는 유지합니다. prod DB와 HTTPS/Secure 정책은 분리·보존합니다.
-- [실행·재배포·복구](deploy/jcloud/assessment/README.md) / [HTTPS 전환](deploy/jcloud/README.md)
+<p align="center">
+  <a href="#서비스-소개">소개</a> ·
+  <a href="#화면-미리보기">화면</a> ·
+  <a href="#취향에서-연결까지">사용 흐름</a> ·
+  <a href="#시스템-구조">아키텍처</a> ·
+  <a href="#로컬에서-실행하기">실행하기</a> ·
+  <a href="#문서-모아보기">문서</a>
+</p>
 
-## 소스와 준비 도구
+<p align="center">
+  <a href="http://s.jedutools.io:23107/"><strong>채점용 서비스 ↗</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="docs/report.pdf">최종 보고서 PDF ↗</a>
+  <br /><sub>공개 주소는 기존 핵심 기능 버전입니다. 가상 계정만 사용하는 과제용 HTTP 환경입니다.</sub>
+</p>
 
-개발 통합은 `dev`, `main`은 빈 기준선입니다. 저장소 첫 화면이 비어 있다면 **dev를 선택**합니다. 브랜치/최종 SHA 변경·푸시는 사용자가 별도로 결정합니다.
+---
+
+## 서비스 소개
+
+**TUNIT은 음악 취향을 나만의 프로필로 만들고, 그 취향을 사람 사이의 연결로 이어주는 1인 프로젝트입니다.**
+
+좋아하는 아티스트와 곡을 직접 고릅니다. 공통 음악과 장르를 바탕으로 상대를 발견하고, 관심을 주고받은 뒤 대화와 공동 플레이리스트로 함께 듣는 경험을 만듭니다.
+
+<table width="100%">
+  <tr>
+    <td width="33%" valign="top"><img src="docs/assets/readme/feature-taste.svg" alt="취향을 고르다 — 레코드와 취향 카드 그래픽" width="100%" /></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/feature-discover.svg" alt="닮은 사람을 찾다 — 두 취향이 겹치는 그래픽" width="100%" /></td>
+    <td width="33%" valign="top"><img src="docs/assets/readme/feature-connect.svg" alt="음악으로 이어지다 — 파형과 대화 그래픽" width="100%" /></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>나를 닮은 취향</strong><br />아티스트 5명·곡 10곡과 장르·무드를 모아 내 취향을 정리합니다.</td>
+    <td valign="top"><strong>발견의 근거가 보이는 추천</strong><br />공통곡·아티스트·장르를 보고 닮은 점과 새로운 음악을 살펴봅니다.</td>
+    <td valign="top"><strong>함께 듣는 관계</strong><br />관심을 수락한 두 사람은 대화하고, 같은 목록에 곡을 담습니다.</td>
+  </tr>
+</table>
+
+공개 범위는 사용자가 정합니다. 팔로우는 공개 취향을 구독하는 기능이고, 관심 요청을 수락한 연결과는 별개입니다. 음악 피드에서는 글·곡·좋아요·댓글로 취향을 나눌 수 있습니다.
+
+## 화면 미리보기
+
+**현재 서비스의 실제 화면입니다.** 첫 화면은 기존 공개 채점 환경, 나머지는 최신 코드의 실제 Spring·PostgreSQL·Chrome 검증 화면입니다.
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top"><strong>01 · My Taste</strong><br /><sub>내 취향과 선택한 음악 · 기존 공개 버전</sub><br /><br /><a href="docs/report-assets/public-my-taste.png"><img src="docs/report-assets/public-my-taste.png" alt="공개 채점 환경의 내 취향 화면. 아티스트 5명, 곡 10곡과 장르를 표시합니다." width="100%" /></a></td>
+    <td width="50%" valign="top"><strong>02 · Music Feed</strong><br /><sub>공개·팔로잉 피드와 반응 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-feed.png"><img src="docs/report-assets/local-feed.png" alt="실제 HTTP 모드의 음악 피드. 글과 좋아요·댓글·수정·삭제 버튼을 표시합니다." width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td valign="top"><strong>03 · Music Conversation</strong><br /><sub>연결된 두 사람의 대화 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-chat.png"><img src="docs/report-assets/local-chat.png" alt="실제 두 검증 계정의 메시지가 표시된 음악 대화 화면." width="100%" /></a></td>
+    <td valign="top"><strong>04 · Shared Playlist</strong><br /><sub>둘이 채워가는 공동 목록 · 최신 로컬 검증</sub><br /><br /><a href="docs/report-assets/local-playlist.png"><img src="docs/report-assets/local-playlist.png" alt="제목 변경과 곡 추가·제거를 제공하는 실제 공동 플레이리스트 화면." width="100%" /></a></td>
+  </tr>
+</table>
+
+<sub>이미지를 누르면 원본 크기로 볼 수 있습니다. 화면의 계정은 합성 검증 데이터입니다. [모바일 피드](docs/report-assets/local-feed-mobile.png) · [화면 경로 전체](docs/screens.md) · [실제 브라우저 검증](docs/verification/2026-12-08/social-browser.json)</sub>
+
+## 취향에서 연결까지
+
+<p align="center">
+  <img src="docs/assets/readme/journey.svg" alt="취향 선택 → 사람과 음악 발견 → 관심 요청·수락 → 대화·공동 플레이리스트" width="100%" />
+</p>
+
+1. **내 음악을 고릅니다.** 가입·로그인 후 아티스트 5명, 곡 10곡, 장르와 무드 각각 1~3개를 선택합니다.
+2. **닮은 취향을 발견합니다.** 공통곡·아티스트·장르와 새로운 음악을 확인하고 상대의 공개 프로필을 둘러봅니다.
+3. **관심을 주고받습니다.** 상대가 요청을 수락하면 연결됩니다. 초대 링크로 친구와 취향을 비교할 수도 있습니다.
+4. **함께 듣는 경험을 만듭니다.** 연결된 상대와 대화하고 공동 목록을 채웁니다. 공개 프로필을 팔로우하거나 음악 피드에 글을 남길 수도 있습니다.
+
+<details>
+<summary><strong>어떤 기능이 구현되어 있나요?</strong></summary>
+
+| 영역 | 구현 내용 |
+| --- | --- |
+| 계정·취향 | 회원가입·로그인·닉네임 변경·취향 저장/수정/초기화·공개/비교 동의 설정 |
+| 음악·발견 | 등록 카탈로그 검색·취향 분석·Music Twin 추천·새로운 음악·YouTube Music 검색 링크 |
+| 친구·관심 | 24시간 초대 링크·양측 동의 비교·관심 요청/수락/거절/취소·연결 해제 |
+| 팔로우 | 공개 프로필 팔로우/해제·내 팔로우 목록·팔로잉 피드 |
+| 음악 대화 | 현재 연결된 두 사람의 메시지·최신 조회·중복 저장을 막는 전송 키 |
+| 공동 목록 | 연결당 목록 1개·제목 변경·최대 100곡 추가/제거 |
+| 음악 피드 | 글·곡 첨부·작성자 수정/삭제·좋아요·댓글 CRUD |
+| 서버 기반 | 세션 인증·BCrypt·CSRF·소유권 검사·공통 오류·DB 제약·트랜잭션 |
+
+연결 해제 뒤에는 양쪽 모두 대화와 공동 목록에 접근할 수 없습니다. 저장 이력은 보존하고, 새 연결은 새 대화와 목록을 사용합니다.
+
+</details>
+
+## 시스템 구조
+
+<p align="center">
+  <a href="docs/assets/readme/architecture.svg"><img src="docs/assets/readme/architecture.svg" alt="TUNIT 현재 코드 아키텍처. React → Vite 또는 Nginx → Spring Security → Spring Boot/JPA → PostgreSQL. 기본 OFF 외부 검색과 관리자 적재·Flyway를 분리합니다." width="100%" /></a>
+</p>
+
+**화면은 같은 출처의 `/api/v1`을 호출하고, 서버가 세션·권한·공개 범위와 업무 상태를 검사한 뒤 DB에 반영합니다.** 개발에서는 Vite 프록시, 배포에서는 Nginx를 거칩니다. 위 그림은 최신 코드 구조이며 공개 배포 범위와는 구분합니다.
+
+| 설계 포인트 | 구현 방식 |
+| --- | --- |
+| 인증과 접근 | BCrypt·서버 세션·HttpOnly/Lax 쿠키·CSRF. 작성자·수신자·연결 당사자를 서버가 판정 |
+| 데이터 일관성 | 사용자 쌍 잠금·하나의 트랜잭션·FK/UNIQUE/CHECK. 관심 수락과 연결 생성을 함께 처리 |
+| 안전한 재시도 | 같은 메시지 전송 키는 동일 결과를 반환. 응답 유실이 곧 저장 실패라는 가정으로 중복 생성하지 않음 |
+| 계약과 버전 | OpenAPI 정본·생성 TypeScript 타입·Flyway V1~V5. 기존 UUID와 사용자 선호 유지 |
+| 외부 음악 | 명시적 검색/선택 확정 API·캐시/요청 제한/timeout. 관리자 검수 적재는 별도 경로 |
+
+취향 유사도는 **아티스트 Jaccard 30% + 곡 Jaccard 30% + 장르 cosine 40%**의 초기 규칙을 사용합니다. 없는 특징은 가중치를 재정규화합니다. AI 추론이나 관계 성공 확률로 표현하지 않습니다.
+
+[아키텍처 상세](docs/architecture.md) · [ERD](docs/erd.md) · [상태 전이](docs/state-transitions.md) · [API 계약](docs/api-spec.md)
+
+## 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| Frontend | React 19 · TypeScript 5.7 · Vite 6 · React Router 7 |
+| Backend | Java 21 · Spring Boot 4.1.2 · Spring Security · Spring Data JPA |
+| Database | PostgreSQL 16 · Flyway · UUID/FK/UNIQUE/CHECK |
+| 인증 | BCrypt · 서버 세션 · CSRF · 소유권/공개 범위 검사 |
+| 검증 | JUnit · 실제 PostgreSQL 통합 검사 · Vitest · Testing Library · Playwright/Chrome |
+| 배포 | Ubuntu 24.04 · JCloud · Nginx · systemd · prod/assessment 환경 분리 |
+
+## 구현과 검증 현황
+
+| 최신 코드 | 자동 검사 | 실제 브라우저 |
+| :---: | :---: | :---: |
+| **55개 API · 22개 테이블** | **백엔드 218 · 프론트 128 PASS** | **8개 그룹 PASS** |
+| Flyway V1~V5 · HTTP 확장 기능 | 2026-12-08 검증 기록 | 임시 Spring + PostgreSQL + Chrome |
+
+가입·기존 취향 저장·관심 수락부터 팔로우, 양측 대화, 공동 목록, 글/댓글/좋아요까지 확인했습니다. 작성자 권한·비공개 전환·CSRF·연결 해제 후 차단과 새로고침 유지도 포함합니다. [검증 기록](docs/test-results.md)과 [준비·행동·기대·실제 추적표](docs/report-verification.md)에 환경과 결과를 구분했습니다.
+
+> [!NOTE]
+> 공개 채점 환경은 **기존 핵심 기능 34개 API·V1~V4** 버전입니다. 최신 `dev`의 팔로우·대화·공동 목록·피드 확장은 로컬 실제 HTTP 환경에서 검증했으며 아직 재배포하지 않았습니다.
+
+<details>
+<summary><strong>데이터·외부 API·현재 제한</strong></summary>
+
+- 검수 카탈로그 **아티스트 7명·곡 50곡**, 승인된 아티스트 사진 **6명**, 자체 초기 장르 8개·무드 8개입니다. The Beatles는 기본 아트를 사용합니다.
+- 실제 승인 앨범 표지는 **0/50곡**입니다. 이미지 표시권이 없는 항목은 기본 아트를 유지하며 아티스트 사진으로 곡 표지를 대신하지 않습니다.
+- 외부 실시간 검색은 기본 OFF입니다. [공급자 설정·조건](backend/catalog/live-search.md)을 충족한 경우에만 사용합니다. 실제 공급자 검증과 fixture 검증은 [별도 기록](docs/test-results.md)으로 구분합니다.
+- 대화는 명시적 최신 조회 방식입니다. 상시 polling·WebSocket·읽음/푸시·그룹 채팅을 제공하지 않습니다.
+- 회원탈퇴/보존 기간·초대 철회는 정책 확정 전이며, 공개 HTTPS도 아직 구성하지 않았습니다.
+
+</details>
+
+## 로컬에서 실행하기
+
+### 화면만 빠르게 보기
+
+Node.js 20.19 이상과 npm을 준비합니다. 저장소 루트에서 실행합니다.
 
 ```sh
 git clone --branch dev https://github.com/jooho-le/TUNIT.git
 cd TUNIT
 npm ci
+VITE_API_MODE=mock npm run dev
 ```
+
+**http://127.0.0.1:5173**에서 디자인을 볼 수 있습니다. 기본 mock의 계정과 데이터는 브라우저 안에만 저장되며 실제 DB와 공유하지 않습니다. **팔로우·채팅·공동 목록·피드는 아래 HTTP 서버 모드에서 사용합니다.**
+
+<details>
+<summary><strong>Spring·PostgreSQL과 함께 전체 기능 실행하기</strong></summary>
+
+### 준비 도구와 소스
+
+개발 통합은 `dev`, `main`은 빈 기준선입니다. 저장소 첫 화면이 비어 있다면 **dev를 선택**합니다. 브랜치/최종 SHA 변경·푸시는 사용자가 별도로 결정합니다.
+
+위 빠른 시작에서 이미 소스를 받았다면 다시 clone하지 않습니다. 아래 명령은 같은 저장소 루트를 기준으로 실행합니다.
 
 Node.js 20.19 이상, npm, Java 21, PostgreSQL 16의 `psql`/`pg_config`/`initdb`/`pg_ctl`, Bash·Python3·OpenSSL이 필요합니다. macOS Homebrew JDK는 필요할 때 `JAVA_HOME=$(/usr/libexec/java_home -v 21)`을 지정합니다. 실제 프로젝트 위치에서 아래 상대 경로를 사용합니다.
 
-## 실제 DB 초기화와 서버 실행
+### 전용 DB 준비와 서버 실행
 
 **새 전용 개발 DB**를 준비합니다. 다음 두 명령은 로컬 PostgreSQL 관리자 권한으로 실행하며 이미 존재하는 DB/사용자를 삭제하지 않습니다. 기존 DB를 쓸 때는 이 생성 단계를 건너뜁니다.
 
@@ -71,7 +227,21 @@ http://127.0.0.1:5173 접속. Vite가 `/api`를 loopback8080으로 전달합니�
 
 표지50곡은 이미지 이용권 미확보로 여전히 기본 아트입니다. 실제 아티스트 사진을 곡 표지로 재사용하지 않습니다. 외부 실시간 검색은 기본 OFF이며 [공급자 설정·조건](backend/catalog/live-search.md)을 충족할 때만 켭니다. API 키를 코드에 넣지 않습니다.
 
-## 검사
+
+</details>
+
+<details>
+<summary><strong>화면이나 이미지가 예상과 다를 때</strong></summary>
+
+- **예시 아티스트가 보임:** 실행 모드가 mock인지 확인합니다. `VITE_API_MODE=http`로 프론트 프로세스를 다시 실행해야 하며 새로고침만으로 모드가 바뀌지 않습니다.
+- **아티스트 사진이 없음:** 검수 음악 → 사진 manifest 순서로 적용했는지, import와 Spring 실행 양쪽에 `CATALOG_ARTWORK_HOSTS=upload.wikimedia.org`가 있는지 확인합니다.
+- **곡 표지가 기본 아트임:** 현재는 승인 표지 0/50곡입니다. 사진 렌더링 기능과 이미지 권리/데이터 확보 상태를 구분합니다.
+- **취향 완료가 안 됨:** 아티스트 5명·곡 10곡·장르와 무드 각 1~3개가 필요합니다. V4 초기 태그 적용 여부를 확인합니다.
+- **연결 기능에 접근할 수 없음:** 상대가 관심을 수락한 현재 연결인지 확인합니다. 연결을 해제했다면 과거 대화/목록에도 접근할 수 없습니다.
+
+</details>
+
+### 테스트와 빌드
 
 ```sh
 bash backend/scripts/test-postgres.sh
@@ -80,19 +250,58 @@ npm run build
 node contracts/generate-types.mjs --check
 ```
 
-DB 검사는 **자체 임시 PostgreSQL**만 생성/초기화/종료합니다. 개발·운영 DB를 테스트 환경변수에 연결하지 않습니다. JUnit HTML: `backend/build/reports/tests/test/index.html`, DB 요약: `backend/build/reports/postgres-verification.txt`. 실제 브라우저 검사는 [개발 가이드](docs/development.md)를 따르며 fixture/공급자/JCloud 결과를 구분합니다.
+DB 검사는 **자체 임시 PostgreSQL**만 생성·초기화·종료합니다. 개발/운영 DB를 테스트 환경변수에 지정하지 않습니다. JUnit HTML은 `backend/build/reports/tests/test/index.html`, DB 요약은 `backend/build/reports/postgres-verification.txt`에 생성됩니다.
 
-디자인만 볼 때는 `npm run dev`(기본 mock)를 사용합니다. mock 계정은 해당 브라우저에만 저장되고 실제 DB와 공유하지 않습니다. 팔로우·채팅·공동 목록·피드는 HTTP 서버 모드에서 확인합니다.
+실제 브라우저 통합 검사와 보고서 재생성은 [개발 가이드](docs/development.md) · [보고서 관리](docs/report-verification.md)를 따릅니다. mock/DOM 통과를 실제 공급자·배포 성공으로 표시하지 않습니다.
 
-## 문서와 제출물
+## 공개 채점 환경
 
-| 목적 | 문서 |
+**[http://s.jedutools.io:23107/](http://s.jedutools.io:23107/)**
+
+별도 `assessment-http` 프로필·DB로 운영합니다. 현재 공개 버전은 `f7f7363`에 대응하는 기존 핵심 기능이며, 최신 확장은 위 로컬 HTTP 모드에서 확인합니다.
+
+<details>
+<summary><strong>채점 계정·사용 순서·운영 범위</strong></summary>
+
+- 계정: `grader-a@example.test`, `grader-b@example.test`. 비밀번호는 GitHub/보고서에 싣지 않고 별도 채점 전달 경로를 사용합니다. 서버 보호 파일은 `/etc/tunit/assessment-accounts.json`입니다.
+- 가입은 `@example.test` 가상 이메일만 허용합니다. 실제 개인정보·재사용 비밀번호를 입력하지 않습니다.
+- 가입/로그인 → 아티스트 5명·곡 10곡·장르/무드 → 취향 완료·공개 → 추천/상대 프로필 → 관심 요청 → 다른 계정의 수락 → 내 연결 순서로 확인합니다. 두 계정은 별도 브라우저 컨텍스트를 사용합니다.
+- 종료: **2026-12-21 23:59:59 KST**. 실제 채점 일정이 달라지면 명시적으로 연장해야 합니다.
+- HTTP는 암호화되지 않습니다. 이 환경에서만 Secure=false이며 BCrypt·세션·접근 권한·CSRF는 유지합니다. prod DB와 HTTPS/Secure 정책은 분리·보존합니다.
+
+[실행·재배포·복구](deploy/jcloud/assessment/README.md) · [기존 운영/HTTPS 전환](deploy/jcloud/README.md)
+
+</details>
+
+## 저장소 구성
+
+```text
+frontend/       React 화면 · 상태 · HTTP/mock 어댑터
+backend/        Spring API · 인증 · 업무 로직 · Flyway · 검수 카탈로그
+contracts/      OpenAPI 정본 · TypeScript 타입 생성
+scripts/        검사 · 브라우저 검증 · 보고서/README 자산 생성
+deploy/         Nginx · systemd · JCloud · 환경/재배포 안내
+docs/           설계 · 검증 근거 · 보고서 · AI 활용 · 작업 기록
+```
+
+개발 흐름은 **작업 브랜치 → dev → main**입니다. 현재 소스는 `dev`에 통합하며 `main`은 빈 기준선입니다. [브랜치 운영](docs/git-workflow.md)을 따릅니다.
+
+## 문서 모아보기
+
+| 찾는 내용 | 문서 |
 | --- | --- |
-| 최종 보고서와 수정 원본 | [PDF](docs/report.pdf) · [HTML 원본](docs/report.html) |
-| 설계·검증 추적 | [요구사항-검증 관리](docs/report-verification.md) · [아키텍처](docs/architecture.md) · [ERD](docs/erd.md) · [상태전이](docs/state-transitions.md) |
-| AI·외부 자료 | [AI 활용 기록](docs/ai-usage.md) |
-| 전체 문서 | [문서 안내](docs/README.md) · [화면 지도](docs/screens.md) · [API 계약](docs/api-spec.md) |
-| 디자인·관리자 적재 | [Figma 반영](docs/design/figma-implementation-review.md) · [카탈로그](backend/catalog/README.md) |
-| 개발·변경 | [개발 가이드](docs/development.md) · [작업 기록](docs/work-log/README.md) · [브랜치 운영](docs/git-workflow.md) |
+| 프로젝트 전체 보고서 | [최종 PDF](docs/report.pdf) · [편집 가능한 HTML](docs/report.html) |
+| 설계와 검증을 함께 확인 | [요구사항·검증 관리](docs/report-verification.md) · [검증 기록](docs/test-results.md) |
+| 서버·데이터·상태 | [아키텍처](docs/architecture.md) · [ERD](docs/erd.md) · [상태 전이](docs/state-transitions.md) · [API 계약](docs/api-spec.md) |
+| 개발·실행·배포 | [개발 가이드](docs/development.md) · [백엔드 안내](backend/README.md) · [채점 환경 재배포](deploy/jcloud/assessment/README.md) |
+| 화면·디자인·이미지 | [화면 지도](docs/screens.md) · [Figma 반영](docs/design/figma-implementation-review.md) · [카탈로그 적재](backend/catalog/README.md) |
+| AI·외부 자료·변경 이력 | [AI 활용](docs/ai-usage.md) · [작업 기록](docs/work-log/README.md) · [문서 전체](docs/README.md) |
 
-보고서 재생성은 [보고서 관리](docs/report-verification.md)를 따릅니다. 단독 수행이라 개인별 기여율 표는 없습니다. 1~3분 시연 영상·LMS 제출·최종 Git 게시·채점 기간 연장은 이번 작업 이후 사용자가 진행할 항목입니다.
+단독 프로젝트로 진행했으며 AI와 외부 자료를 활용한 범위·검증 근거를 공개합니다. 시연 영상·LMS 제출·최종 Git 게시·채점 기간 확인은 별도 후속 작업입니다.
+
+---
+
+<p align="center">
+  <strong>TUNIT.</strong><br />
+  <sub>SAME TASTE. NEW CONNECTION.<br />좋아하는 음악에서, 함께 듣는 사이로.</sub>
+</p>
