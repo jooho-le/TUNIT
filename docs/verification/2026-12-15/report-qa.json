@@ -1,0 +1,23 @@
+{
+  "dateKst": "2026-12-15",
+  "scope": "report prose editing only",
+  "baselineCommit": "3c917496d13406a41c28faa07eeaefc477556589",
+  "implementationEvidenceDateKst": "2026-12-08",
+  "applicationTestsRerun": false,
+  "pages": 12,
+  "pdfSha256": "10b752d0d0eb8af2b2fb69a8f691859e126a28889cbc26c5d9e19db1264afba0",
+  "htmlSha256": "6e603883252c44339219607a50310f2e07349595daa5e0eb088e02ba146cb36d",
+  "sizeBytes": 1823244,
+  "generation": "existing HTML/Chrome report generator",
+  "rendering": "native PDFKit: all 12 final pages rendered and individually visually inspected",
+  "pageBounds": "PASS",
+  "localImages": "PASS",
+  "koreanGlyphs": "PASS",
+  "textFlowAndTables": "PASS",
+  "readerInstructionsRemoved": "PASS",
+  "aiToolAttributionRetained": true,
+  "historicalVerificationResultsRetained": true,
+  "technicalLimitationsRetained": true,
+  "newApplicationOrExternalProviderTestsPerformed": false,
+  "newDeploymentPerformed": false
+}

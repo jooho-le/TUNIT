@@ -2,6 +2,8 @@
 
 2026-12-08. 과제 안내문8쪽과 현재 코드/실행을 대조한다. 단독 프로젝트이므로 팀원별 기여율을 만들지 않는다. 기획/설계/구현/검증/제한/AI 활용은 최종 PDF12쪽에 정리했다.
 
+2026-12-15 보고서 문체를 정리하고 HTML/PDF를 재생성했다. [최종 PDF 검수](verification/2026-12-15/report-qa.json)는 12쪽 렌더링 결과이며, 구현·실행 검증 기준일은 2026-12-08로 유지했다.
+
 ## 자료와 변경 경로
 
 | 자료 | 정본 / 갱신 방법 |
@@ -58,7 +60,7 @@ python3 scripts/build-report.py
 node scripts/build-report.cjs
 ```
 
-현재 자동 검사/실제 브라우저 증거가 실패 상태면 생성기를 중단한다. HTML과 동일한 한글 폰트·print CSS로 PDF를 만든다. 빌드 시 모든 이미지 로드와 본문/푸터 경계를 검사한다. PDF는 PDFKit으로12쪽 전부 PNG 렌더링해 한글·줄바꿈·표·실제 배포 이미지·여백을 확인한다. 최종 출력 검수는 report-qa.json을 따른다. Linux에서는 `pdftoppm -png docs/report.pdf /tmp/tunit-report-page`로 같은 확인을 한다. 출력 PDF가 달라지면 시각 검사도 다시 한다.
+현재 자동 검사/실제 브라우저 증거가 실패 상태면 생성기를 중단한다. HTML과 동일한 한글 폰트·print CSS로 PDF를 만든다. 빌드 시 모든 이미지 로드와 본문/푸터 경계를 검사한다. PDF는 PDFKit으로12쪽 전부 PNG 렌더링해 한글·줄바꿈·표·실제 배포 이미지·여백을 확인한다. 최종 출력 검수는 [12/15 PDF 검수 기록](verification/2026-12-15/report-qa.json)을 따른다. Linux에서는 `pdftoppm -png docs/report.pdf /tmp/tunit-report-page`로 같은 확인을 한다. 출력 PDF가 달라지면 시각 검사도 다시 한다.
 
 ## 후속 작업
 
