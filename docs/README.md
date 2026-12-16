@@ -6,7 +6,7 @@
 
 ## 현재 구현 상태
 
-2026-12-08 기준. 공개 JCloud에 코드06ce60d·V5/55개 API를 배포했고 실제 외부 Chrome13그룹을 검증했다.
+공개 JCloud는 2026-12-08 코드06ce60d·V5/55개 API·외부 Chrome13그룹 검증 이력이다. 2026-12-16에는 별도 로컬 Docker ARM/AMD64 실행과 이미지 패키지를 검증했다.
 
 | 영역 | 코드 상태 / 실제 확인 위치 |
 | --- | --- |
@@ -16,6 +16,7 @@
 | DB/API | V1~V5·22개 테이블·55작업. 공개 배포도 V1~V5·22테이블·55작업 |
 | 음악·이미지 | 검수 음악7명/50곡·사진6명·승인 표지0/50. 표지는 기본 아트 유지 |
 | 초기 태그 | 승인 GENRE8/MOOD8을 V4로 제공. 근거 없는 음악 장르 관계 생성 없음 |
+| Docker | 전용 DB 자동 초기화·ARM64/AMD64 소스/이미지 실행·각HTTP10/Chrome6 PASS. [실행/이미지 제출](../deploy/docker/README.md) · [근거](verification/2026-12-16/docker-summary.json) |
 | JCloud | HTTP 채점 기능 운영, prod 분리. 종료12/21 23:59:59 KST. HTTPS 미구성 |
 | 제출 자료 | [최종 PDF](report.pdf)·[AI 활용](ai-usage.md)·[설계/검증 관리](report-verification.md). [촬영·제출 준비](submission/README.md). 영상·LMS·최종 문서 게시 후속 |
 

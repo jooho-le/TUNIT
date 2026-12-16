@@ -1,5 +1,17 @@
 # 검증 기록
 
+## Docker 전체 실행·이미지 파일 채점 준비 — 2026-12-16
+
+**ARM64 소스 빌드/빈 DB와 Linux AMD64 이미지 load/빈 DB 모두 PASS.** 각 환경의 실제 HTTP10그룹·Chrome6그룹 PASS, JS 오류0/예상 밖500응답0이다. 기존 회귀도 백엔드218 PASS(FAIL/ERROR/SKIP0)·프론트128 PASS/17파일·bootJar·TypeScript/Vite·OpenAPI 타입 PASS다.
+
+독립 이미지 패키지를 해제해 `docker load` 후 소스 없이 `--no-build --pull never`로 기동했다. 두 DB는 V1~V5·22도메인테이블·7명/50곡·사진6/표지0이다. stop/up/reseed/demo 뒤 전체23테이블 행 수와 내용 지문이 같고, 초기 음악·사진의 삽입/수정·관계 추가0, 기존 시연 계정 생성0을 확인했다. DB/앱 비밀번호와 UUID/취향을 보존했다.
+
+실제 브라우저에서는 두 격리 계정 모두 가입·로그인·5명/10곡/장르/무드·공개·분석·새로고침·양방향 추천·관심 전송/수락·대화·공동 목록·모바일·로그아웃을 수행했다. CSRF/발신자/중복/작성자 거절은 실제 HTTP로 구분했다. 네트워크 가로채기와 fixture는 사용하지 않았다.
+
+[종합 결과](verification/2026-12-16/docker-summary.json) · [실제 아키텍처/DB/포트](verification/2026-12-16/docker-runtime.json) · [ARM HTTP](verification/2026-12-16/docker-http-arm64.json) · [ARM Chrome](verification/2026-12-16/docker-browser-arm64.json) · [AMD64 HTTP](verification/2026-12-16/docker-http-amd64.json) · [AMD64 Chrome](verification/2026-12-16/docker-browser-amd64.json) · [변경/실패 수정/한계](work-log/2026-12-16-docker-assessment-implementation.md).
+
+AMD64는 ARM 맥에서 에뮬레이션했다. 교수의 특정 이미지/전달 형식과 물리 AMD64 호스트는 미검증이며 점수를 보장하지 않는다. JCloud/기존 개발 DB/디자인/업무 소스는 변경하지 않았다. 이미지 패키지는338MiB, 비밀값/DB 데이터 제외, 아직 Git 게시·제출하지 않았다. 이하 기록은 당시 환경의 이력이다.
+
 ## 최신 코드 공개 배포·제출 정리 — 2026-12-08 최종
 
 코드 **06ce60d**를 JCloud 채점 환경에 재배포했다. **백엔드218 PASS/실패0·프론트128 PASS·빌드/타입 PASS**, V1~V5·22테이블·55개 API다. 실제 외부 Chrome **13그룹 PASS**(가입/로그인·5/10/태그/분석·검색·추천·관심 수락·팔로우·대화·공동 목록·피드/댓글/좋아요·비공개/권한/CSRF·모바일·초대 비교·로그아웃), JS 오류0/예상 밖500응답0을 확인했다.

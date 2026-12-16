@@ -42,3 +42,7 @@
 ## 최종 공개 배포 검증 보조
 
 2026-12-08 최신 dev 코드 `06ce60d`의 공개 JCloud 배포·DB 백업/보존 대조·외부 Chrome13그룹 검증과 보고서 갱신을 보조했다. 새 합성 계정2개만 사용했고 원래 사용자 행과 prod 설정/데이터를 보존했다. [실제 배포 증거](verification/2026-12-08/jcloud-final-submission.json)와 [촬영 대본](submission/video-script.md)을 구분한다. 외부 음악 공급자를 이번에 재호출하지 않았고 영상 촬영·본인의 이해도·LMS 제출은 자동 완료했다고 표시하지 않는다.
+
+## Docker 실행 재현 보조 — 2026-12-16
+
+Dockerfile/Compose·단발 초기화·비밀값 전용 볼륨·검수 음악 적재·가상 시연 계정·이미지 export/load와 실행 문서 작성을 보조했다. 소스 빌드와 이미지 파일 실행을 구분하고 ARM64/AMD64 각각 실제 HTTP10그룹·Chrome6그룹, 재시작 전후23테이블 지문 비교를 수행했다. AMD64는 ARM 맥의 에뮬레이션이며 교수 PC나 미제공 지정 이미지의 성공을 추정하지 않았다. [검증 결과](verification/2026-12-16/docker-summary.json) · [작업 기록](work-log/2026-12-16-docker-assessment-implementation.md).

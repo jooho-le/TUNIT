@@ -19,6 +19,14 @@
 
 마감은 과제 공지 기준 **2026-12-18 23:59 KST**다. 영상 촬영/LMS 제출 완료로 표시한 적은 없다. 코드 배포 기준 SHA와 후속 문서 커밋을 포함한 최종 제출 SHA는 구분한다. 문서만 변경했다면 같은 코드 배포를 다시 할 필요는 없지만 제출란과 보고서에 차이를 설명한다. 이후 코드/설정을 바꿨다면 재검증·재배포한다.
 
+## Docker 실행 자료
+
+소스에서의 실행: 저장소 루트에서 `docker compose up --build -d --wait --wait-timeout 300`, 접속 주소는 **http://localhost:18080**이다. JCloud 공개 서비스와 별도 DB/세션/가상 계정을 사용한다. [실행·검사·정지·이미지 제출 안내](../../deploy/docker/README.md).
+
+Linux AMD64 이미지 패키지는 `sh deploy/docker/export-assessment.sh .preview/docker-submission`으로 생성한다. 결과 `.preview/docker-submission/tunit-docker-linux-amd64.tar`에는 이미지4종·Compose·초기화·README·실행 스크립트가 들어 있고 비밀번호/DB 데이터는 포함하지 않는다. 받는 컴퓨터에서 해제 후 `sh start.sh`로 실행한다. 생성 파일은 Git에 올리지 않으며 LMS의 파일 크기/제출 형식과 별도로 대조한다.
+
+교수가 수업에서 언급한 특정 이미지명·레지스트리·전달 형식은 아직 제공되지 않았다. 범용 Docker 실행을 검증한 사실과 교수의 미제공 환경에서의 실행 보장은 구분한다. Docker 관련 파일을 포함한 최종 커밋·푸시와 이미지 전달은 제출 전에 마무리해야 한다.
+
 ## 시연/채점 계정
 
 - 기존 `grader-a@example.test`, `grader-b@example.test` 계정·비밀번호·취향은 보존했다. 운영자는 SSH에서 `/etc/tunit/assessment-accounts.json`을 안전하게 확인해 LMS 지정란에 비밀번호를 전달한다.

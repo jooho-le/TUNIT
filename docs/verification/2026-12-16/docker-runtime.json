@@ -1,0 +1,122 @@
+{
+  "arm64": {
+    "database": {
+      "flywayVersions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "domainTables": 22,
+      "artists": 7,
+      "tracks": 50,
+      "artistPhotoUrls": 6,
+      "albumArtworkUrls": 0,
+      "users": 8,
+      "allPasswordsBCrypt": true,
+      "appRole": {
+        "name": "tunit",
+        "superuser": false,
+        "createRole": false,
+        "createDatabase": false
+      }
+    },
+    "services": {
+      "db": {
+        "os": "linux",
+        "architecture": "arm64",
+        "imageId": "sha256:74da1b01945a2d0fa0970e7fdcb172e5b8efc45f87d0ead19be6f95f0c0e663d",
+        "health": "healthy",
+        "user": "",
+        "readOnlyRoot": false,
+        "hostPorts": {}
+      },
+      "backend": {
+        "os": "linux",
+        "architecture": "arm64",
+        "imageId": "sha256:934d45e3a5ec046b44b8020d27be0f3a4bb8c71cbd11a8b3b547f5a202bfcb5a",
+        "health": "healthy",
+        "user": "10001:10001",
+        "readOnlyRoot": true,
+        "hostPorts": {}
+      },
+      "web": {
+        "os": "linux",
+        "architecture": "arm64",
+        "imageId": "sha256:10f9d899efb87695af2efb67a53886612bb072285ea609232d1c6ec321ab59d6",
+        "health": "healthy",
+        "user": "nginx",
+        "readOnlyRoot": true,
+        "hostPorts": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18080"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "amd64": {
+    "database": {
+      "flywayVersions": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "domainTables": 22,
+      "artists": 7,
+      "tracks": 50,
+      "artistPhotoUrls": 6,
+      "albumArtworkUrls": 0,
+      "users": 6,
+      "allPasswordsBCrypt": true,
+      "appRole": {
+        "name": "tunit",
+        "superuser": false,
+        "createRole": false,
+        "createDatabase": false
+      }
+    },
+    "services": {
+      "db": {
+        "os": "linux",
+        "architecture": "amd64",
+        "imageId": "sha256:a21b89cba8b1d2fde2c32d6bf5b50d540ab370ac05e93dfc63ad36a8893341ae",
+        "health": "healthy",
+        "user": "",
+        "readOnlyRoot": false,
+        "hostPorts": {}
+      },
+      "backend": {
+        "os": "linux",
+        "architecture": "amd64",
+        "imageId": "sha256:b3e012f7b8a119a212dc368577c2a8c4c6e29dbe40991bbba3d82e787978acb1",
+        "health": "healthy",
+        "user": "10001:10001",
+        "readOnlyRoot": true,
+        "hostPorts": {}
+      },
+      "web": {
+        "os": "linux",
+        "architecture": "amd64",
+        "imageId": "sha256:bf667ecd787f10fe345fb09295e4f57f18f79b3b480fb84b6bd7d4a14b46c1f3",
+        "health": "healthy",
+        "user": "nginx",
+        "readOnlyRoot": true,
+        "hostPorts": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18081"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -141,7 +141,7 @@
 가입·기존 취향 저장·관심 수락부터 팔로우, 양측 대화, 공동 목록, 글/댓글/좋아요까지 확인했습니다. 작성자 권한·비공개 전환·CSRF·연결 해제 후 차단과 새로고침 유지도 포함합니다. [검증 기록](docs/test-results.md)과 [준비·행동·기대·실제 추적표](docs/report-verification.md)에 환경과 결과를 구분했습니다.
 
 > [!NOTE]
-> <strong>2026-12-08 최종 배포:</strong> 코드 `06ce60d`의 V5·22테이블·55개 API를 공개했습니다. 외부 브라우저13그룹 PASS와 기존 채점/운영 데이터 보존을 확인했습니다. 현재 남은 것은 본인 설명 영상·최종 문서 게시·LMS 제출입니다.
+> <strong>2026-12-08 최종 배포:</strong> 코드 `06ce60d`의 V5·22테이블·55개 API를 공개했습니다. 외부 브라우저13그룹 PASS와 기존 채점/운영 데이터 보존을 확인했습니다. Docker 실행 검증은 아래 로컬 안내와 2026-12-16 기록에서 별도로 확인합니다. 영상·최종 문서 게시·LMS 제출은 아직 사용자 확인이 필요합니다.
 
 ### 데이터·외부 API·현재 제한
 
@@ -152,6 +152,30 @@
 - 회원탈퇴/보존 기간·초대 철회는 정책 확정 전이며, 공개 HTTPS도 아직 구성하지 않았습니다.
 
 ## 로컬에서 실행하기
+
+### Docker로 전체 기능 실행하기 · 채점용 권장
+
+Docker Engine/Desktop와 Compose V2 이상을 실행한 뒤 **Docker 파일이 포함된 제출 소스**의 루트에서 실행합니다. 호스트 Java·Node.js·PostgreSQL은 필요하지 않습니다.
+
+```sh
+docker compose up --build -d --wait --wait-timeout 300
+```
+
+**http://localhost:18080**에서 가입·취향 분석·사람 찾기·관심 요청·대화·공동 목록·피드를 사용할 수 있습니다. 전용 PostgreSQL에 Flyway V1~V5와 검수 음악7명/50곡·태그8/8을 자동 적용하고 가상 시연 계정2개를 준비합니다. 첫 실행 비밀번호는 난수로 생성하며 기존 DB/UUID/취향을 보존합니다.
+
+```sh
+# 이 Docker 환경의 시연 계정 확인 — 출력에 테스트 비밀번호가 포함됩니다.
+docker compose run --rm --no-deps demo cat /run/secrets/demo/accounts.json
+# 실제 Spring·PostgreSQL HTTP 통합 검사
+docker compose --profile verify run --rm --no-deps verify
+# 종료 / 데이터 유지 재실행
+docker compose stop
+docker compose up -d --wait --wait-timeout 300
+```
+
+두 계정은 일반 창/시크릿 창처럼 세션을 분리해 로그인합니다. 직접 가입한 계정은 **취향 완료·공개**여야 서로 추천됩니다. 웹만 localhost에 열리며 기존 JCloud·개발 DB·운영 보안 설정을 변경하지 않습니다.
+
+이미지 파일 제출이 필요하면 `sh deploy/docker/export-assessment.sh .preview/docker-submission`으로 Linux AMD64용 실행 패키지를 생성할 수 있습니다. [Docker 실행·이미지 제출 안내](deploy/docker/README.md) · [실제 검증 근거](docs/verification/2026-12-16/docker-summary.json).
 
 ### 화면만 빠르게 보기
 
@@ -264,7 +288,7 @@ frontend/       React 화면 · 상태 · HTTP/mock 어댑터
 backend/        Spring API · 인증 · 업무 로직 · Flyway · 검수 카탈로그
 contracts/      OpenAPI 정본 · TypeScript 타입 생성
 scripts/        검사 · 브라우저 검증 · 보고서/README 자산 생성
-deploy/         Nginx · systemd · JCloud · 환경/재배포 안내
+deploy/         Docker Compose · Nginx · systemd · JCloud · 재배포 안내
 docs/           설계 · 검증 근거 · 보고서 · AI 활용 · 작업 기록
 ```
 
@@ -278,7 +302,7 @@ docs/           설계 · 검증 근거 · 보고서 · AI 활용 · 작업 기�
 | 프로젝트 전체 보고서 | [최종 PDF](docs/report.pdf) · [편집 가능한 HTML](docs/report.html) |
 | 설계와 검증을 함께 확인 | [요구사항·검증 관리](docs/report-verification.md) · [검증 기록](docs/test-results.md) |
 | 서버·데이터·상태 | [아키텍처](docs/architecture.md) · [ERD](docs/erd.md) · [상태 전이](docs/state-transitions.md) · [API 계약](docs/api-spec.md) |
-| 개발·실행·배포 | [개발 가이드](docs/development.md) · [백엔드 안내](backend/README.md) · [채점 환경 재배포](deploy/jcloud/assessment/README.md) |
+| 개발·실행·배포 | [Docker 실행·이미지 제출](deploy/docker/README.md) · [개발 가이드](docs/development.md) · [백엔드 안내](backend/README.md) · [채점 환경 재배포](deploy/jcloud/assessment/README.md) |
 | 화면·디자인·이미지 | [화면 지도](docs/screens.md) · [Figma 반영](docs/design/figma-implementation-review.md) · [카탈로그 적재](backend/catalog/README.md) |
 | AI·외부 자료·변경 이력 | [AI 활용](docs/ai-usage.md) · [작업 기록](docs/work-log/README.md) · [문서 전체](docs/README.md) |
 
