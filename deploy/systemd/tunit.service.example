@@ -1,0 +1,28 @@
+# Review/install manually after validating the private EnvironmentFile. Never auto-enabled by this repo.
+[Unit]
+Description=TUNIT Spring API
+After=network.target
+[Service]
+Type=simple
+User=tunit
+Group=tunit
+WorkingDirectory=/srv/tunit/backend
+EnvironmentFile=/etc/tunit/tunit.env
+ExecStart=/usr/bin/java -jar /srv/tunit/backend/tunit.jar
+Restart=on-failure
+RestartSec=10
+UMask=0027
+LogsDirectory=tunit
+LogsDirectoryMode=0750
+StateDirectory=tunit
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/tunit /var/lib/tunit
+# Application output uses only the reviewed file sink. No duplicate/raw app logs in journald.
+StandardOutput=null
+StandardError=null
+[Install]
+WantedBy=multi-user.target

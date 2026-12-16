@@ -1,0 +1,36 @@
+{
+  "source": "real Spring/Vite/PostgreSQL; explicitly marked response faults are browser fixtures",
+  "checks": [
+    "REAL: explicit search -> artist/Recording resolve -> lost PUT response reconciliation -> COMPLETE -> reload",
+    "HTTP-200 FAULT FIXTURE: PARTIAL retains DB results and selection",
+    "REAL browser offline/read retry preserves selection/query",
+    "REAL committed POST/accept/DELETE responses aborted in browser: GET reconciliation, exactly one write",
+    "RESPONSE FAULT FIXTURES 1440: 400/403/404/409/429/500/503 safe messages and read recovery",
+    "REAL session expiry/login401 1440; response fixtures malformed JSON/empty200 preserve UI",
+    "RESPONSE FAULT FIXTURES 390: 400/403/404/409/429/500/503 safe messages and read recovery",
+    "REAL session expiry/login401 390; response fixtures malformed JSON/empty200 preserve UI",
+    "REAL CSRF rotation: rejected write403 unchanged DB; explicit retry fetches token and succeeds, no automatic replay",
+    "REAL CORS browser response unreadable; foreign-Origin write without CSRF403 leaves taste intact"
+  ],
+  "errors": [],
+  "screens": [
+    "home-1440",
+    "fault-400-1440",
+    "fault-403-1440",
+    "fault-404-1440",
+    "fault-409-1440",
+    "fault-429-1440",
+    "fault-500-1440",
+    "fault-503-1440",
+    "invalid-json-1440",
+    "fault-400-390",
+    "fault-403-390",
+    "fault-404-390",
+    "fault-409-390",
+    "fault-429-390",
+    "fault-500-390",
+    "fault-503-390",
+    "invalid-json-390"
+  ],
+  "success": true
+}

@@ -1,0 +1,19 @@
+# Vhost-specific only. Root-managed logrotate must read this private installation.
+/var/log/tunit/nginx-access.log {
+    daily
+    maxsize 10M
+    rotate 14
+    maxage 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    dateext
+    dateformat -%Y%m%d%H%M%S
+    create 0640 tunit tunit
+    su tunit tunit
+    sharedscripts
+    postrotate
+        /usr/sbin/nginx -s reopen
+    endscript
+}

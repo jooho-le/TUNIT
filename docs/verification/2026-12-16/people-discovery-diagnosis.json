@@ -1,0 +1,117 @@
+{
+  "dateKst": "2026-12-16",
+  "scope": "deployed assessment people discovery diagnosis",
+  "sourceCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "services": {
+    "tunit-assessment": "active",
+    "nginx": "active",
+    "postgresql": "active"
+  },
+  "databaseSnapshot": {
+    "database": "tunit_assessment",
+    "userCount": 7,
+    "completePublicActive": 5,
+    "migrations": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "newUsers": [
+      {
+        "label": "first account registered today",
+        "createdAtKst": "2026-12-16T16:56:45.337724",
+        "active": true,
+        "tasteProfileExists": false,
+        "tasteStatus": null,
+        "isPublic": null,
+        "artistCount": 0,
+        "trackCount": 0,
+        "genreCount": 0,
+        "moodCount": 0
+      },
+      {
+        "label": "second account registered today",
+        "createdAtKst": "2026-12-16T17:00:08.185365",
+        "active": true,
+        "tasteProfileExists": true,
+        "tasteStatus": "COMPLETE",
+        "isPublic": false,
+        "artistCount": 5,
+        "trackCount": 10,
+        "genreCount": 3,
+        "moodCount": 3
+      }
+    ]
+  },
+  "referenceAccountVerification": {
+    "dateKst": "2026-12-16",
+    "scope": "existing synthetic account; read-only matching verification",
+    "pageErrors": [],
+    "matchesHttpStatuses": [
+      200
+    ],
+    "referenceAccount": {
+      "complete": true,
+      "isPublic": true
+    },
+    "api": {
+      "status": 200,
+      "totalElements": 4,
+      "returned": 4,
+      "selfExcluded": true,
+      "newestPrivateUserExcluded": true,
+      "otherNewUserExcluded": true
+    },
+    "newUserDetailStatuses": [
+      404,
+      404
+    ],
+    "browser": {
+      "route": "/#/discover",
+      "renderedCards": 4,
+      "matchesRealApi": true
+    },
+    "success": true,
+    "ownTestSessionLogout": 204
+  },
+  "diagnosis": [
+    "First new account has no persisted taste profile or selections",
+    "Second new account has COMPLETE taste but is_public=false",
+    "Matching uses HTTP GET; only other active COMPLETE public profiles are candidates"
+  ],
+  "browserSessionSharing": "Possible explanation for only one account having saved selections; not confirmed from the users browser",
+  "userSettingsChanged": false,
+  "newAccountsCreated": false,
+  "applicationCodeChanged": false,
+  "deploymentChanged": false,
+  "followUpAfterPrivacyToggle": {
+    "checkedAtKst": "2026-12-16T17:10:06.23209",
+    "userCount": 7,
+    "completePublicActive": 6,
+    "firstRegisteredAccount": {
+      "createdAtKst": "2026-12-16T16:56:45.337724",
+      "tasteProfileExists": false,
+      "artistCount": 0,
+      "trackCount": 0,
+      "genreCount": 0,
+      "moodCount": 0
+    },
+    "secondRegisteredAccount": {
+      "createdAtKst": "2026-12-16T17:00:08.185365",
+      "tasteStatus": "COMPLETE",
+      "isPublic": true,
+      "artistCount": 5,
+      "trackCount": 10,
+      "genreCount": 3,
+      "moodCount": 3
+    },
+    "nicknamesIdenticalInDatabase": true,
+    "userScreenshotBothNicknameInputs": "계정2",
+    "currentBrowserSessionIdsInspected": false,
+    "nextDiagnostic": "Compare GET /api/v1/auth/me id in each user browser context; do not identify accounts using editable nicknames",
+    "privacySettingIssueNowResolved": true,
+    "userDataModifiedByAgent": false
+  }
+}

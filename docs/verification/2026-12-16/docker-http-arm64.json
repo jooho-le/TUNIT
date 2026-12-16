@@ -1,0 +1,67 @@
+{
+  "runId": "2026-12-16T08-44-25-779Z-e487d0e4",
+  "environment": "Docker Nginx -> Spring -> isolated PostgreSQL; actual HTTP",
+  "groups": [
+    {
+      "id": "D01",
+      "scenario": "실제 가입2·가입 후 별도 로그인·서로 다른 사용자/세션",
+      "result": "PASS"
+    },
+    {
+      "id": "D02",
+      "scenario": "검수7명/50곡·Flyway 초기 장르8/무드8",
+      "result": "PASS"
+    },
+    {
+      "id": "D03",
+      "scenario": "취향5/10·장르/무드 저장·COMPLETE·재조회 유지·기본 비공개",
+      "result": "PASS"
+    },
+    {
+      "id": "D04",
+      "scenario": "비공개 제외·공개 변경 저장·A/B 양방향 추천",
+      "result": "PASS"
+    },
+    {
+      "id": "D05",
+      "scenario": "CSRF403·발신자 수락403·중복409·PENDING1건 유지",
+      "result": "PASS"
+    },
+    {
+      "id": "D06",
+      "scenario": "수신자 정상 수락·양측 연결·재수락409",
+      "result": "PASS"
+    },
+    {
+      "id": "D07",
+      "scenario": "양측 대화 조회·같은 메시지 키 재전송 중복 방지",
+      "result": "PASS"
+    },
+    {
+      "id": "D08",
+      "scenario": "공동 목록 제목·곡 저장·상대 조회",
+      "result": "PASS"
+    },
+    {
+      "id": "D09",
+      "scenario": "피드/좋아요/댓글·작성자 권한403·본인 글 삭제",
+      "result": "PASS"
+    },
+    {
+      "id": "D10",
+      "scenario": "기존 취향 유지·로그아웃·보호 API401",
+      "result": "PASS"
+    }
+  ],
+  "success": true,
+  "catalog": {
+    "artists": 7,
+    "tracks": 50,
+    "genres": 8,
+    "moods": 8,
+    "artistPhotoUrls": 6,
+    "trackArtworkUrls": 0
+  },
+  "interestId": "ff3791f0-4ce9-44eb-b2d2-72b7b172a9aa",
+  "connectionId": "bba211df-4e92-4035-aac2-5a0758d09f49"
+}

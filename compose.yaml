@@ -1,0 +1,149 @@
+name: tunit-local
+
+x-app: &app
+  image: tunit-backend:${TUNIT_IMAGE_TAG:-local}
+  build:
+    context: .
+    dockerfile: deploy/docker/backend.Dockerfile
+  environment: &app-env
+    SPRING_PROFILES_ACTIVE: local
+    DB_URL: jdbc:postgresql://db:5432/tunit
+    DB_USERNAME: tunit
+    DB_PASSWORD_FILE: /run/secrets/app/password
+    SERVER_ADDRESS: 0.0.0.0
+    SERVER_PORT: 8080
+    SERVER_SERVLET_SESSION_COOKIE_NAME: TUNIT_DOCKER_SESSION
+    SESSION_COOKIE_SECURE: "false"
+    APP_PUBLIC_URL: http://localhost:${TUNIT_HTTP_PORT:-18080}
+    CATALOG_ARTWORK_HOSTS: upload.wikimedia.org
+    JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65.0 -XX:+ExitOnOutOfMemoryError
+  volumes:
+    - app_secret:/run/secrets/app:ro
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-tools: &tools
+  image: tunit-tools:${TUNIT_IMAGE_TAG:-local}
+  build:
+    context: .
+    dockerfile: deploy/docker/tools.Dockerfile
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  init-secrets:
+    <<: *tools
+    user: "0:0"
+    command: [node, /tools/init-secrets.cjs]
+    volumes:
+      - postgres_secret:/secrets/postgres
+      - app_secret:/secrets/app
+      - demo_secret:/secrets/demo
+      - db_data:/existing-db:ro
+    restart: "no"
+
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: tunit
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres/password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - postgres_secret:/run/secrets/postgres:ro
+      - app_secret:/run/secrets/app:ro
+      - ./deploy/docker/init-db.sh:/docker-entrypoint-initdb.d/10-tunit.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U postgres -d tunit"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    shm_size: 128mb
+    restart: unless-stopped
+
+  seed:
+    <<: *app
+    command: [seed]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    <<: *app
+    command: [serve]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, java, -Xmx32m, -cp, /app/health, Healthcheck]
+      interval: 15s
+      timeout: 6s
+      start_period: 45s
+      retries: 12
+    restart: unless-stopped
+
+  demo:
+    <<: *tools
+    command: [node, /tools/check.cjs, demo]
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      TUNIT_CHECK_URL: http://backend:8080
+    volumes:
+      - demo_secret:/run/secrets/demo:ro
+    read_only: true
+    restart: "no"
+
+  web:
+    image: tunit-web:${TUNIT_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: deploy/docker/web.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+      demo:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${TUNIT_HTTP_PORT:-18080}:8080"
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  verify:
+    <<: *tools
+    profiles: [verify]
+    command: [node, /tools/check.cjs, verify]
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      TUNIT_CHECK_URL: http://web:8080
+    volumes:
+      - verification_data:/results
+    restart: "no"
+
+volumes:
+  db_data:
+  postgres_secret:
+  app_secret:
+  demo_secret:
+  verification_data:

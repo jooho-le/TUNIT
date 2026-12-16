@@ -1,0 +1,25 @@
+{
+  "dateKst": "2026-12-08",
+  "environment": "disposable loopback HTTP Spring/PostgreSQL, not JCloud",
+  "groups": [
+    {
+      "id": "B01",
+      "scenario": "실제 가입·로그인·취향 PUT·수락·팔로우·새로고침",
+      "result": "PASS"
+    },
+    {
+      "id": "B02",
+      "scenario": "양측 화면 메시지 송수신·명시적 최신 조회",
+      "result": "PASS"
+    },
+    {
+      "id": "B03",
+      "scenario": "공동 목록 제목·곡 추가·상대 삭제·DB 연결",
+      "result": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "success": false,
+  "failure": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article.social-panel').filter({ hasText: '오늘은 같은 음악으로 연결됐어요.' }).getByLabel('글 수정', { exact: true })\u001b[22m\n"
+}

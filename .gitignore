@@ -1,0 +1,22 @@
+node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+.DS_Store
+.preview/
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+backend/.gradle/
+backend/build/
+frontend/coverage/
+
+# Figma design reference
+/design/
+/frontend/design/Design_Figma/
+
+# Local Python verification bytecode
+__pycache__/

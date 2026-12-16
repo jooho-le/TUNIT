@@ -1,0 +1,125 @@
+{
+  "tables": {
+    "artist_genres": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "artists": {
+      "rows": 7,
+      "fingerprint": "a31d01653e4b1c4591f5f46a6383f50b"
+    },
+    "chat_rooms": {
+      "rows": 3,
+      "fingerprint": "938ece036acb5849fddd87359c8dd5ad"
+    },
+    "connections": {
+      "rows": 3,
+      "fingerprint": "b30697af8d94838bf377ffd9d15da6e4"
+    },
+    "flyway_schema_history": {
+      "rows": 5,
+      "fingerprint": "38fc3ca4b7727fa8ca0e3d3071e88f91"
+    },
+    "follows": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "interest_requests": {
+      "rows": 3,
+      "fingerprint": "11785142b50707aa8e078b88055b5ee5"
+    },
+    "invitations": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "messages": {
+      "rows": 3,
+      "fingerprint": "412894ac5fa6f923e79809e61f4e4508"
+    },
+    "playlist_tracks": {
+      "rows": 3,
+      "fingerprint": "53fef9dd2b3c70f7ac1ddd4186b7be4a"
+    },
+    "playlists": {
+      "rows": 3,
+      "fingerprint": "01babaaf14dff601f882b64d90f6a712"
+    },
+    "post_comments": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "post_likes": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "posts": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "taste_profiles": {
+      "rows": 8,
+      "fingerprint": "8034054be9f24160d9062ed431750e14"
+    },
+    "taste_tags": {
+      "rows": 16,
+      "fingerprint": "e4500e8642033befa5149ecb241d59f7"
+    },
+    "track_artists": {
+      "rows": 52,
+      "fingerprint": "01a98e245b9fc82a52db931897319a3c"
+    },
+    "track_genres": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "tracks": {
+      "rows": 50,
+      "fingerprint": "23753250bdceda811c9857efb5ed84ab"
+    },
+    "user_artists": {
+      "rows": 40,
+      "fingerprint": "829325beba54861e9d7fb3fc533d336e"
+    },
+    "user_taste_tags": {
+      "rows": 16,
+      "fingerprint": "8a72135f6c91795de9f3525dc903ebf9"
+    },
+    "user_tracks": {
+      "rows": 80,
+      "fingerprint": "37b488611addf4f452edc1e4033ae0f5"
+    },
+    "users": {
+      "rows": 8,
+      "fingerprint": "6cb6fc7167f9c112a6b05b758d21f09d"
+    }
+  },
+  "images": {
+    "tunit-backend:local": {
+      "id": "sha256:934d45e3a5ec046b44b8020d27be0f3a4bb8c71cbd11a8b3b547f5a202bfcb5a",
+      "os": "linux",
+      "architecture": "arm64"
+    },
+    "tunit-web:local": {
+      "id": "sha256:10f9d899efb87695af2efb67a53886612bb072285ea609232d1c6ec321ab59d6",
+      "os": "linux",
+      "architecture": "arm64"
+    },
+    "tunit-tools:local": {
+      "id": "sha256:70a70dd57091a1a08f61d352f55563b7a0cef1c535380fd5fdd8b3a8b988bda1",
+      "os": "linux",
+      "architecture": "arm64"
+    }
+  },
+  "ports": {
+    "db": {},
+    "backend": {},
+    "web": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18080"
+        }
+      ]
+    }
+  }
+}

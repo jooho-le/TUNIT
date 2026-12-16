@@ -1,0 +1,206 @@
+{
+  "dateKst": "2026-12-05",
+  "baseCommit": "a35c3098c132cb6f3824c0b1d785790bf74aca18",
+  "fixture": false,
+  "recording": {
+    "realProviderNetwork": true,
+    "fixture": false,
+    "database": "owned disposable PostgreSQL",
+    "jarSha256": "30b455b33c23d929372fbd09d8661af0cc587aafeae8c46d26bd118b34a04b2f",
+    "operations": [
+      {
+        "case": "artist-and-title",
+        "searchHttp": 200,
+        "status": "COMPLETE",
+        "providerStatuses": [
+          {
+            "provider": "MUSICBRAINZ",
+            "status": "OK"
+          }
+        ],
+        "getCatalogWrites": false,
+        "items": 2,
+        "retryAfterSeconds": null,
+        "blockedReasons": [],
+        "selectable": 2,
+        "resolveHttp": 200,
+        "provider": "MUSICBRAINZ",
+        "recordingId": "60653512-157a-47c5-9ac8-50eb82185243",
+        "catalogId": "a24ee945-1536-48b0-a54f-7d9eb5f30466",
+        "dbIdentityMatches": true,
+        "dbCreditCount": 1,
+        "sameUuidOnRepeat": true,
+        "creditsMatchResponse": true,
+        "primarySearchProven": true
+      }
+    ],
+    "primaryRecordingFlow": "PASS",
+    "linkedFallbackFlow": "NOT_VERIFIED",
+    "existingTastePut": "fixture integration only; not exercised with live 5/10 selections",
+    "catalogCounts": {
+      "artists": 1,
+      "tracks": 1,
+      "userArtists": 0,
+      "userTracks": 0,
+      "flyway": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "result": "PASS",
+    "cleanup": "Owned Spring/cluster stopped; temporary credentials removed; development services untouched",
+    "providerHttp": [
+      [
+        "MUSICBRAINZ",
+        "SEARCH",
+        "OK",
+        "1",
+        "200",
+        "null"
+      ],
+      [
+        "MUSICBRAINZ",
+        "LOOKUP",
+        "OK",
+        "1",
+        "200",
+        "null"
+      ]
+    ]
+  },
+  "artistsAndAudioDb": {
+    "fixture": false,
+    "realProviderNetwork": true,
+    "database": "owned disposable PostgreSQL",
+    "checks": [
+      {
+        "provider": "MUSICBRAINZ",
+        "kind": "ARTIST",
+        "searchHttp": 200,
+        "providerStatuses": [
+          {
+            "provider": "MUSICBRAINZ",
+            "status": "OK"
+          }
+        ],
+        "getWrites": false,
+        "selectableCandidates": 1,
+        "resolveHttp": 200,
+        "result": "PASS",
+        "name": "Massive Attack",
+        "dbIdentityMatches": true,
+        "sameUuidOnRepeat": true,
+        "unreviewedImageNotImported": true
+      },
+      {
+        "provider": "THEAUDIODB",
+        "kind": "ARTIST",
+        "searchHttp": 200,
+        "providerStatuses": [
+          {
+            "provider": "MUSICBRAINZ",
+            "status": "DISABLED"
+          },
+          {
+            "provider": "THEAUDIODB",
+            "status": "OK"
+          }
+        ],
+        "getWrites": false,
+        "selectableCandidates": 1,
+        "resolveHttp": 200,
+        "result": "PASS",
+        "name": "Coldplay",
+        "dbIdentityMatches": true,
+        "sameUuidOnRepeat": true,
+        "unreviewedImageNotImported": true
+      },
+      {
+        "provider": "THEAUDIODB",
+        "kind": "TRACK",
+        "searchHttp": 200,
+        "providerStatuses": [
+          {
+            "provider": "MUSICBRAINZ",
+            "status": "DISABLED"
+          },
+          {
+            "provider": "THEAUDIODB",
+            "status": "OK"
+          }
+        ],
+        "items": 1,
+        "getWrites": false,
+        "selectable": 0,
+        "reasons": [
+          "CREDITS_REVIEW_REQUIRED"
+        ],
+        "result": "PASS: real search response, unproven full credits remain blocked"
+      }
+    ],
+    "catalogCounts": "2|0|0|0",
+    "flyway": "1,2,3",
+    "success": true,
+    "ownedProcessesStopped": true
+  },
+  "providerNetwork": [
+    {
+      "provider": "MUSICBRAINZ",
+      "operation": "SEARCH",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "MUSICBRAINZ",
+      "operation": "LOOKUP",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "MUSICBRAINZ",
+      "operation": "SEARCH",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "MUSICBRAINZ",
+      "operation": "LOOKUP",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "THEAUDIODB",
+      "operation": "SEARCH",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "THEAUDIODB",
+      "operation": "LOOKUP",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    },
+    {
+      "provider": "THEAUDIODB",
+      "operation": "SEARCH",
+      "status": "OK",
+      "calls": 1,
+      "httpStatus": 200,
+      "failure": null
+    }
+  ],
+  "scope": "Real external provider -> Spring session/CSRF API -> disposable PostgreSQL. Browser, real preference 5/10 completion, linked fallback, artwork rights and Nginx not verified in this run."
+}

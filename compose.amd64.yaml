@@ -1,0 +1,16 @@
+# Optional Linux AMD64 verification on an ARM64 computer.
+services:
+  init-secrets:
+    platform: linux/amd64
+  db:
+    platform: linux/amd64
+  seed:
+    platform: linux/amd64
+  backend:
+    platform: linux/amd64
+  demo:
+    platform: linux/amd64
+  web:
+    platform: linux/amd64
+  verify:
+    platform: linux/amd64

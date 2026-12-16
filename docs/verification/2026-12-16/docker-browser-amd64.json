@@ -1,0 +1,124 @@
+{
+  "runId": "2026-12-16T08-50-37-445Z-30cd1e3a",
+  "environment": "Actual Chrome -> Docker Nginx -> Spring -> PostgreSQL; no fixtures",
+  "origin": "http://localhost:18081",
+  "groups": [
+    {
+      "id": "UI01",
+      "scenario": "A 화면 가입·별도 로그인·실제 음악 검색·5명/10곡/태그·공개·분석·새로고침 유지",
+      "result": "PASS"
+    },
+    {
+      "id": "UI02",
+      "scenario": "B도 동일한 전체 UI 흐름·격리된 두 컨텍스트의 사용자 UUID 구분",
+      "result": "PASS"
+    },
+    {
+      "id": "UI03",
+      "scenario": "서로 다른 두 공개 계정이 양쪽 사람 찾기 화면에 실제 표시",
+      "result": "PASS"
+    },
+    {
+      "id": "UI04",
+      "scenario": "UI 관심 전송·수신자 수락·양측 연결·발신자403·중복409",
+      "result": "PASS"
+    },
+    {
+      "id": "UI05",
+      "scenario": "대화 전송·상대 화면 조회·공동 목록 제목/곡 저장·상대 표시",
+      "result": "PASS"
+    },
+    {
+      "id": "UI06",
+      "scenario": "모바일 홈 가로 넘침 없음·양측 UI 로그아웃·세션 제거·보호 API401",
+      "result": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "serverFailures": [],
+  "expectedRejections": [
+    {
+      "route": "/interests/8b3afcf1-3b44-450e-baff-410a9b1cb9cd/accept",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "route": "/interests",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "route": "/auth/me",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "route": "/auth/me",
+      "method": "GET",
+      "status": 401
+    }
+  ],
+  "imageResponses": [
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    },
+    {
+      "host": "upload.wikimedia.org",
+      "status": 200
+    }
+  ],
+  "success": true,
+  "cookie": {
+    "name": "TUNIT_DOCKER_SESSION",
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  "ids": {
+    "userA": "34d922e1-a968-4895-8b96-1623fae2980b",
+    "userB": "d80536bb-be16-43ba-ba8f-15fda4ca5c7a",
+    "request": "8b3afcf1-3b44-450e-baff-410a9b1cb9cd",
+    "connection": "21b9caa9-8816-45c0-a7b2-e1b13cf8d319"
+  }
+}

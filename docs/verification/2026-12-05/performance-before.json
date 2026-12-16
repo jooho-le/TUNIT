@@ -1,0 +1,236 @@
+[
+  {
+    "concurrency": 1,
+    "warmupSeconds": 10,
+    "measurementSeconds": 60.03,
+    "scenarios": {
+      "catalog": {
+        "count": 687,
+        "p50Ms": 7.38,
+        "p95Ms": 10.82,
+        "p99Ms": 33.94,
+        "p99ReferenceOnly": true,
+        "limitMs": 500,
+        "pass": true
+      },
+      "profile": {
+        "count": 687,
+        "p50Ms": 2.54,
+        "p95Ms": 4.15,
+        "p99Ms": 9.85,
+        "p99ReferenceOnly": true,
+        "limitMs": 500,
+        "pass": true
+      },
+      "recommendation": {
+        "count": 687,
+        "p50Ms": 18.78,
+        "p95Ms": 24.69,
+        "p99Ms": 86.27,
+        "p99ReferenceOnly": true,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "taste": {
+        "count": 687,
+        "p50Ms": 2.89,
+        "p95Ms": 5.65,
+        "p99Ms": 18.04,
+        "p99ReferenceOnly": true,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "interest": {
+        "count": 687,
+        "p50Ms": 3.2,
+        "p95Ms": 6.08,
+        "p99Ms": 16.78,
+        "p99ReferenceOnly": true,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "accept": {
+        "count": 687,
+        "p50Ms": 1.5,
+        "p95Ms": 3.69,
+        "p99Ms": 8.19,
+        "p99ReferenceOnly": true,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "disconnect": {
+        "count": 687,
+        "p50Ms": 0.94,
+        "p95Ms": 2.48,
+        "p99Ms": 6.11,
+        "p99ReferenceOnly": true,
+        "limitMs": 1000,
+        "pass": true
+      }
+    },
+    "unexpectedErrors": 0,
+    "unexpectedErrorRate": 0.0,
+    "maxCpuPercent": 67.0,
+    "maxRssKiB": 419024,
+    "postgresStatements": 397774,
+    "configuredPoolMaximum": 10,
+    "failures": [],
+    "pass": true
+  },
+  {
+    "concurrency": 5,
+    "warmupSeconds": 10,
+    "measurementSeconds": 60.03,
+    "scenarios": {
+      "catalog": {
+        "count": 3631,
+        "p50Ms": 5.09,
+        "p95Ms": 9.75,
+        "p99Ms": 22.02,
+        "p99ReferenceOnly": false,
+        "limitMs": 500,
+        "pass": true
+      },
+      "profile": {
+        "count": 3631,
+        "p50Ms": 1.95,
+        "p95Ms": 4.07,
+        "p99Ms": 9.63,
+        "p99ReferenceOnly": false,
+        "limitMs": 500,
+        "pass": true
+      },
+      "recommendation": {
+        "count": 3631,
+        "p50Ms": 19.64,
+        "p95Ms": 34.9,
+        "p99Ms": 51.23,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "taste": {
+        "count": 3631,
+        "p50Ms": 2.04,
+        "p95Ms": 4.28,
+        "p99Ms": 6.84,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "interest": {
+        "count": 3631,
+        "p50Ms": 3.85,
+        "p95Ms": 7.15,
+        "p99Ms": 10.14,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "accept": {
+        "count": 3631,
+        "p50Ms": 1.46,
+        "p95Ms": 3.17,
+        "p99Ms": 5.08,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "disconnect": {
+        "count": 3631,
+        "p50Ms": 0.96,
+        "p95Ms": 2.39,
+        "p99Ms": 4.21,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      }
+    },
+    "unexpectedErrors": 0,
+    "unexpectedErrorRate": 0.0,
+    "maxCpuPercent": 177.1,
+    "maxRssKiB": 385680,
+    "postgresStatements": 2102350,
+    "configuredPoolMaximum": 10,
+    "failures": [],
+    "pass": true
+  },
+  {
+    "concurrency": 10,
+    "warmupSeconds": 10,
+    "measurementSeconds": 60.07,
+    "scenarios": {
+      "catalog": {
+        "count": 7130,
+        "p50Ms": 5.55,
+        "p95Ms": 8.95,
+        "p99Ms": 14.16,
+        "p99ReferenceOnly": false,
+        "limitMs": 500,
+        "pass": true
+      },
+      "profile": {
+        "count": 7130,
+        "p50Ms": 2.13,
+        "p95Ms": 3.77,
+        "p99Ms": 5.45,
+        "p99ReferenceOnly": false,
+        "limitMs": 500,
+        "pass": true
+      },
+      "recommendation": {
+        "count": 7130,
+        "p50Ms": 24.34,
+        "p95Ms": 34.57,
+        "p99Ms": 43.93,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "taste": {
+        "count": 7130,
+        "p50Ms": 1.96,
+        "p95Ms": 3.36,
+        "p99Ms": 4.3,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "interest": {
+        "count": 7130,
+        "p50Ms": 4.12,
+        "p95Ms": 6.55,
+        "p99Ms": 8.8,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "accept": {
+        "count": 7130,
+        "p50Ms": 1.42,
+        "p95Ms": 2.7,
+        "p99Ms": 3.77,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      },
+      "disconnect": {
+        "count": 7130,
+        "p50Ms": 0.96,
+        "p95Ms": 1.94,
+        "p99Ms": 2.63,
+        "p99ReferenceOnly": false,
+        "limitMs": 1000,
+        "pass": true
+      }
+    },
+    "unexpectedErrors": 0,
+    "unexpectedErrorRate": 0.0,
+    "maxCpuPercent": 196.5,
+    "maxRssKiB": 307584,
+    "postgresStatements": 4128271,
+    "configuredPoolMaximum": 10,
+    "failures": [],
+    "pass": true
+  }
+]

@@ -1,0 +1,17 @@
+# Public HTTP is exclusively for synthetic school assessment data.
+server:
+  address: 127.0.0.1
+  port: 8081
+  forward-headers-strategy: none
+  servlet:
+    session:
+      timeout: 15m
+      cookie:
+        name: TUNIT_ASSESSMENT_SESSION
+        secure: false
+        http-only: true
+        same-site: lax
+spring:
+  jpa:
+    show-sql: false
+app.logging.directory: ${TUNIT_LOG_DIRECTORY:/var/log/tunit-assessment}

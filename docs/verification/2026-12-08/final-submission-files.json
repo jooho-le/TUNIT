@@ -1,0 +1,178 @@
+{
+  "dateKst": "2026-12-08",
+  "branch": "dev",
+  "baselineCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "deployedCodeCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "release": "20261207T205517-assessment-06ce60d",
+  "applicationCodeChanged": false,
+  "newCommitOrPushPerformed": false,
+  "documentChangesPublished": false,
+  "historicalImplementationManifest": "changed-files.json",
+  "files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "backend/README.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "deploy/jcloud/assessment/README.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/README.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/ai-usage.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/api-spec.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/architecture.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/assets/readme/README.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/development.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/erd.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/report-assets/README.md",
+      "status": "modified",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-chat.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-comparison.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-feed-mobile.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-feed.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-my-taste.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-assets/deployed-playlist.png",
+      "status": "new",
+      "scope": "actual public deployment screenshot"
+    },
+    {
+      "path": "docs/report-verification.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/report.html",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/report.pdf",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/screens.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/submission/README.md",
+      "status": "new",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/submission/demo-db.sql",
+      "status": "new",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/submission/video-script.md",
+      "status": "new",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/test-results.md",
+      "status": "modified",
+      "scope": "documentation and submission material"
+    },
+    {
+      "path": "docs/verification/2026-12-08/automated.json",
+      "status": "modified",
+      "scope": "verification evidence and provenance"
+    },
+    {
+      "path": "docs/verification/2026-12-08/final-submission-files.json",
+      "status": "new",
+      "scope": "verification evidence and provenance"
+    },
+    {
+      "path": "docs/verification/2026-12-08/jcloud-final-submission.json",
+      "status": "new",
+      "scope": "verification evidence and provenance"
+    },
+    {
+      "path": "docs/verification/2026-12-08/report-qa.json",
+      "status": "modified",
+      "scope": "verification evidence and provenance"
+    },
+    {
+      "path": "docs/work-log/2026-12-08-final-deployment-submission.md",
+      "status": "new",
+      "scope": "required work record"
+    },
+    {
+      "path": "docs/work-log/README.md",
+      "status": "modified",
+      "scope": "required work record"
+    },
+    {
+      "path": "scripts/build-report.py",
+      "status": "modified",
+      "scope": "manual verification or report generation tool"
+    },
+    {
+      "path": "scripts/verification/jcloud-submission.cjs",
+      "status": "new",
+      "scope": "manual verification or report generation tool"
+    }
+  ]
+}

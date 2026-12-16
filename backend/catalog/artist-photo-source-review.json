@@ -1,0 +1,163 @@
+{
+  "scope": "Separate opt-in photo update; no commercial/portrait endorsement permission inferred. Keep credits available.",
+  "approvedArtistPhotos": 6,
+  "catalogArtists": 7,
+  "approvedTrackCovers": 0,
+  "catalogTracks": 50,
+  "reviews": [
+    {
+      "artistId": "90717cff-baa3-5c69-b673-5cdd27082b78",
+      "artistExternalId": "tunit-seed-v1/artist/bts",
+      "artistName": "BTS",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BTS_at_the_White_House_on_May_31,_2022.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/BTS_at_the_White_House_on_May_31%2C_2022.jpg",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/BTS_at_the_White_House_on_May_31%2C_2022.jpg",
+      "author": "The White House",
+      "license": "PD-USGov / Executive Office of the President",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-POTUS",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "공식 미국 연방정부 제작 사진. 미국 공공영역 표시를 확인; 세계 전역의 초상·보증 권리 허가는 의미하지 않음.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1482046,
+        "redirectedToDifferentHost": false
+      }
+    },
+    {
+      "artistId": "8c314524-f607-5199-9ce5-29734008a1b9",
+      "artistExternalId": "tunit-seed-v1/artist/coldplay",
+      "artistName": "Coldplay",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ColdPlay.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/ColdPlay.jpg",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/ColdPlay.jpg",
+      "author": "Juliana Phang",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "공연 사진; 표시 영역에 맞춘 CSS 크롭.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 145576,
+        "redirectedToDifferentHost": false
+      }
+    },
+    {
+      "artistId": "f089f7c0-ce61-5c20-9622-5e3764c12cee",
+      "artistExternalId": "tunit-seed-v1/artist/iu",
+      "artistName": "IU",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IU_headshot.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/IU_headshot.jpg",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/IU_headshot.jpg",
+      "author": "Michael Comella",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "원본에서 발췌한 IU headshot; 표시 크롭을 포함한 이미지 파생 부분은 같은 라이선스.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 103609,
+        "redirectedToDifferentHost": false
+      }
+    },
+    {
+      "artistId": "6323c276-5bbc-5927-a351-2c9d5760b90b",
+      "artistExternalId": "tunit-seed-v1/artist/newjeans",
+      "artistName": "NewJeans",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_MMA_NewJeans.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2023_MMA_NewJeans.jpg",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2023_MMA_NewJeans.jpg",
+      "author": "티비텐 / K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "2023 MMA 단체 사진; 영상 추출본의 라이선스 및 귀속 문구 확인, CSS 크롭.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 294835,
+        "redirectedToDifferentHost": false
+      }
+    },
+    {
+      "artistId": "79e6bf2a-c4cc-5ba0-b493-8f947a87b643",
+      "artistExternalId": "tunit-seed-v1/artist/halsey",
+      "artistName": "Halsey",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halsey_in_2024.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Halsey_in_2024.jpg",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Halsey_in_2024.jpg",
+      "author": "Justin Higuchi; crop: HRQ",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "Amazon Music Live 2024 공연 원본의 크롭; CSS 크롭 추가 가능.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 3427394,
+        "redirectedToDifferentHost": false
+      }
+    },
+    {
+      "artistId": "0392b043-fbbb-5991-bd2c-0c5eaa8aa445",
+      "artistExternalId": "tunit-seed-v1/artist/sia",
+      "artistName": "Sia",
+      "provider": "REVIEWED_EXTERNAL / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sia_%285423995397%29_%28Cropped%29.png",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sia_%285423995397%29_%28Cropped%29.png",
+      "finalHttpsUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sia_%285423995397%29_%28Cropped%29.png",
+      "author": "Steve Collis; crop: Q1q2q3qwertz",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "identityReview": "Source caption and visual review match this artist; artist portrait/performance, not album art.",
+      "reviewer": "Codex: source license, identity and original-image review",
+      "reviewedAt": "2026-11-29T23:09:58.810221+00:00",
+      "usage": "NON_COMMERCIAL_DEVELOPMENT",
+      "attributionUrl": "/assets/catalog-media/credits.html",
+      "modifications": "Big Day Out Melbourne 2011 공연 크롭; CSS 크롭 추가 가능.",
+      "httpReview": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 684563,
+        "redirectedToDifferentHost": false
+      }
+    }
+  ],
+  "pending": [
+    {
+      "asset": "The Beatles artist photo",
+      "reason": "Candidate PD-US no-notice portrait has unresolved territorial scope for this Korean app. Leave null."
+    },
+    {
+      "asset": "50 track front covers",
+      "reason": "No verified per-cover display grant. A candidate labelled Parachutes album cover was visually a disc; reject identity mismatch. No logo/artist substitution."
+    }
+  ]
+}

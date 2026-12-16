@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">TUNIT decorative mark proposals</title>
+  <desc id="desc">Three vector proposals. C, connection orbits, was approved and implemented. A and B are archived alternatives.</desc>
+  <defs>
+    <g id="record" fill="none" stroke="currentColor" stroke-width="2">
+      <circle r="58"/><circle r="48"/><circle r="38"/>
+      <circle r="16" fill="currentColor" stroke="none"/>
+      <circle r="3" fill="#A66BFF" stroke="none"/>
+    </g>
+    <g id="records">
+      <g transform="translate(-29,-9)" color="#171717"><use href="#record"/></g>
+      <g transform="translate(31,15)" color="#FFF21A"><use href="#record"/></g>
+    </g>
+    <g id="ribbon" fill="none" stroke-linecap="round">
+      <path d="M-92 10C-74 10-74-38-56-38S-38 38-20 38-2-54 16-54 34 54 52 54 70-10 92-10" stroke="#171717" stroke-width="14"/>
+      <path d="M-92-5C-74-5-74-53-56-53S-38 23-20 23-2-69 16-69 34 39 52 39 70-25 92-25" stroke="#FFF21A" stroke-width="12"/>
+    </g>
+    <g id="orbits" fill="none" stroke-width="3">
+      <ellipse rx="90" ry="38" transform="rotate(-38)" stroke="#171717"/>
+      <ellipse rx="90" ry="38" transform="rotate(38)" stroke="#FFF21A"/>
+      <circle cx="0" cy="0" r="7" fill="#FFF21A" stroke="none"/>
+      <circle cx="70" cy="46" r="8" fill="#171717" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1200" height="600" fill="#171717"/>
+  <g font-family="Arial, sans-serif" fill="#FFF21A">
+    <text x="40" y="48" font-size="16" letter-spacing="2">TUNIT / MARK STUDY</text>
+    <text x="1160" y="48" font-size="11" text-anchor="end" letter-spacing="1">C APPROVED · A/B ARCHIVED</text>
+  </g>
+  <g fill="#A66BFF">
+    <rect x="40" y="80" width="360" height="330" rx="20"/>
+    <rect x="420" y="80" width="360" height="330" rx="20"/>
+    <rect x="800" y="80" width="360" height="330" rx="20"/>
+  </g>
+  <use href="#records" x="220" y="245"/>
+  <use href="#ribbon" x="600" y="260"/>
+  <use href="#orbits" x="980" y="245"/>
+  <g font-family="Arial, sans-serif" fill="#FFF21A" font-size="21" letter-spacing="1">
+    <text x="40" y="454">A / OVERLAPPING RECORDS</text>
+    <text x="420" y="454">B / FREQUENCY RIBBON</text>
+    <text x="800" y="454">C / CONNECTION ORBITS</text>
+  </g>
+  <g fill="#A66BFF">
+    <rect x="40" y="502" width="92" height="76" rx="10"/>
+    <rect x="420" y="502" width="92" height="76" rx="10"/>
+    <rect x="800" y="502" width="92" height="76" rx="10"/>
+  </g>
+  <g transform="translate(86,540) scale(.3)"><use href="#records"/></g>
+  <g transform="translate(466,546) scale(.3)"><use href="#ribbon"/></g>
+  <g transform="translate(846,540) scale(.3)"><use href="#orbits"/></g>
+  <path d="M40 488H1160" stroke="#A66BFF" stroke-width="1"/>
+</svg>

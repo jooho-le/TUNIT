@@ -1,0 +1,151 @@
+{
+  "usage": "NON_COMMERCIAL_DEVELOPMENT",
+  "provider": "MANUAL_REVIEWED",
+  "artists": [
+    {
+      "externalId": "tunit-seed-v1/artist/bts",
+      "internalId": "90717cff-baa3-5c69-b673-5cdd27082b78",
+      "name": "BTS",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://ibighit.com/legacy/bts/be-ko.html",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/bts",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/BTS_at_the_White_House_on_May_31%2C_2022.jpg",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:BTS_at_the_White_House_on_May_31,_2022.jpg ; https://commons.wikimedia.org/wiki/Template:PD-USGov-POTUS ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/coldplay",
+      "internalId": "8c314524-f607-5199-9ce5-29734008a1b9",
+      "name": "Coldplay",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.theaudiodb.com/api/v1/json/123/searchtrack.php?s=Coldplay&t=Yellow",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/coldplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/ColdPlay.jpg",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:ColdPlay.jpg ; https://creativecommons.org/licenses/by/2.0/ ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/iu",
+      "internalId": "f089f7c0-ce61-5c20-9622-5e3764c12cee",
+      "name": "IU",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.edam-ent.com/html/sub02/sub02_0201.php?bbsCode=b_notice02&idx=87&page=1&vType=view",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/iu",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/IU_headshot.jpg",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:IU_headshot.jpg ; https://creativecommons.org/licenses/by-sa/3.0/ ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/newjeans",
+      "internalId": "6323c276-5bbc-5927-a351-2c9d5760b90b",
+      "name": "NewJeans",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://www.newjeans.jp/discography/bsmjzj",
+        "reviewedAt": "2026-11-29T22:06:41.589361Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/newjeans",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2023_MMA_NewJeans.jpg",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:2023_MMA_NewJeans.jpg ; https://creativecommons.org/licenses/by/3.0/ ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/halsey",
+      "internalId": "79e6bf2a-c4cc-5ba0-b493-8f947a87b643",
+      "name": "Halsey",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/halsey",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Halsey_in_2024.jpg",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:Halsey_in_2024.jpg ; https://creativecommons.org/licenses/by/2.0/ ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    },
+    {
+      "externalId": "tunit-seed-v1/artist/sia",
+      "internalId": "0392b043-fbbb-5991-bd2c-0c5eaa8aa445",
+      "name": "Sia",
+      "approval": {
+        "approved": true,
+        "reviewer": "Codex: public metadata source comparison",
+        "reference": "https://shop.weverse.io/ja/shop/USD/artists/2/sales/3398",
+        "reviewedAt": "2026-11-29T22:17:31.050560Z"
+      },
+      "genres": [],
+      "reuse": null,
+      "image": {
+        "provider": "REVIEWED_EXTERNAL",
+        "artistExternalId": "tunit-seed-v1/artist/sia",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sia_%285423995397%29_%28Cropped%29.png",
+        "approval": {
+          "approved": true,
+          "reviewer": "Codex: source license, identity and original-image review",
+          "reference": "https://commons.wikimedia.org/wiki/File:Sia_%285423995397%29_%28Cropped%29.png ; https://creativecommons.org/licenses/by/2.0/ ; backend/catalog/artist-photo-source-review.json",
+          "reviewedAt": "2026-11-29T23:09:58.810221+00:00"
+        }
+      }
+    }
+  ],
+  "tracks": []
+}

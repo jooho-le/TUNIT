@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: tunit
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    clean-disabled: true
+server:
+  port: ${SERVER_PORT:8080}
+  address: 127.0.0.1
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:true}
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:5173}
+  musicbrainz:
+    enabled: ${MUSICBRAINZ_ENABLED:false}
+    user-agent: ${MUSICBRAINZ_USER_AGENT:}
+  theaudiodb:
+    enabled: ${THEAUDIODB_ENABLED:false}
+    metadata-enabled: ${THEAUDIODB_METADATA_ENABLED:false}
+    user-agent: ${THEAUDIODB_USER_AGENT:}
+    v1-key: ${THEAUDIODB_V1_KEY:123}
+  catalog:
+    artwork-manifest: ${CATALOG_ARTWORK_MANIFEST:}
+    external-hosts: ${CATALOG_EXTERNAL_HOSTS:}
+    artwork-hosts: ${CATALOG_ARTWORK_HOSTS:}
+    live:
+      enabled: ${CATALOG_LIVE_SEARCH_ENABLED:false}
+      musicbrainz-enabled: ${CATALOG_LIVE_MUSICBRAINZ_ENABLED:false}
+      theaudiodb-enabled: ${CATALOG_LIVE_THEAUDIODB_ENABLED:false}
+      min-query-length: ${CATALOG_LIVE_MIN_QUERY_LENGTH:2}
+      result-limit: ${CATALOG_LIVE_RESULT_LIMIT:20}
+      cache-ttl-seconds: ${CATALOG_LIVE_CACHE_TTL_SECONDS:300}
+      negative-ttl-seconds: ${CATALOG_LIVE_NEGATIVE_TTL_SECONDS:30}
+      token-ttl-seconds: ${CATALOG_LIVE_TOKEN_TTL_SECONDS:600}
+      per-user-rpm: ${CATALOG_LIVE_PER_USER_RPM:6}
+      request-budget-ms: ${CATALOG_LIVE_REQUEST_BUDGET_MS:6000}
+      provider-timeout-ms: ${CATALOG_LIVE_PROVIDER_TIMEOUT_MS:3000}
+      cache-capacity: ${CATALOG_LIVE_CACHE_CAPACITY:1000}
+      token-capacity: ${CATALOG_LIVE_TOKEN_CAPACITY:10000}
+  ai:
+    embedding-enabled: ${AI_EMBEDDING_ENABLED:false}
+  # Reserved for later integrations; no AI or external service is enabled here.
+  # The API currently supports same-origin session requests only.
+
+server.error:
+  include-message: never
+  include-stacktrace: never
+  include-binding-errors: never

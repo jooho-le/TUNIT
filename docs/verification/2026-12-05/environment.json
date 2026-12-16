@@ -1,0 +1,13 @@
+{
+  "dateKst": "2026-12-05",
+  "baseCommit": "210e9aad959e2db4d32ee18b6a9f2feb02f6735d",
+  "os": "macOS 26.6",
+  "logicalCpuCount": 8,
+  "physicalMemoryGiB": 16,
+  "java": "OpenJDK 21.0.12.1",
+  "postgres": "PostgreSQL 16.15",
+  "data": "Temporary DB only: 63 artists/63 tracks plus resolved test candidates, 20 COMPLETE/public users, synthetic GENRE and MOOD",
+  "transport": "Real HTTP/session/CSRF/Spring/JPA/PostgreSQL; test-classpath fixture providers. No new actual external-provider calls.",
+  "pool": "Hikari maximum 10; observed PostgreSQL JDBC connection samples reported separately",
+  "secrets": "No credentials, cookies, candidate tokens or raw queries included in tracked evidence"
+}

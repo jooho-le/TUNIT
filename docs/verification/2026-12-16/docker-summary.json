@@ -1,0 +1,94 @@
+{
+  "dateKst": "2026-12-16",
+  "baseCommit": "e8e0ce62a3111a5a17f8e409b282681c4dc5f891",
+  "scope": "Docker-local implementation only; existing dev changes, UI, JCloud and development DB preserved; no commit/push/deploy",
+  "host": "macOS ARM64; Docker Desktop Linux VM; AMD64 runtime under emulation",
+  "sourceBuild": {
+    "arm64": "PASS",
+    "amd64": "PASS"
+  },
+  "standaloneImageLoad": {
+    "result": "PASS",
+    "platform": "linux/amd64",
+    "freshDatabase": true,
+    "buildAtStartup": false,
+    "pullAtStartup": false,
+    "archive": ".preview/docker-assessment-2026-12-16/submission/tunit-docker-linux-amd64.tar",
+    "bytes": 354591744,
+    "sha256": "06a7974f89c8880dba3eceb348a126b9228b26af36c3e9671c85be9eb4c13d22"
+  },
+  "actualHttpGroups": {
+    "arm64": {
+      "pass": 10,
+      "fail": 0
+    },
+    "amd64": {
+      "pass": 10,
+      "fail": 0
+    }
+  },
+  "actualChromeGroups": {
+    "arm64": {
+      "pass": 6,
+      "fail": 0
+    },
+    "amd64": {
+      "pass": 6,
+      "fail": 0
+    }
+  },
+  "persistence": {
+    "result": "PASS",
+    "scope": "stop/up/reseed/demo",
+    "unchangedTableFingerprints": 23,
+    "users": 8,
+    "catalogDuplicateInserts": 0,
+    "photoDuplicateUpdates": 0,
+    "demoExistingAccountsCreated": 0
+  },
+  "regression": {
+    "backend": {
+      "tests": 218,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "pass": 128,
+      "fail": 0,
+      "files": 17
+    },
+    "openApiTypes": "PASS",
+    "dockerFrontendTypeScriptViteBuild": "PASS"
+  },
+  "knownLimits": [
+    "Professor-specific image, registry and submission format were not provided; no grade guarantee.",
+    "AMD64 ran under emulation on this ARM host, not on an independent AMD64 physical host.",
+    "Album artwork remains unapproved 0/50; existing default artwork preserved.",
+    "Live external music search and AI are OFF by default; no new provider verification.",
+    "Changes and image archive have not been committed, pushed, published or submitted."
+  ],
+  "endState": {
+    "nativeLocalUrl": "http://localhost:18080",
+    "nativeStack": "healthy; left running for inspection",
+    "amd64TestStack": "stopped after successful verification; volumes preserved"
+  },
+  "evidence": [
+    "docker-runtime.json",
+    "docker-http-arm64.json",
+    "docker-browser-arm64.json",
+    "docker-http-amd64.json",
+    "docker-browser-amd64.json",
+    "docker-persistence-before.json",
+    "docker-persistence-after.json"
+  ],
+  "finalReview": {
+    "composeAndAmd64Override": "PASS",
+    "javascriptAndShellSyntax": "PASS",
+    "gitDiffWhitespace": "PASS",
+    "localDocumentLinks": "PASS",
+    "privateValueScan": "PASS",
+    "businessUiAndJcloudSourcesUnchanged": true,
+    "amd64StoppedAndVolumesPreserved": true
+  }
+}

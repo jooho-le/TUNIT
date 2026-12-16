@@ -1,0 +1,9 @@
+# Explicit operator installation is required. Does not modify shared journald retention.
+[Unit]
+Description=Daily TUNIT-only log retention
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=tunit-log-maintenance.service
+[Install]
+WantedBy=timers.target

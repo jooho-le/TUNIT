@@ -1,0 +1,260 @@
+{
+  "dateKst": "2026-12-08",
+  "sourceCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+  "release": "20261207T205517-assessment-06ce60d",
+  "origin": "http://s.jedutools.io:23107",
+  "expiresAt": "2026-12-21T14:59:59Z",
+  "profile": "assessment-http",
+  "migrations": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "domainTables": 22,
+  "apiOperations": 55,
+  "databaseBackup": {
+    "exists": true,
+    "sizeBytes": 72257,
+    "mode": "0o600"
+  },
+  "preservation": {
+    "allOriginalAssessmentTablesBeforeTesting": true,
+    "allOriginalRowsAfterTesting": true,
+    "productionData": true,
+    "productionEnvironment": true,
+    "productionPid": true,
+    "productionRelease": true,
+    "productionSecureCookie": true,
+    "assessmentExpiry": true,
+    "nginxConfig": true
+  },
+  "runtime": {
+    "services": {
+      "tunit": "active",
+      "tunit-assessment": "active",
+      "nginx": "active",
+      "postgresql": "active"
+    },
+    "enabled": {
+      "tunit-assessment": "enabled",
+      "nginx": "enabled",
+      "postgresql": "enabled"
+    },
+    "assessmentCookieSecure": false,
+    "assessmentEnvironmentFileMode": "0o600",
+    "databaseAndBackendsLoopbackOnly": true,
+    "listenerNotation": "IPv4 loopback and IPv4-mapped IPv6 loopback normalized with ipaddress"
+  },
+  "browser": {
+    "dateKst": "2026-12-08",
+    "environment": "Actual external HTTP JCloud + Nginx + Spring + PostgreSQL; no fixture interception",
+    "origin": "http://s.jedutools.io:23107",
+    "sourceCommit": "06ce60d8b38d79a211ee52103f014aafbf476089",
+    "groups": [
+      {
+        "id": "P01",
+        "scenario": "외부 UI 가입·로그인·검색·아티스트5/곡10/태그·분석·새로고침 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "P02",
+        "scenario": "실제 추천·UI 관심 요청/수락·양측 연결·발신자 수락403·중복409",
+        "result": "PASS"
+      },
+      {
+        "id": "B01",
+        "scenario": "실제 가입·로그인·취향 PUT·수락·팔로우·새로고침",
+        "result": "PASS"
+      },
+      {
+        "id": "B02",
+        "scenario": "양측 화면 메시지 송수신·명시적 최신 조회",
+        "result": "PASS"
+      },
+      {
+        "id": "B03",
+        "scenario": "공동 목록 제목·곡 추가·상대 삭제·DB 연결",
+        "result": "PASS"
+      },
+      {
+        "id": "B04",
+        "scenario": "글 작성/수정·좋아요·댓글·새로고침·작성자 권한403",
+        "result": "PASS"
+      },
+      {
+        "id": "B05",
+        "scenario": "비공개 전환 즉시404/숨김·팔로잉 필터",
+        "result": "PASS"
+      },
+      {
+        "id": "B06",
+        "scenario": "390px 실제 모바일 레이아웃/가로 넘침 없음",
+        "result": "PASS"
+      },
+      {
+        "id": "B07",
+        "scenario": "CSRF403·연결 해제 후 양측 접근404/화면 차단",
+        "result": "PASS"
+      },
+      {
+        "id": "B08",
+        "scenario": "글 삭제 UI·댓글/좋아요 정리·기존 취향/추천 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "P03",
+        "scenario": "실제 초대 동의·생성·상대 참여·친구 비교 화면",
+        "result": "PASS"
+      },
+      {
+        "id": "P04",
+        "scenario": "공개 프로필/분석 화면·모바일 홈·기존 기능 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "P05",
+        "scenario": "양측 UI 로그아웃·쿠키 제거·보호 API401",
+        "result": "PASS"
+      }
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedRejections": [
+      {
+        "route": "/interests/e89b56b2-ad6f-4b34-959b-7f026557bffc/accept",
+        "method": "POST",
+        "status": 403
+      },
+      {
+        "route": "/interests",
+        "method": "POST",
+        "status": 409
+      },
+      {
+        "route": "/posts/15f2aa5d-7c61-48d9-8273-b12b3053fe09",
+        "method": "PATCH",
+        "status": 403
+      },
+      {
+        "route": "/posts/15f2aa5d-7c61-48d9-8273-b12b3053fe09",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "route": "/connections/fc623a2c-388e-46bd-bfb4-f26e9095671c/messages",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "route": "/connections/fc623a2c-388e-46bd-bfb4-f26e9095671c/playlist",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "route": "/posts/15f2aa5d-7c61-48d9-8273-b12b3053fe09",
+        "method": "GET",
+        "status": 404
+      }
+    ],
+    "imageResponses": [
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      },
+      {
+        "host": "upload.wikimedia.org",
+        "status": 200
+      }
+    ],
+    "success": true,
+    "cookie": {
+      "name": "TUNIT_ASSESSMENT_SESSION",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "ids": {
+      "userA": "f6135a6b-d760-4365-886d-7c9a012c7729",
+      "userB": "6bb9e109-d47f-432e-951d-2df434f35907",
+      "request": "e89b56b2-ad6f-4b34-959b-7f026557bffc",
+      "connection": "fc623a2c-388e-46bd-bfb4-f26e9095671c"
+    }
+  },
+  "databaseCounts": {
+    "artist_genres": 0,
+    "artists": 7,
+    "chat_rooms": 1,
+    "connections": 0,
+    "follows": 2,
+    "interest_requests": 2,
+    "invitations": 2,
+    "messages": 2,
+    "playlist_tracks": 1,
+    "playlists": 1,
+    "post_comments": 0,
+    "post_likes": 0,
+    "posts": 0,
+    "taste_profiles": 5,
+    "taste_tags": 16,
+    "track_artists": 52,
+    "track_genres": 0,
+    "tracks": 50,
+    "user_artists": 25,
+    "user_taste_tags": 10,
+    "user_tracks": 50,
+    "users": 5
+  },
+  "ownedTestData": {
+    "profilesComplete": 2,
+    "artistsSelected": 10,
+    "tracksSelected": 20,
+    "tagsSelected": 4,
+    "passwordsAreBcrypt": true,
+    "acceptedRequests": 1,
+    "activeConnections": 0,
+    "messagesRetained": 2,
+    "postsAfterOwnDelete": 0,
+    "completedInvitations": 1
+  },
+  "videoRecorded": false,
+  "lmsSubmitted": false,
+  "demonstrationSqlReadOnly": "PASS"
+}

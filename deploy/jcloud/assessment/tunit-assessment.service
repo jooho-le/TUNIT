@@ -1,0 +1,33 @@
+[Unit]
+Description=TUNIT synthetic school assessment API (HTTP exception)
+After=network.target postgresql.service
+Wants=postgresql.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+[Service]
+Type=simple
+User=tunit-assessment
+Group=tunit-assessment
+WorkingDirectory=/srv/tunit/assessment/current/backend
+EnvironmentFile=/etc/tunit/assessment.env
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -jar /srv/tunit/assessment/current/backend/tunit.jar
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=90
+TimeoutStopSec=30
+UMask=0027
+MemoryMax=1024M
+TasksMax=256
+LogsDirectory=tunit-assessment
+LogsDirectoryMode=0750
+StateDirectory=tunit-assessment
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/tunit-assessment /var/lib/tunit-assessment
+StandardOutput=null
+StandardError=null
+[Install]
+WantedBy=multi-user.target

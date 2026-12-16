@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "usage": "NON_COMMERCIAL_DEVELOPMENT",
+  "metadataReference": "backend/catalog/manual-seed-reviewed.json; sha256=81a38f884935c08c54658f4457bd3846dc2d18ff2b5ee8197d260abeec4ee974; review=docs/artwork-source-review.md",
+  "albums": [
+    {
+      "albumId": "be-2020",
+      "title": "BE",
+      "version": "BE original studio album tracklist (2020); Skit excluded",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2376379",
+      "releaseMbid": null,
+      "releaseGroupMbid": "7917fe48-906d-464f-9909-0e4d18d59192",
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=BTS&a=BE",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "5fa5fed5-f7af-5c92-8068-d895788c277c",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/01",
+          "title": "Life Goes On"
+        },
+        {
+          "internalId": "8ebe0936-04ca-58eb-af3b-7b42b22574e8",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/02",
+          "title": "내 방을 여행하는 법"
+        },
+        {
+          "internalId": "cd5ceb29-149c-5dbc-9ba4-588fb32ecdb6",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/03",
+          "title": "Blue & Grey"
+        },
+        {
+          "internalId": "2fd8a0f0-ea87-507c-82b3-bb9486dd5600",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/05",
+          "title": "잠시"
+        },
+        {
+          "internalId": "cf0f76de-bac0-5c5c-a375-209a8eda93dc",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/06",
+          "title": "병"
+        },
+        {
+          "internalId": "fddfa98c-c870-551f-bc2b-c1074956553b",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/07",
+          "title": "Stay"
+        },
+        {
+          "internalId": "ce9ff4f3-a1b9-54ab-a070-78ef67209d37",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/be-2020/08",
+          "title": "Dynamite"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "get-up-2023",
+      "title": "Get Up",
+      "version": "Get Up original EP tracklist PDCV-5076 (2023)",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2422455",
+      "releaseMbid": null,
+      "releaseGroupMbid": "d2b0e110-fe62-4c91-9504-5dbfbedf1374",
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=NewJeans&a=Get+Up",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "f9e646fc-f897-5f8e-9df9-e36313ecf265",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/01",
+          "title": "New Jeans"
+        },
+        {
+          "internalId": "f8a4a0f7-ac99-5242-ac20-894e1475b522",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/02",
+          "title": "Super Shy"
+        },
+        {
+          "internalId": "91da8939-4dd7-524e-99e6-dcad30f5cd4c",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/03",
+          "title": "ETA"
+        },
+        {
+          "internalId": "b9bae7be-6fff-5cec-bd45-1acf6f63b8f8",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/04",
+          "title": "Cool With You"
+        },
+        {
+          "internalId": "cb81841d-fde2-5a2d-bb06-8ce4649efe6a",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/05",
+          "title": "Get Up"
+        },
+        {
+          "internalId": "4af05f35-98e2-5cb4-8173-ab1b9dc4d47f",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/get-up-2023/06",
+          "title": "ASAP"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "parachutes-2000",
+      "title": "Parachutes",
+      "version": "Parachutes album 2109615 track 10; source-described album edition / Parachutes album 2109615 track 1; source-described album edition / Parachutes album 2109615 track 2; source-described album edition / Parachutes album 2109615 track 3; source-described album edition / Parachutes album 2109615 track 4; source-described album edition / Parachutes album 2109615 track 6; source-described album edition / Parachutes album 2109615 track 7; source-described album edition / Parachutes album 2109615 track 8; source-described album edition / Parachutes album 2109615 track 9; source-described album edition / Parachutes album track; TheAudioDB track 32724184, album 2109615",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2109615",
+      "releaseMbid": "435fc965-9121-461e-b8da-d9b505c9dc9b",
+      "releaseGroupMbid": "1dc4c347-a1db-32aa-b14f-bc9cc507b843",
+      "front": true,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/album.php?m=2109615",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "ed4e126c-d351-57e2-adea-5798752a4355",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/05",
+          "title": "Yellow"
+        },
+        {
+          "internalId": "520d0bf0-01bd-566a-a643-abaa5088deeb",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/01",
+          "title": "Don't Panic"
+        },
+        {
+          "internalId": "3481e9b8-b481-53db-9c5c-6eeec4556961",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/02",
+          "title": "Shiver"
+        },
+        {
+          "internalId": "cbb66ed6-ce6d-599b-8686-09015b682ded",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/03",
+          "title": "Spies"
+        },
+        {
+          "internalId": "8dffb550-6d54-5887-ab62-91bb322a9030",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/04",
+          "title": "Sparks"
+        },
+        {
+          "internalId": "28961aa8-7111-58e7-9b40-224f7e52b84c",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/06",
+          "title": "Trouble"
+        },
+        {
+          "internalId": "6721a383-280d-5043-95d1-ee28eca820bf",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/07",
+          "title": "Parachutes"
+        },
+        {
+          "internalId": "d4790a94-f820-541b-8249-714fe0a182e9",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/08",
+          "title": "High Speed"
+        },
+        {
+          "internalId": "1762f028-c71c-5809-ae30-2bfe783824eb",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/09",
+          "title": "We Never Change"
+        },
+        {
+          "internalId": "4358d1cf-8b4e-51e1-a9bc-3a80199101b0",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/coldplay/parachutes-2000/10",
+          "title": "Everything's Not Lost"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "unknown-planet-2026",
+      "title": "unknown-planet-2026",
+      "version": "Original digital single tracklist (2026-09-10); numbered publisher titles",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": null,
+      "releaseMbid": null,
+      "releaseGroupMbid": null,
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=IU&a=%EC%9D%B4+%EB%B3%84%EB%A1%9C%EB%B6%80%ED%84%B0",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "94a5d1ab-5577-59e6-b964-8d067582e987",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/iu/unknown-planet-2026/01",
+          "title": "이 별로부터"
+        },
+        {
+          "internalId": "6c637d81-8bbf-514c-94f6-a95be71c43b3",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/iu/unknown-planet-2026/02",
+          "title": "Dear my crazy soulmate"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "abbey-road-1969",
+      "title": "Abbey Road",
+      "version": "Abbey Road original studio song; no live/remaster identifier asserted",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2109694",
+      "releaseMbid": null,
+      "releaseGroupMbid": "9162580e-5df4-32de-80cc-f45a8d8a9b1d",
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=The+Beatles&a=Abbey+Road",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "33dbba69-9bd7-5db2-a3a5-1c1806eabe89",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/the-beatles/abbey-road-1969/01",
+          "title": "Come Together"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "map-of-the-soul-7-2020",
+      "title": "MAP OF THE SOUL : 7",
+      "version": "Original 2020 album tracklist; digital-only edition / Original 2020 album tracklist; no live/remaster asserted",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2343241",
+      "releaseMbid": null,
+      "releaseGroupMbid": "728f288b-eb1c-4ce1-98a1-d4124c897aaf",
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=BTS&a=MAP+OF+THE+SOUL+%3A+7",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "e0e369ac-ab66-5196-bcf2-1280441f5616",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/01",
+          "title": "Intro : Persona"
+        },
+        {
+          "internalId": "ac27ef9a-f0b1-5d0f-b36d-0a00389eca51",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/02",
+          "title": "작은 것들을 위한 시 (Boy With Luv) (Feat. Halsey)"
+        },
+        {
+          "internalId": "0979ada9-a40e-50aa-a3c4-68cf495011e8",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/03",
+          "title": "Make It Right"
+        },
+        {
+          "internalId": "25888675-3847-5143-96c3-759e791f6d72",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/04",
+          "title": "Jamais Vu"
+        },
+        {
+          "internalId": "864e0c35-4021-5d7c-90ad-09a7f3662b77",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/05",
+          "title": "Dionysus"
+        },
+        {
+          "internalId": "1e43ac10-9b52-5d3e-8157-95cc4d60047c",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/06",
+          "title": "Interlude : Shadow"
+        },
+        {
+          "internalId": "b42a8ef8-5404-5016-bdf1-406b3dc7dc83",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/07",
+          "title": "Black Swan"
+        },
+        {
+          "internalId": "6f8e121d-ff2c-5516-a832-4febc0c1ce87",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/08",
+          "title": "Filter"
+        },
+        {
+          "internalId": "be7fb13e-56e4-5e73-a218-136f7a8b82c3",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/09",
+          "title": "시차"
+        },
+        {
+          "internalId": "b58bf3ae-d767-5d80-a558-9ee3aaa16db9",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/10",
+          "title": "Louder than bombs"
+        },
+        {
+          "internalId": "d3d28ed3-380f-5bd9-a258-60ffddded24b",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/11",
+          "title": "ON"
+        },
+        {
+          "internalId": "07c23dcd-3e8a-57f2-81ea-0edaed3ec5df",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/12",
+          "title": "욱 (UGH!)"
+        },
+        {
+          "internalId": "9081fd75-b3e1-5e29-99e7-f583a695ae29",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/13",
+          "title": "00:00 (Zero O'Clock)"
+        },
+        {
+          "internalId": "936af249-8b33-5eab-9de0-bdcf44482b6f",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/14",
+          "title": "Inner Child"
+        },
+        {
+          "internalId": "72845d2a-46fd-589d-9022-11310d8a2cf0",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/15",
+          "title": "친구"
+        },
+        {
+          "internalId": "f144dc80-87d8-5cf8-8dc3-6abc761d2eec",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/16",
+          "title": "Moon"
+        },
+        {
+          "internalId": "1f0b15bc-909e-5520-9f8e-de1afb33caf2",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/17",
+          "title": "Respect"
+        },
+        {
+          "internalId": "96459bc7-b7ff-536c-aa09-685a2e5ba2b5",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/18",
+          "title": "We are Bulletproof : the Eternal"
+        },
+        {
+          "internalId": "e2379b56-9170-5bd4-89ff-7e2acf8b6395",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/19",
+          "title": "Outro : Ego"
+        },
+        {
+          "internalId": "c159f99a-9d8f-5c27-9908-e0510e84cefd",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/bts/map-of-the-soul-7-2020/20",
+          "title": "ON (Feat. Sia)"
+        }
+      ],
+      "externalBindings": []
+    },
+    {
+      "albumId": "new-jeans-2022",
+      "title": "New Jeans",
+      "version": "Original EP tracklist PDCV-9009 (2022)",
+      "provider": "THEAUDIODB",
+      "providerAlbumId": "2422454",
+      "releaseMbid": null,
+      "releaseGroupMbid": "cad0949d-e2cc-4794-b4f0-1439907c1cbe",
+      "front": false,
+      "identityReference": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php?s=NewJeans&a=New+Jeans",
+      "url": null,
+      "rights": {
+        "status": "UNREVIEWED",
+        "usage": "NON_COMMERCIAL_DEVELOPMENT",
+        "license": null,
+        "permissionReference": null,
+        "attribution": null,
+        "attributionRequired": true,
+        "approval": null
+      },
+      "tracks": [
+        {
+          "internalId": "27808339-a309-568a-89bf-5e7f5ff343f5",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/01",
+          "title": "Attention"
+        },
+        {
+          "internalId": "6f3717a2-6fc9-568b-8393-d9b2837d0688",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/02",
+          "title": "Hype Boy"
+        },
+        {
+          "internalId": "d51c750a-adae-5256-a722-1d2226eb6ae7",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/03",
+          "title": "Cookie"
+        },
+        {
+          "internalId": "ef43fcdd-9440-596b-ad69-62e0fe0b049b",
+          "source": "MANUAL_REVIEWED",
+          "externalId": "tunit-seed-v1/track/newjeans/new-jeans-2022/04",
+          "title": "Hurt"
+        }
+      ],
+      "externalBindings": []
+    }
+  ]
+}
