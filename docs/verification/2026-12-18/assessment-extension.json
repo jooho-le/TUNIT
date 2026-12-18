@@ -1,0 +1,278 @@
+{
+  "dateKst": "2026-12-18",
+  "scope": "Assessment HTTP expiry extension only; existing application/UI and security policies preserved",
+  "sourceCommit": "4a99f77a3967da8e97af52af3199243d9304742c",
+  "release": "20261218T085010-assessment-4a99f77",
+  "origin": "http://s.jedutools.io:23107",
+  "previousExpiresAt": "2026-12-21T14:59:59Z",
+  "expiresAt": "2027-01-15T14:59:59Z",
+  "expiresAtKst": "2027-01-15 23:59:59 KST",
+  "build": {
+    "frontendTypeScriptVite": "PASS",
+    "backendBootJar": "PASS",
+    "nginxSyntax": "PASS",
+    "fullUnitRegressionRerun": false
+  },
+  "backup": {
+    "path": "/var/backups/tunit-assessment/extension-20261218-jan15",
+    "dumpBytes": 113315,
+    "privateDirectoryMode": "0700",
+    "privateFilesMode": "0600"
+  },
+  "preservation": {
+    "allOriginalAssessmentRowsPreserved": true,
+    "allProductionRowsPreserved": true,
+    "productionPidAndReleasePreserved": true,
+    "productionAndNginxAndAccountFilesPreserved": true,
+    "assessmentSettingsExceptExpiryPreserved": true
+  },
+  "services": {
+    "tunit": "active",
+    "tunit-assessment": "active",
+    "nginx": "active",
+    "postgresql": "active"
+  },
+  "loopbackListeners": [
+    "127.0.0.1:5432",
+    "[::ffff:127.0.0.1]:8081",
+    "[::ffff:127.0.0.1]:8080"
+  ],
+  "tableRowCounts": {
+    "tunit_prod": {
+      "artist_genres": {
+        "before": 0,
+        "after": 0
+      },
+      "artists": {
+        "before": 7,
+        "after": 7
+      },
+      "connections": {
+        "before": 0,
+        "after": 0
+      },
+      "flyway_schema_history": {
+        "before": 4,
+        "after": 4
+      },
+      "interest_requests": {
+        "before": 1,
+        "after": 1
+      },
+      "invitations": {
+        "before": 1,
+        "after": 1
+      },
+      "taste_profiles": {
+        "before": 2,
+        "after": 2
+      },
+      "taste_tags": {
+        "before": 16,
+        "after": 16
+      },
+      "track_artists": {
+        "before": 52,
+        "after": 52
+      },
+      "track_genres": {
+        "before": 0,
+        "after": 0
+      },
+      "tracks": {
+        "before": 50,
+        "after": 50
+      },
+      "user_artists": {
+        "before": 10,
+        "after": 10
+      },
+      "user_taste_tags": {
+        "before": 4,
+        "after": 4
+      },
+      "user_tracks": {
+        "before": 20,
+        "after": 20
+      },
+      "users": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    "tunit_assessment": {
+      "artist_genres": {
+        "before": 0,
+        "after": 0
+      },
+      "artists": {
+        "before": 7,
+        "after": 7
+      },
+      "chat_rooms": {
+        "before": 1,
+        "after": 1
+      },
+      "connections": {
+        "before": 0,
+        "after": 0
+      },
+      "flyway_schema_history": {
+        "before": 5,
+        "after": 5
+      },
+      "follows": {
+        "before": 2,
+        "after": 2
+      },
+      "interest_requests": {
+        "before": 2,
+        "after": 2
+      },
+      "invitations": {
+        "before": 2,
+        "after": 2
+      },
+      "messages": {
+        "before": 2,
+        "after": 2
+      },
+      "playlist_tracks": {
+        "before": 1,
+        "after": 1
+      },
+      "playlists": {
+        "before": 1,
+        "after": 1
+      },
+      "post_comments": {
+        "before": 0,
+        "after": 0
+      },
+      "post_likes": {
+        "before": 0,
+        "after": 0
+      },
+      "posts": {
+        "before": 0,
+        "after": 0
+      },
+      "taste_profiles": {
+        "before": 7,
+        "after": 7
+      },
+      "taste_tags": {
+        "before": 16,
+        "after": 16
+      },
+      "track_artists": {
+        "before": 52,
+        "after": 52
+      },
+      "track_genres": {
+        "before": 0,
+        "after": 0
+      },
+      "tracks": {
+        "before": 50,
+        "after": 50
+      },
+      "user_artists": {
+        "before": 35,
+        "after": 35
+      },
+      "user_taste_tags": {
+        "before": 20,
+        "after": 20
+      },
+      "user_tracks": {
+        "before": 70,
+        "after": 70
+      },
+      "users": {
+        "before": 7,
+        "after": 7
+      }
+    }
+  },
+  "browser": {
+    "dateKst": "2026-12-18",
+    "scope": "Actual external Chrome existing synthetic accounts; no fixture interception or persistent data changes",
+    "origin": "http://s.jedutools.io:23107",
+    "expiresAt": "2027-01-15T14:59:59Z",
+    "groups": [
+      {
+        "id": "E01",
+        "scenario": "실제 외부 배포 메타데이터의 새 만료일 일치",
+        "result": "PASS"
+      },
+      {
+        "id": "E02",
+        "scenario": "기존 가상 계정2개 실제 UI 로그인·서로 다른 세션·기존 COMPLETE 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "E03",
+        "scenario": "기존 5명/10곡 취향 조회·실제 내 취향 화면·새로고침 보존",
+        "result": "PASS"
+      },
+      {
+        "id": "E04",
+        "scenario": "양쪽 사람 찾기 실제 화면·기존 두 공개 계정의 상호 추천",
+        "result": "PASS"
+      },
+      {
+        "id": "E05",
+        "scenario": "CSRF 없는 변경403·다른 Origin403·보호 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "E06",
+        "scenario": "브라우저 Date.now만12/22로 가정해 기존 만료일 이후에도 새 빌드 로그인 성공",
+        "result": "PASS"
+      },
+      {
+        "id": "E07",
+        "scenario": "브라우저 Date.now만새 만료일 이후로 가정하면 HTTP 로그인 전송 차단 유지",
+        "result": "PASS"
+      },
+      {
+        "id": "E08",
+        "scenario": "양측 UI 로그아웃·인증 API401",
+        "result": "PASS"
+      }
+    ],
+    "pageErrors": [],
+    "serverFailures": [],
+    "success": true,
+    "cookie": {
+      "name": "TUNIT_ASSESSMENT_SESSION",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "tastes": [
+      {
+        "artistCount": 5,
+        "trackCount": 10
+      },
+      {
+        "artistCount": 5,
+        "trackCount": 10
+      }
+    ]
+  },
+  "limitations": [
+    "Future dates were simulated only in browser Date.now; server clock was not changed.",
+    "Independent professor computer, video recording and LMS submission not performed.",
+    "Existing HTTP synthetic-data-only exception, 31-day validation and production HTTPS rules retained."
+  ],
+  "finalReview": {
+    "documentationLinks": "PASS",
+    "privateValueScan": "PASS",
+    "reportPdf12Pages": "PASS",
+    "reportHtmlBoundsAndImages": "PASS",
+    "applicationAndUiSourcesUnchanged": true,
+    "gitCommitOrPushPerformed": false
+  }
+}

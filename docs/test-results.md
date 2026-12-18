@@ -1,5 +1,13 @@
 # 검증 기록
 
+## 채점용 HTTP 기간 연장 — 2026-12-18
+
+사용자가 승인한 **2027-01-15 23:59:59 KST**로 프론트/서버를 함께 갱신했다. dev4a99f77·릴리스20261218T085010-assessment-4a99f77, TypeScript/Vite·bootJar·Nginx 검사 PASS. 이번에218/128 전체 회귀를 다시 실행하지 않았으며 기존 앱 소스는 변경하지 않았다.
+
+실제 외부 Chrome **8그룹 PASS**, JS 오류0·예상 밖500응답0: 만료 메타데이터, 기존 계정2개 UI 로그인·COMPLETE,5명/10곡 새로고침 유지, 양방향 사람 찾기, CSRF/Origin403,12/22를 가정한 브라우저 로그인, 새 만료 후 브라우저 HTTP 전송 차단, UI 로그아웃/401. 미래 날짜는 브라우저 Date.now만 가정했고 서버 시각은 변경하지 않았다.
+
+채점7계정/22도메인테이블의 기존 모든 행·운영14테이블 전체 행과 prod PID/릴리스/env·Nginx/기존 자격증명 파일·기한 외 환경 설정 보존 PASS. DB/백엔드의 외부 포트 공개 없음. [실제 연장·보존·브라우저 근거](verification/2026-12-18/assessment-extension.json). 자동 연장/보안 규칙 해제/실제 사용자 데이터 변경은 없다.
+
 ## Docker 전체 실행·이미지 파일 채점 준비 — 2026-12-16
 
 **ARM64 소스 빌드/빈 DB와 Linux AMD64 이미지 load/빈 DB 모두 PASS.** 각 환경의 실제 HTTP10그룹·Chrome6그룹 PASS, JS 오류0/예상 밖500응답0이다. 기존 회귀도 백엔드218 PASS(FAIL/ERROR/SKIP0)·프론트128 PASS/17파일·bootJar·TypeScript/Vite·OpenAPI 타입 PASS다.

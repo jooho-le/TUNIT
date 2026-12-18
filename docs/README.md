@@ -17,7 +17,7 @@
 | 음악·이미지 | 검수 음악7명/50곡·사진6명·승인 표지0/50. 표지는 기본 아트 유지 |
 | 초기 태그 | 승인 GENRE8/MOOD8을 V4로 제공. 근거 없는 음악 장르 관계 생성 없음 |
 | Docker | 전용 DB 자동 초기화·ARM64/AMD64 소스/이미지 실행·각HTTP10/Chrome6 PASS. [실행/이미지 제출](../deploy/docker/README.md) · [근거](verification/2026-12-16/docker-summary.json) |
-| JCloud | HTTP 채점 기능 운영, prod 분리. 종료12/21 23:59:59 KST. HTTPS 미구성 |
+| JCloud | HTTP 채점 기능 운영, prod 분리. 기한2027-01-15 23:59:59 KST(12/18 연장 검증). HTTPS 미구성 |
 | 제출 자료 | [최종 PDF](report.pdf)·[AI 활용](ai-usage.md)·[설계/검증 관리](report-verification.md). [촬영·제출 준비](submission/README.md). 영상·LMS·최종 문서 게시 후속 |
 
 ## 개발과 명세

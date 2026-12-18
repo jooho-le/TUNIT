@@ -2,6 +2,8 @@
 
 2026-12-08 최신 코드 `06ce60d8b38d79a211ee52103f014aafbf476089`를 JCloud에 배포했다. 공개 주소는 **http://s.jedutools.io:23107/** 이고 V1~V5·22개 도메인 테이블·55개 API다. 실제 외부 Chrome13그룹 PASS와 기존 데이터/운영 환경 보존을 확인했다. [실제 증거](../verification/2026-12-08/jcloud-final-submission.json)를 따른다.
 
+2026-12-18에는 동일한 앱 소스를 dev4a99f77로 재배포하고 채점 기한을2027-01-15까지 연장했다. 기존 계정/DB/보호를 보존하고 실제 Chrome8그룹을 확인했다.12/8의 전체13그룹 검증과 구분한다. [연장 근거](../verification/2026-12-18/assessment-extension.json).
+
 ## 이미 완료한 항목
 
 - 백엔드218·프론트128 회귀/빌드 및 생성 타입 검사.
@@ -15,7 +17,7 @@
 1. [촬영 대본](video-script.md)으로 본인이 설명하는 **1~3분 영상**을 촬영한다. 정상 흐름·대표 예외·관련 코드·DB 반영 설명을 포함한다.
 2. 최신 문서/PDF를 검토해 커밋·푸시하고 **그 최종 SHA**를 확인한다. main은 빈 기준선이므로 제출 URL에는 `https://github.com/jooho-le/TUNIT/tree/dev`를 쓴다.
 3. 아래 양식으로 LMS 정보를 채우고 같은 PDF를 첨부한다. 이름·학번·계정 비밀번호·영상 링크는 사용자가 입력한다. 영상 링크의 교수 열람 권한과 제출 완료를 확인한다.
-4. 채점 서비스 종료 **2026-12-21 23:59:59 KST**가 실제 채점 기간을 덮는지 확인한다. 기간은 이번에 자동 연장하지 않았다.
+4. 채점 서비스 이용 기한 **2027-01-15 23:59:59 KST**가 실제 채점 기간을 덮는지 확인한다. 12/18 승인된 기간으로 프론트/서버를 함께 갱신했다.
 
 마감은 과제 공지 기준 **2026-12-18 23:59 KST**다. 영상 촬영/LMS 제출 완료로 표시한 적은 없다. 코드 배포 기준 SHA와 후속 문서 커밋을 포함한 최종 제출 SHA는 구분한다. 문서만 변경했다면 같은 코드 배포를 다시 할 필요는 없지만 제출란과 보고서에 차이를 설명한다. 이후 코드/설정을 바꿨다면 재검증·재배포한다.
 
@@ -54,7 +56,7 @@ ssh -i ~/.ssh/tunit-key.pem -p 13107 ubuntu@s.jedutools.io \
 수행 형태: 개인(1인)
 GitHub: https://github.com/jooho-le/TUNIT/tree/dev
 최종 제출 커밋 SHA: [최종 문서까지 커밋·푸시한 후 git rev-parse HEAD 값]
-현재 배포 코드 SHA: 06ce60d8b38d79a211ee52103f014aafbf476089
+현재 배포 코드 SHA: 4a99f77a3967da8e97af52af3199243d9304742c
 JCloud: http://s.jedutools.io:23107/
 테스트 A: [이메일 / 비밀번호를 LMS 비공개 지정란에 입력]
 테스트 B: [이메일 / 비밀번호를 LMS 비공개 지정란에 입력]
@@ -63,7 +65,7 @@ JCloud: http://s.jedutools.io:23107/
 영상: [1~3분 영상 링크 / 교수 열람 권한 확인]
 보고서: docs/report.pdf와 동일한 파일 첨부
 알려진 제한: 합성 계정 전용 HTTP, 승인 곡 표지0/50, 외부 live/AI 기본 OFF.
-운영 종료: 2026-12-21 23:59:59 KST(실제 채점 기간 확인 필요)
+채점 이용 기한: 2027-01-15 23:59:59 KST(2026-12-18 연장 완료)
 ```
 
 ## 실제 공개 브라우저 검사를 다시 실행할 때
@@ -74,8 +76,8 @@ JCloud: http://s.jedutools.io:23107/
 
 ```sh
 node scripts/verification/jcloud-submission.cjs --help
-TUNIT_VERIFY_SOURCE_SHA=06ce60d8b38d79a211ee52103f014aafbf476089 \
-TUNIT_ASSESSMENT_EXPIRES_AT=2026-12-21T14:59:59Z \
+TUNIT_VERIFY_SOURCE_SHA=4a99f77a3967da8e97af52af3199243d9304742c \
+TUNIT_ASSESSMENT_EXPIRES_AT=2027-01-15T14:59:59Z \
 node scripts/verification/jcloud-submission.cjs
 ```
 

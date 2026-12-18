@@ -1,0 +1,109 @@
+{
+  "dateKst": "2026-12-18",
+  "scope": "Full report content review against code, rubric and dated evidence; no application changes or new business-flow tests",
+  "pages": 13,
+  "pdfSha256": "675821aa0d0a685974de9de3269ffb5d6c9ee755b7becfef9ef16a903fcb4918",
+  "htmlSha256": "3ad3df558e83057fe5fbaa82d8cd4730754c998daa02c6f580b4c0e448dbfc58",
+  "generatorSha256": "c62aa2bf7e64961361086d782e16ce8ebc8fb7db577c5aa1b693ceae21872039",
+  "generation": "Existing HTML/Chrome print pipeline; all page bounds and local images PASS",
+  "rendering": "13 complete native PDFKit page renders; each page individually inspected; revised page13 inspected after final wording update",
+  "pageBounds": "PASS",
+  "allLocalImages": "PASS",
+  "koreanGlyphs": "PASS",
+  "tableFigureLegibility": "PASS",
+  "allPageHeadersAndNumbers": "PASS",
+  "pdfCommandText": "PASS",
+  "openApiGeneratedTypeCheck": "PASS",
+  "currentPublicExpiryMetadata": "PASS:2027-01-15T14:59:59Z",
+  "claims": [
+    {
+      "topic": "API/테이블 수",
+      "result": "PASS",
+      "evidence": [
+        "contracts/backend-foundation.openapi.json",
+        "backend/src/main/resources/db/migration"
+      ],
+      "actual": "55 HTTP operations; 22 CREATE TABLE statements"
+    },
+    {
+      "topic": "페이지 기본 크기",
+      "result": "CORRECTED",
+      "evidence": [
+        "backend/src/main/java/com/tunit/match/MatchingController.java",
+        "backend/src/main/java/com/tunit/common/api/QueryBounds.java"
+      ],
+      "actual": "사람 추천10, 일반 페이지 목록20, size1~50, page0부터; 모든 응답이 페이지형은 아님"
+    },
+    {
+      "topic": "인증/권한/상태/롤백",
+      "result": "PASS",
+      "evidence": [
+        "backend/src/main/java/com/tunit/auth/AuthController.java",
+        "backend/src/main/java/com/tunit/config/SecurityConfig.java",
+        "backend/src/main/java/com/tunit/interest/InterestService.java",
+        "backend/src/test/java/com/tunit/foundation/P0WorkflowTest.java"
+      ],
+      "actual": "세션/CSRF 회전, actor세션식별, 수신자 수락, 같은 트랜잭션으로 연결 생성"
+    },
+    {
+      "topic": "추천/무드",
+      "result": "CLARIFIED",
+      "evidence": [
+        "backend/src/main/java/com/tunit/taste/TasteFeatureLoader.java",
+        "backend/src/main/java/com/tunit/match/SimilarityCalculator.java"
+      ],
+      "actual": "초기30/30/40 가중치·GENRE만 점수에 사용·사용자 품질 평가 미실행"
+    },
+    {
+      "topic": "회귀/실제 UI 검증 시점",
+      "result": "CORRECTED",
+      "evidence": [
+        "docs/verification/2026-12-08/jcloud-final-submission.json",
+        "docs/verification/2026-12-16/docker-summary.json",
+        "docs/verification/2026-12-18/assessment-extension.json"
+      ],
+      "actual": "12/8 공개13그룹,12/16 회귀218/128 및 Docker각HTTP10/Chrome6,12/18 연장Chrome8을 구분"
+    },
+    {
+      "topic": "Docker 재현",
+      "result": "ADDED",
+      "evidence": [
+        "compose.yaml",
+        "deploy/docker/bundle-start.sh",
+        "docs/verification/2026-12-16/docker-summary.json"
+      ],
+      "actual": "이미지 load/빈 DB/원본보존/localhost18080/338MiB/AMD64 에뮬레이션 한계"
+    },
+    {
+      "topic": "외부 공급자 검증 범위",
+      "result": "CLARIFIED",
+      "evidence": [
+        "docs/verification/2026-12-05/live-providers-actual.json"
+      ],
+      "actual": "7요청200·Recording저장/반복UUID 확인, 실제외부5/10취향/fallback전체흐름/권리검수는 해당 검증 미포함"
+    },
+    {
+      "topic": "현재 배포/개인정보 경계",
+      "result": "UPDATED",
+      "evidence": [
+        "docs/verification/2026-12-18/assessment-extension.json"
+      ],
+      "actual": "dev4a99f77·2027-01-15까지·기존7계정·전행/prod보존·loopback포트·공개HTTP합성계정"
+    },
+    {
+      "topic": "1인 기여/AI 활용",
+      "result": "CLARIFIED",
+      "evidence": [
+        "docs/ai-usage.md",
+        "docs/design/hero-art-direction.md"
+      ],
+      "actual": "개인 수행과 도구 활용 구분, 허구의 팀원/비율/본인 수작업 경험 추가 없음"
+    }
+  ],
+  "applicationTestsRerun": false,
+  "externalProviderRequestsMade": false,
+  "serverRestartOrDeployment": false,
+  "gitCommitOrPush": false,
+  "priorChangesPreserved": true,
+  "backup": ".preview/report-content-review-2026-12-18/before/"
+}
