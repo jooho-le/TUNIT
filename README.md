@@ -304,14 +304,14 @@ DB 검사는 <strong>자체 임시 PostgreSQL</strong>만 생성·초기화·종
 
 <strong>[http://s.jedutools.io:23107/](http://s.jedutools.io:23107/)</strong>
 
-별도 `assessment-http` 프로필·DB로 운영합니다. 현재 공개 코드 기준은 `06ce60d8b38d79a211ee52103f014aafbf476089`이며 핵심 기능과 팔로우·대화·공동 목록·피드를 함께 사용할 수 있습니다.
+별도 `assessment-http` 프로필·DB로 운영합니다. 현재 공개 코드 기준은 `4a99f77a3967da8e97af52af3199243d9304742c`이며 핵심 기능과 팔로우·대화·공동 목록·피드를 함께 사용할 수 있습니다.
 
 ### 채점 계정·사용 순서·운영 범위
 
 - 계정: `grader-a@example.test`, `grader-b@example.test`. 비밀번호는 GitHub/보고서에 싣지 않고 별도 채점 전달 경로를 사용합니다. 서버 보호 파일은 `/etc/tunit/assessment-accounts.json`입니다.
 - 가입은 `@example.test` 가상 이메일만 허용합니다. 실제 개인정보·재사용 비밀번호를 입력하지 않습니다.
 - 가입/로그인 → 아티스트 5명·곡 10곡·장르/무드 → 취향 완료·공개 → 추천/상대 프로필 → 관심 요청 → 다른 계정의 수락 → 내 연결 순서로 확인합니다. 두 계정은 별도 브라우저 컨텍스트를 사용합니다.
-- 종료: <strong>2026-12-21 23:59:59 KST</strong>. 실제 채점 일정이 달라지면 명시적으로 연장해야 합니다.
+- 현재 이용 기한: <strong>2027-01-15 23:59:59 KST</strong>. 2026-12-18 프론트·서버를 함께 갱신하고 기존 계정 로그인·취향·상호 추천·보호8그룹을 확인했습니다. [연장 검증](docs/verification/2026-12-18/assessment-extension.json).
 - HTTP는 암호화되지 않습니다. 이 환경에서만 Secure=false이며 BCrypt·세션·접근 권한·CSRF는 유지합니다. prod DB와 HTTPS/Secure 정책은 분리·보존합니다.
 
 [실행·재배포·복구](deploy/jcloud/assessment/README.md) · [기존 운영/HTTPS 전환](deploy/jcloud/README.md)

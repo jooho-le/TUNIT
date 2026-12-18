@@ -1,0 +1,57 @@
+{
+  "dateKst": "2026-12-18",
+  "scope": "Read-only rubric and submission readiness review; no server startup, login mutation, deployment, application tests or Git publication",
+  "guide": {
+    "file": "Term_Project_안내문.pdf",
+    "pages": 8,
+    "sha256": "30dac420e7b85bd0002a77ecfbe61162bbf8b3712840cfab464f0863ff0716bd",
+    "deadlineKst": "2026-12-18 23:59",
+    "mandatory": [
+      "GitHub code and reproducible README",
+      "JCloud login/core flow available throughout grading",
+      "Report PDF identical to docs/report.pdf",
+      "1-3 minute video: normal flow, representative exception, rule-checking code, database effects",
+      "LMS identity, repository URL, exact final SHA, deployment/test accounts, video URL, attached report"
+    ],
+    "dockerMentionedInPdf": false,
+    "additionalDockerRequirement": "User reports oral Docker execution requirement"
+  },
+  "currentFiles": {
+    "reportPdfPresent": true,
+    "reportPages": 12,
+    "reportMatches2026_12_15VisualQa": true,
+    "videoScriptPresent": true,
+    "dockerArchivePresent": true,
+    "applicationSourcesUnchangedSinceDockerTestBaseline": true,
+    "dockerRuntimeSourcesUnchangedSinceImplementationCommit": true,
+    "archiveComposeStartupAndInitMatchCurrentSources": true
+  },
+  "git": {
+    "branch": "dev",
+    "localHead": "4a99f77a3967da8e97af52af3199243d9304742c",
+    "remoteDevHead": "4a99f77a3967da8e97af52af3199243d9304742c",
+    "matches": true,
+    "submissionUrl": "https://github.com/jooho-le/TUNIT/tree/dev"
+  },
+  "liveReadOnlyHttp": {
+    "home": 200,
+    "anonymousAuthMe": 401,
+    "assessmentMetadata": 200,
+    "assessmentExpiresKst": "2026-12-21 23:59:59",
+    "fullLoginBusinessFlowRerunToday": false
+  },
+  "pendingOrUnverified": [
+    "Record personal 1-3 minute normal/exception/code/database demonstration",
+    "Rehearse deployed service using two isolated account sessions before recording",
+    "Confirm professor access to GitHub and video URL",
+    "Submit LMS identity, exact SHA, JCloud/test accounts, video URL and identical report PDF; confirm receipt",
+    "Deliver Docker archive and execution instructions using actual course submission method",
+    "Confirm deployment remains available throughout grading; current cutoff December 21"
+  ],
+  "documentedLimits": [
+    "Independent professor machine not tested",
+    "No new full business-flow E2E today; prior actual JCloud and Docker evidence retained",
+    "Album artwork0/50 and external live/AI OFF documented; paid/external/chat features are not mandatory in the PDF"
+  ],
+  "auditCorrection": "Initial revision check included newly added Docker files against the pre-implementation commit; corrected to compare application sources against e8e0ce6 and Docker sources against 0b73513, plus direct archive file comparison."
+}

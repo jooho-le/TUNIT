@@ -4,6 +4,10 @@
 
 | 날짜       | 작업                                                     | 기록                                             |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-18 | 보고서 전체 코드/과제/기록 대조·API 기본값 정정·Docker 추가·13쪽 전면 렌더링 검수 | [보고서 전체 재검토](2026-12-18-report-content-review.md) |
+| 2026-12-18 | 1/15까지 실제 기한 연장·기존7계정/전체행/prod 보존·외부 Chrome8그룹·README/PDF 갱신 | [채점 서비스 연장 완료](2026-12-18-assessment-expiry-extension.md) |
+| 2026-12-18 | 임시14일 HTTP 만료 원인·31일 내 연장·프론트/서버 동시 갱신 확인·종료일 답변 대기 | [채점 기간 연장 검토](2026-12-18-assessment-expiry-extension-review.md) |
+| 2026-12-18 | 안내문8쪽·보고서12쪽 대조·GitHub dev 일치·배포 읽기 점검·촬영/LMS/채점 기간 확인 | [최종 제출 준비 점검](2026-12-18-final-submission-review.md) |
 | 2026-12-18 | 실제 Docker 패키지 위치·해시 확인·README 이미지 실행/종료/재실행 명령 정리 | [Docker 파일·실행 안내](2026-12-18-docker-bundle-readme.md) |
 | 2026-12-16 | Docker 전체 실행·빈 DB·ARM/AMD 이미지·각HTTP10/Chrome6·218/128검사·338MiB제출패키지 | [Docker 구현·실제 검증](2026-12-16-docker-assessment-implementation.md) |
 | 2026-12-16 | Docker 구성 없음·교수 기준 이미지 재현 미검증·PDF/실습 자료 대조·추가 공지 필요 | [Docker 채점 준비 점검](2026-12-16-docker-assessment-readiness.md) |

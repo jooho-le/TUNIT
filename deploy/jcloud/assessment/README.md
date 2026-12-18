@@ -17,7 +17,7 @@
 
 2026-12-08 코드 `06ce60d8b38d79a211ee52103f014aafbf476089`를 재배포했다. 현재 V1~V5·22테이블·55개 API이며 실제 외부 Chrome13그룹을 검증했다. 릴리스는 `20261207T205517-assessment-06ce60d`(릴리스 ID 시각은UTC)다. 기존 채점14개 테이블의 원래 모든 행·prod 데이터/환경/PID/릴리스/Secure 쿠키·Nginx와 종료 시각을 보존했다. [최종 증거](../../../docs/verification/2026-12-08/jcloud-final-submission.json)를 따른다.
 
-최초 채점 종료 시각은 **2026-12-21 23:59:59 KST(2026-12-21T14:59:59Z)** 이다. 프론트와 서버가 매 요청 시 유효 기간을 확인하며 만료 후 API 이용을 차단한다. 별도 기간 연장은 운영자가 종료 시각을 정해 명시적으로 재배포한다. 한 번에31일을 넘는 창은 허용하지 않는다. 자동 연장·추가 동기화 작업은 없다.
+현재 채점 이용 기한은 **2027-01-15 23:59:59 KST(2027-01-15T14:59:59Z)** 이다. 2026-12-18 사용자 승인으로 초기12/21 기한을 연장했다. 현재 공개 소스는 `4a99f77a3967da8e97af52af3199243d9304742c`, 릴리스는 `20261218T085010-assessment-4a99f77`이다. 기존 두 계정의 실제 Chrome 검증8그룹과 기존 DB 전체 행/운영 환경 보존을 확인했다. [연장 근거](../../../docs/verification/2026-12-18/assessment-extension.json). 프론트와 서버가 매 요청 시 유효 기간을 확인하며 만료 후 API 이용을 차단한다. 별도 기간 연장은 운영자가 종료 시각을 정해 명시적으로 재배포한다. 한 번에31일을 넘는 창은 허용하지 않는다. 자동 연장·추가 동기화 작업은 없다.
 
 assessment-http 프로필·명시적 활성 플래그·정확한 주소·전용 DB/계정·종료 시각이 필요하며 prod와 동시에 활성화하면 기동하지 않는다. 일반 프론트 빌드는 외부 HTTP 차단을 유지한다. 프론트의 허용 플래그는 보안 비밀값이 아니며 서버도 Host/Origin·기간·인증/권한/CSRF를 검증한다.
 
@@ -52,14 +52,14 @@ sudo systemctl restart tunit-assessment
 
 ## 재배포
 
-현재 설치한 코드는 원격 dev06ce60d다. 이후 최종 문서 수정은 별도 커밋·푸시가 필요하며 자동으로 수행하지 않는다. 수정분을 작업 브랜치에서 커밋하고 dev에 통합·푸시한 뒤 아래 수동 명령을 사용한다.
+현재 설치한 코드는 원격 dev4a99f77이다. 이후 최종 문서 수정은 별도 커밋·푸시가 필요하며 자동으로 수행하지 않는다. 수정분을 작업 브랜치에서 커밋하고 dev에 통합·푸시한 뒤 아래 수동 명령을 사용한다.
 
 ```sh
 cd /Users/leejooho/Developer/TUNIT
 git status
 git rev-parse HEAD
 git ls-remote origin refs/heads/dev
-export TUNIT_ASSESSMENT_EXPIRES_AT=2026-12-21T14:59:59Z
+export TUNIT_ASSESSMENT_EXPIRES_AT=2027-01-15T14:59:59Z
 bash deploy/jcloud/assessment/redeploy.sh
 ```
 
@@ -82,7 +82,7 @@ bash deploy/jcloud/assessment/redeploy.sh
 sudo python3 deploy/jcloud/assessment/install.py \
   --source /home/ubuntu/tunit-deploy/staging/새릴리스/source \
   --release 새릴리스식별자 \
-  --expires-at 2026-12-21T14:59:59Z
+  --expires-at 2027-01-15T14:59:59Z
 sudo python3 deploy/jcloud/assessment/seed_accounts.py
 ```
 

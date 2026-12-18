@@ -1,0 +1,16 @@
+{
+  "dateKst": "2026-12-18",
+  "scope": "Approved assessment expiry update in report only; functional verification baseline remains 2026-12-08",
+  "pages": 12,
+  "pdfSha256": "a1ba0877487cef596d999945e8bcad3524502bcd7ed1e1e04a1da0e5dcf09ff2",
+  "htmlSha256": "29cdcfc909876c52458003fd1a1b93119bac857e4d4a271eb2f102fb257e7a0d",
+  "newExpiryKst": "2027-01-15 23:59:59 KST",
+  "generation": "Existing HTML/Chrome generator; page bounds and all local images checked",
+  "rendering": "All12 pages rendered with native PDFKit; contact sheet and changed pages9/12 visually inspected",
+  "pageBounds": "PASS",
+  "koreanGlyphs": "PASS",
+  "expiryText": "PASS",
+  "layoutAndImages": "PASS",
+  "applicationTestsRerun": false,
+  "operationalEvidence": "assessment-extension.json"
+}
