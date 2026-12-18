@@ -4,6 +4,7 @@
 
 | 날짜       | 작업                                                     | 기록                                             |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 2026-12-18 | 실제 Docker 패키지 위치·해시 확인·README 이미지 실행/종료/재실행 명령 정리 | [Docker 파일·실행 안내](2026-12-18-docker-bundle-readme.md) |
 | 2026-12-16 | Docker 전체 실행·빈 DB·ARM/AMD 이미지·각HTTP10/Chrome6·218/128검사·338MiB제출패키지 | [Docker 구현·실제 검증](2026-12-16-docker-assessment-implementation.md) |
 | 2026-12-16 | Docker 구성 없음·교수 기준 이미지 재현 미검증·PDF/실습 자료 대조·추가 공지 필요 | [Docker 채점 준비 점검](2026-12-16-docker-assessment-readiness.md) |
 | 2026-12-16 | 실제DB·HTTP/Chrome 확인·공개ON 후 첫계정0·두 창 로그인ID 비교 필요 | [신규 계정 추천 미노출 진단](2026-12-16-people-discovery-diagnosis.md) |

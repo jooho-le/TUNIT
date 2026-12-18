@@ -155,7 +155,42 @@
 
 ### Docker로 전체 기능 실행하기 · 채점용 권장
 
-Docker Engine/Desktop와 Compose V2 이상을 실행한 뒤 **Docker 파일이 포함된 제출 소스**의 루트에서 실행합니다. 호스트 Java·Node.js·PostgreSQL은 필요하지 않습니다.
+Docker Engine/Desktop와 Compose V2 이상을 먼저 실행합니다. 호스트 Java·Node.js·PostgreSQL은 필요하지 않습니다.
+
+#### 준비된 Docker 이미지 파일로 실행하기
+
+- 파일명: `tunit-docker-linux-amd64.tar` — 약 **338MiB**, Linux AMD64용입니다. Apple Silicon에서는 에뮬레이션으로 실행합니다.
+- 현재 생성된 파일 위치(저장소 루트 기준): `.preview/docker-assessment-2026-12-16/submission/tunit-docker-linux-amd64.tar`
+- `.preview`는 숨김 폴더이며 Git에서 제외됩니다. 이미지 파일 제출 시 이 tar 파일을 별도로 전달합니다.
+
+패키지에는 프론트/Nginx·Spring·PostgreSQL·초기화 도구 이미지와 실행 스크립트가 들어 있습니다. 전달받은 컴퓨터에서는 **tar 파일이 있는 폴더**에서 실행합니다.
+
+```sh
+tar -xf tunit-docker-linux-amd64.tar
+cd tunit-docker-linux-amd64
+sh start.sh
+```
+
+**http://localhost:18080**에 접속합니다. `start.sh`가 체크섬 확인 → 이미지 불러오기 → 전용 DB/Flyway/음악/시연 계정 초기화 → 서버 실행을 수행합니다. 시작할 때 소스 빌드나 이미지 다운로드가 필요하지 않습니다.
+
+18080 포트를 이미 쓰고 있다면 `TUNIT_HTTP_PORT=18081 sh start.sh`로 실행하고 **http://localhost:18081**에 접속합니다. 별도의 TUNIT Docker 프로젝트도 실행 중이라면 `COMPOSE_PROJECT_NAME=tunit-grading TUNIT_HTTP_PORT=18081 sh start.sh`로 DB와 비밀값 볼륨까지 분리합니다. 이후 명령에도 같은 프로젝트 이름을 지정합니다.
+
+시연 계정 확인과 종료는 **압축 해제한 폴더**에서 실행합니다.
+
+```sh
+# 처음 생성된 테스트 계정 확인 — 출력에 테스트 비밀번호가 포함됩니다.
+TUNIT_IMAGE_TAG=linux-amd64 docker compose -f compose.yaml -f compose.amd64.yaml run --rm --no-deps demo cat /run/secrets/demo/accounts.json
+# DB·취향·비밀번호를 보존하며 종료
+TUNIT_IMAGE_TAG=linux-amd64 docker compose -f compose.yaml -f compose.amd64.yaml stop
+# 다시 실행
+sh start.sh
+```
+
+두 계정은 일반 창/시크릿 창처럼 쿠키가 분리된 창에서 로그인합니다. 계정 비밀번호와 DB 데이터는 받은 컴퓨터에서 생성되며 제출 파일에 들어 있지 않습니다. [이미지 패키지 상세 안내](deploy/docker/BUNDLE-README.md).
+
+#### 저장소 소스에서 직접 빌드하기
+
+**Docker 파일이 포함된 제출 소스**의 루트에서 실행합니다.
 
 ```sh
 docker compose up --build -d --wait --wait-timeout 300
